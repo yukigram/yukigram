@@ -5,18 +5,26 @@ Subject: [PATCH] (Info) More info in PeerListBox
 
 
 diff --git a/Telegram/SourceFiles/boxes/peer_list_box.cpp b/Telegram/SourceFiles/boxes/peer_list_box.cpp
-index 25a3d32ffb..05fc53261a 100644
+index 40ba006380..81842b16ed 100644
 --- a/Telegram/SourceFiles/boxes/peer_list_box.cpp
 +++ b/Telegram/SourceFiles/boxes/peer_list_box.cpp
-@@ -28,6 +28,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
- #include "ui/painter.h"
- #include "ui/ui_utility.h"
+@@ -19,6 +19,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
+ #include "data/data_session.h"
+ #include "history/history.h" // chatListNameSortKey.
  #include "lang/lang_keys.h"
 +#include "yukigram/lang.h"
- #include "storage/file_download.h"
- #include "data/data_peer_values.h"
- #include "data/data_channel.h"
-@@ -732,21 +733,34 @@ void PeerListRow::refreshStatus() {
+ #include "main/session/session_show.h"
+ #include "main/main_session.h"
+ #include "mainwidget.h"
+@@ -37,7 +38,6 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
+ #include "ui/empty_userpic.h"
+ #include "ui/painter.h"
+ #include "ui/ui_utility.h"
+-
+ #include "styles/style_boxes.h"
+ #include "styles/style_dialogs.h"
+ #include "styles/style_layers.h"
+@@ -733,21 +733,34 @@ void PeerListRow::refreshStatus() {
  			_statusValidTill = crl::now()
  				+ Data::OnlineChangeTimeout(user, time);
  		}

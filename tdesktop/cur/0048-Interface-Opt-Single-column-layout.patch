@@ -5,18 +5,18 @@ Subject: [PATCH] (Interface)(Opt) Single-column layout
 
 
 diff --git a/Telegram/SourceFiles/mainwidget.cpp b/Telegram/SourceFiles/mainwidget.cpp
-index 7374e835ef..f3d8764b75 100644
+index 18bd5dbd1e..83988527be 100644
 --- a/Telegram/SourceFiles/mainwidget.cpp
 +++ b/Telegram/SourceFiles/mainwidget.cpp
-@@ -36,6 +36,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
- #include "ui/text/text_utilities.h"
- #include "ui/toast/toast.h"
- #include "ui/ui_utility.h"
+@@ -44,6 +44,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
+ #include "data/data_session.h"
+ #include "data/data_user.h"
+ #include "data/data_web_page.h"
 +#include "yukigram/settings/force_mobile_layout.h"
- #include "window/window_columns.h"
- #include "window/window_connecting_widget.h"
- #include "window/window_top_bar_wrap.h"
-@@ -353,6 +354,7 @@ MainWidget::MainWidget(
+ #include "dialogs/dialogs_widget.h"
+ #include "export/view/export_view_panel_controller.h"
+ #include "export/view/export_view_top_bar.h"
+@@ -354,6 +355,7 @@ MainWidget::MainWidget(
  		});
  	};
  	rpl::merge(
@@ -24,7 +24,7 @@ index 7374e835ef..f3d8764b75 100644
  		_controller->columns().dialogsWithChatWidthRatioChanges(
  		) | filter(true) | rpl::to_empty,
  		_controller->columns().dialogsNoChatWidthRatioChanges(
-@@ -3186,7 +3188,7 @@ void MainWidget::updateWindowAdaptiveLayout() {
+@@ -3188,7 +3190,7 @@ void MainWidget::updateWindowAdaptiveLayout() {
  
  	// Check if we are in a single-column layout in a wide enough window
  	// for the normal layout. If so, switch to the normal layout.
@@ -34,30 +34,30 @@ index 7374e835ef..f3d8764b75 100644
  		//if (session().settings().tabbedSelectorSectionEnabled()
  		//	&& chatWidth >= _history->minimalWidthForTabbedSelectorSection()) {
 diff --git a/Telegram/SourceFiles/window/window_adaptive.cpp b/Telegram/SourceFiles/window/window_adaptive.cpp
-index 2ff1379fda..50af663a50 100644
+index 42d9daddec..9193e7ac6c 100644
 --- a/Telegram/SourceFiles/window/window_adaptive.cpp
 +++ b/Telegram/SourceFiles/window/window_adaptive.cpp
-@@ -8,6 +8,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
+@@ -7,6 +7,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
+ */
  #include "window/window_adaptive.h"
  
- #include "history/history_item.h"
 +#include "yukigram/settings/force_mobile_layout.h"
- #include "data/data_media_types.h"
- #include "data/data_session.h"
  #include "core/application.h"
+ #include "core/core_settings.h"
+ #include "data/data_media_types.h"
 diff --git a/Telegram/SourceFiles/window/window_session_controller.cpp b/Telegram/SourceFiles/window/window_session_controller.cpp
-index 2e42e91fdd..e0db18b88f 100644
+index 7f53fcd190..f218b5ee2c 100644
 --- a/Telegram/SourceFiles/window/window_session_controller.cpp
 +++ b/Telegram/SourceFiles/window/window_session_controller.cpp
-@@ -94,6 +94,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
- #include "ui/effects/message_sending_animation_controller.h"
- #include "ui/style/style_palette_colorizer.h"
- #include "ui/toast/toast.h"
+@@ -42,6 +42,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
+ #include "base/options.h"
+ #include "base/unixtime.h"
+ #include "boxes/star_gift_craft_box.h"
 +#include "yukigram/settings/force_mobile_layout.h"
- #include "calls/calls_instance.h" // Core::App().calls().inCall().
  #include "calls/group/calls_group_call.h"
  #include "calls/group/calls_group_common.h"
-@@ -2835,6 +2836,7 @@ auto SessionController::computeColumnLayout() const -> ColumnLayout {
+ #include "calls/group/calls_group_invite_controller.h"
+@@ -2836,6 +2837,7 @@ auto SessionController::computeColumnLayout() const -> ColumnLayout {
  	auto dialogsWidth = 0, chatWidth = 0, thirdWidth = 0;
  
  	auto useOneColumnLayout = [&] {

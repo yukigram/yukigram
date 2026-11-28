@@ -40,10 +40,10 @@ index 1dce30b684..3d62820e4c 100644
  	};
  	using List = std::vector<Entry>;
 diff --git a/Telegram/SourceFiles/settings/sections/settings_active_sessions.cpp b/Telegram/SourceFiles/settings/sections/settings_active_sessions.cpp
-index 27616cbf6f..4cac7827ce 100644
+index 91b99e5f13..19eda73ce4 100644
 --- a/Telegram/SourceFiles/settings/sections/settings_active_sessions.cpp
 +++ b/Telegram/SourceFiles/settings/sections/settings_active_sessions.cpp
-@@ -20,6 +20,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
+@@ -18,6 +18,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
  #include "core/application.h"
  #include "core/core_settings.h"
  #include "lang/lang_keys.h"

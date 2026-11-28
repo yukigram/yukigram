@@ -5,7 +5,7 @@ Subject: [PATCH] (Style)(Opt) Large sticker preview
 
 
 diff --git a/Telegram/SourceFiles/window/window_media_preview.cpp b/Telegram/SourceFiles/window/window_media_preview.cpp
-index f66aa8ea3b..186410646c 100644
+index b91b5c4e3c..ea18fd6acb 100644
 --- a/Telegram/SourceFiles/window/window_media_preview.cpp
 +++ b/Telegram/SourceFiles/window/window_media_preview.cpp
 @@ -24,6 +24,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
@@ -13,10 +13,10 @@ index f66aa8ea3b..186410646c 100644
  #include "ui/ui_utility.h"
  #include "window/window_session_controller.h"
 +#include "yukigram/settings/large_sticker_preview.h"
- #include "styles/style_chat_helpers.h"
- #include "styles/style_chat.h"
  
-@@ -376,6 +377,8 @@ QSize MediaPreviewWidget::currentDimensions() const {
+ #include "styles/style_chat.h"
+ #include "styles/style_chat_helpers.h"
+@@ -377,6 +378,8 @@ QSize MediaPreviewWidget::currentDimensions() const {
  		}
  		const auto max = _maxContentSize
  			? _maxContentSize

@@ -5,7 +5,7 @@ Subject: [PATCH] (Shortcut) Clickable links in bio
 
 
 diff --git a/Telegram/SourceFiles/info/profile/info_profile_values.cpp b/Telegram/SourceFiles/info/profile/info_profile_values.cpp
-index b5ce177822..4abbbb4b6c 100644
+index af9215d5a2..7e457ed488 100644
 --- a/Telegram/SourceFiles/info/profile/info_profile_values.cpp
 +++ b/Telegram/SourceFiles/info/profile/info_profile_values.cpp
 @@ -260,7 +260,7 @@ TextWithEntities AboutWithEntities(

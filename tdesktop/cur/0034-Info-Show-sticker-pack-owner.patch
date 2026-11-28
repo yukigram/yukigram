@@ -7,7 +7,7 @@ This patch is adapted from 64Gram.
 Original author: c0re100 <corehusky@gmail.com>
 
 diff --git a/Telegram/SourceFiles/boxes/sticker_set_box.cpp b/Telegram/SourceFiles/boxes/sticker_set_box.cpp
-index b16a7d8f1f..637ebea29f 100644
+index f53837b54c..ebc1af7029 100644
 --- a/Telegram/SourceFiles/boxes/sticker_set_box.cpp
 +++ b/Telegram/SourceFiles/boxes/sticker_set_box.cpp
 @@ -34,6 +34,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
@@ -18,7 +18,7 @@ index b16a7d8f1f..637ebea29f 100644
  #include "lottie/lottie_animation.h"
  #include "lottie/lottie_multi_player.h"
  #include "main/main_session.h"
-@@ -75,6 +76,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
+@@ -76,6 +77,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
  #include "styles/style_menu_icons.h"
  #include "styles/style_premium.h"
  #include "styles/style_window.h"
@@ -26,7 +26,7 @@ index b16a7d8f1f..637ebea29f 100644
  
  #include <QtWidgets/QApplication>
  #include <QtSvg/QSvgRenderer>
-@@ -1000,6 +1002,24 @@ void StickerSetBox::updateButtons() {
+@@ -1001,6 +1003,24 @@ void StickerSetBox::updateButtons() {
  				menu->addAction(std::move(item));
  			});
  		}();
@@ -51,7 +51,7 @@ index b16a7d8f1f..637ebea29f 100644
  		if (_inner->notInstalled()) {
  			if (!_session->premium()
  				&& _session->premiumPossible()
-@@ -1097,6 +1117,7 @@ void StickerSetBox::updateButtons() {
+@@ -1098,6 +1118,7 @@ void StickerSetBox::updateButtons() {
  					tr::lng_context_copy_link(tr::now),
  					copyLink,
  					&st::menuIconCopy);

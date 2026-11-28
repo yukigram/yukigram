@@ -5,18 +5,18 @@ Subject: [PATCH] (Compose)(Opt) Show scheduled messages button
 
 
 diff --git a/Telegram/SourceFiles/history/history_widget.cpp b/Telegram/SourceFiles/history/history_widget.cpp
-index 44dc48c8e7..58714762c9 100644
+index 5c0f84bc2b..161a16fda0 100644
 --- a/Telegram/SourceFiles/history/history_widget.cpp
 +++ b/Telegram/SourceFiles/history/history_widget.cpp
-@@ -40,6 +40,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
- #include "history/view/controls/history_view_compose_stash.h"
- #include "history/view/controls/history_view_compose_stash_hint.h"
- #include "history/view/controls/history_view_rich_draft_preview.h"
+@@ -55,6 +55,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
+ #include "core/mime_type.h"
+ #include "core/shortcuts.h"
+ #include "core/ui_integration.h"
 +#include "yukigram/settings/always_show_scheduled.h"
- #include "ui/emoji_config.h"
- #include "ui/chat/attach/attach_prepare.h"
- #include "ui/chat/choose_theme_controller.h"
-@@ -4123,9 +4124,9 @@ void HistoryWidget::setupScheduledToggle() {
+ #include "data/business/data_shortcut_messages.h"
+ #include "data/components/credits.h"
+ #include "data/components/ephemeral_messages.h"
+@@ -4157,9 +4158,9 @@ void HistoryWidget::setupScheduledToggle() {
  }
  
  void HistoryWidget::refreshScheduledToggle() {

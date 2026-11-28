@@ -5,7 +5,7 @@ Subject: [PATCH] (Interface)(Opt) Custom monospace font
 
 
 diff --git a/Telegram/SourceFiles/core/launcher.cpp b/Telegram/SourceFiles/core/launcher.cpp
-index b820176f74..35096c8a2d 100644
+index d9164e90ed..68cbf9154f 100644
 --- a/Telegram/SourceFiles/core/launcher.cpp
 +++ b/Telegram/SourceFiles/core/launcher.cpp
 @@ -30,6 +30,10 @@ extern "C" {
@@ -19,7 +19,7 @@ index b820176f74..35096c8a2d 100644
  namespace Core {
  namespace {
  
-@@ -402,6 +406,7 @@ int Launcher::exec() {
+@@ -399,6 +403,7 @@ int Launcher::exec() {
  	Logs::start();
  	base::options::init(cWorkingDir() + "tdata/experimental_options.json");
  	Yukigram::Options::init();
@@ -28,25 +28,25 @@ index b820176f74..35096c8a2d 100644
  	// Must be called after options are inited.
  	initHighDpi();
 diff --git a/Telegram/SourceFiles/settings/sections/settings_chat.cpp b/Telegram/SourceFiles/settings/sections/settings_chat.cpp
-index 6c34fac3f5..4652fbaced 100644
+index 7e0e6c0083..c9e0173b22 100644
 --- a/Telegram/SourceFiles/settings/sections/settings_chat.cpp
 +++ b/Telegram/SourceFiles/settings/sections/settings_chat.cpp
-@@ -48,6 +48,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
- #include "ui/widgets/menu/menu_add_action_callback.h"
+@@ -7,6 +7,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
+ */
+ #include "settings/sections/settings_chat.h"
+ 
++#include "base/options.h"
+ #include "base/platform/base_platform_info.h"
+ #include "base/timer_rpl.h"
+ #include "boxes/peers/edit_peer_color_box.h"
+@@ -31,6 +32,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
  #include "history/view/history_view_quick_action.h"
+ #include "info/info_memento.h"
  #include "lang/lang_keys.h"
 +#include "yukigram/lang.h"
  #include "lottie/lottie_icon.h"
- #include "window/themes/window_theme.h"
- #include "window/themes/window_themes_embedded.h"
-@@ -71,6 +72,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
- #include "base/platform/base_platform_info.h"
- #include "support/support_common.h"
- #include "support/support_templates.h"
-+#include "base/options.h"
  #include "main/main_session.h"
  #include "main/main_session_settings.h"
- #include "mainwidget.h"
 @@ -83,6 +85,15 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
  
  #include <QAction>
@@ -149,10 +149,10 @@ index 6c34fac3f5..4652fbaced 100644
  }
  
 diff --git a/Telegram/SourceFiles/ui/boxes/choose_font_box.cpp b/Telegram/SourceFiles/ui/boxes/choose_font_box.cpp
-index 56a7386cb6..42a6f92df6 100644
+index 4fdd540e25..a9541680ae 100644
 --- a/Telegram/SourceFiles/ui/boxes/choose_font_box.cpp
 +++ b/Telegram/SourceFiles/ui/boxes/choose_font_box.cpp
-@@ -28,6 +28,10 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
+@@ -29,6 +29,10 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
  
  #include <QtGui/QFontDatabase>
  
@@ -163,7 +163,7 @@ index 56a7386cb6..42a6f92df6 100644
  namespace Ui {
  namespace {
  
-@@ -851,7 +855,8 @@ void ChooseFontBox(
+@@ -852,7 +856,8 @@ void ChooseFontBox(
  		not_null<GenericBox*> box,
  		Fn<QImage()> generatePreviewBg,
  		const QString &family,
@@ -173,7 +173,7 @@ index 56a7386cb6..42a6f92df6 100644
  	box->setTitle(tr::lng_font_box_title());
  
  	struct State {
-@@ -865,7 +870,9 @@ void ChooseFontBox(
+@@ -866,7 +871,9 @@ void ChooseFontBox(
  
  	const auto top = box->setPinnedToTopContent(
  		object_ptr<Ui::VerticalLayout>(box));
@@ -198,10 +198,10 @@ index ed79f9bc40..14f0c56f07 100644
  
  } // namespace Ui
 diff --git a/Telegram/lib_ui/ui/style/style_core_font.cpp b/Telegram/lib_ui/ui/style/style_core_font.cpp
-index 66b322a678..248f1f8019 100644
+index 747532c0a5..d3b8fecf1b 100644
 --- a/Telegram/lib_ui/ui/style/style_core_font.cpp
 +++ b/Telegram/lib_ui/ui/style/style_core_font.cpp
-@@ -58,6 +58,10 @@ void SetCustomFont(const QString &font) {
+@@ -62,6 +62,10 @@ void SetCustomFont(const QString &font) {
  	Custom = font;
  }
  
@@ -212,7 +212,7 @@ index 66b322a678..248f1f8019 100644
  namespace internal {
  
  struct ResolvedFont {
-@@ -140,7 +144,11 @@ bool LoadCustomFont(const QString &filePath) {
+@@ -144,7 +148,11 @@ bool LoadCustomFont(const QString &filePath) {
  	return QString();
  }
  
@@ -225,7 +225,7 @@ index 66b322a678..248f1f8019 100644
  	static const auto family = [&]() -> QString {
  		const auto manual = ManualMonospaceFont();
  		const auto system = SystemMonospaceFont();
-@@ -564,6 +572,14 @@ void NotifyElided(const QString &text, int width) {
+@@ -584,6 +592,14 @@ void NotifyElided(const QString &text, int width) {
  	}
  }
  

@@ -31,10 +31,10 @@ index 0692d3c69c..c9eb0f73e8 100644
  
  infoCommonGroupsMargin: margins(0px, 2px, 0px, 2px);
 diff --git a/Telegram/SourceFiles/info/profile/tabs/info_profile_tabs_strip.cpp b/Telegram/SourceFiles/info/profile/tabs/info_profile_tabs_strip.cpp
-index 893ce3fe9d..edabb90c9a 100644
+index 4bcfa7263f..ec5d4cc83b 100644
 --- a/Telegram/SourceFiles/info/profile/tabs/info_profile_tabs_strip.cpp
 +++ b/Telegram/SourceFiles/info/profile/tabs/info_profile_tabs_strip.cpp
-@@ -31,6 +31,7 @@ void PaintIslandOutline(
+@@ -32,6 +32,7 @@ void PaintIslandOutline(
  		const QRectF &island,
  		float64 radius,
  		const style::color &bg) {
@@ -42,7 +42,7 @@ index 893ce3fe9d..edabb90c9a 100644
  	const auto light = (bg->c.lightness() >= 128);
  	const auto width = light ? (0.6 * st::lineWidth) : double(st::lineWidth);
  	if (light) {
-@@ -436,12 +437,12 @@ void TabsStrip::paintEvent(QPaintEvent *e) {
+@@ -437,12 +438,12 @@ void TabsStrip::paintEvent(QPaintEvent *e) {
  	auto hq = PainterHighQualityEnabler(p);
  	p.setBrush(_st.bg);
  	p.setPen(Qt::NoPen);
@@ -57,7 +57,7 @@ index 893ce3fe9d..edabb90c9a 100644
  	p.setClipPath(clip);
  	p.drawImage(island.topLeft(), _content);
  	p.setClipping(false);
-@@ -471,10 +472,9 @@ void TabsStrip::validateContent(QRect island) {
+@@ -472,10 +473,9 @@ void TabsStrip::validateContent(QRect island) {
  		const auto highlight = currentHighlightRect().translated(
  			origin.x(),
  			origin.y());

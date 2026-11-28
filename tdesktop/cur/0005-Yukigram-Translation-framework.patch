@@ -22,7 +22,7 @@ index 0000000000..9d9591e164
 +indent_style = space
 +indent_size = 4
 diff --git a/Telegram/SourceFiles/core/application.cpp b/Telegram/SourceFiles/core/application.cpp
-index a611b97d55..95bfe807f3 100644
+index f77eebd527..9ef5ce856b 100644
 --- a/Telegram/SourceFiles/core/application.cpp
 +++ b/Telegram/SourceFiles/core/application.cpp
 @@ -55,6 +55,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
@@ -33,8 +33,8 @@ index a611b97d55..95bfe807f3 100644
  #include "inline_bots/bot_attach_web_view.h"
  #include "mainwidget.h"
  #include "tray.h"
-@@ -325,6 +326,7 @@ void Application::run() {
- 	Test::ApplyStartupOverrides();
+@@ -328,6 +329,7 @@ void Application::run() {
+ 	}
  
  	ValidateScale();
 +	Yukigram::Lang::Reload();

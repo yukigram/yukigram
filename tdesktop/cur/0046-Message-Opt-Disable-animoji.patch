@@ -5,18 +5,18 @@ Subject: [PATCH] (Message)(Opt) Disable animoji
 
 
 diff --git a/Telegram/SourceFiles/history/view/history_view_element.cpp b/Telegram/SourceFiles/history/view/history_view_element.cpp
-index e0a094649c..a84aae9ab2 100644
+index db01849257..4a2083ff6f 100644
 --- a/Telegram/SourceFiles/history/view/history_view_element.cpp
 +++ b/Telegram/SourceFiles/history/view/history_view_element.cpp
-@@ -53,6 +53,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
- #include "window/themes/window_theme.h" // IsNightMode.
- #include "window/window_session_controller.h"
- #include "window/section_widget.h"
+@@ -59,6 +59,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
+ #include "main/main_session.h"
+ #include "payments/payments_reaction_process.h" // TryAddingPaidReaction.
+ #include "spellcheck/spellcheck_highlight_syntax.h"
 +#include "yukigram/settings/disable_animoji.h"
  #include "ui/chat/chat_style.h"
  #include "ui/chat/torn_edge.h"
  #include "ui/effects/glare.h"
-@@ -1761,7 +1762,7 @@ void Element::refreshMedia(Element *replacing) {
+@@ -1762,7 +1763,7 @@ void Element::refreshMedia(Element *replacing) {
  		const auto emoji = isolatedEmoji();
  		const auto emojiStickers = &history()->session().emojiStickersPack();
  		const auto skipPremiumEffect = false;

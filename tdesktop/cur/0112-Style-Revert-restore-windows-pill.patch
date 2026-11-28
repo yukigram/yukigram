@@ -5,10 +5,10 @@ Subject: [PATCH] (Style) Revert restore windows pill
 
 
 diff --git a/Telegram/SourceFiles/dialogs/ui/restore_windows_offer.cpp b/Telegram/SourceFiles/dialogs/ui/restore_windows_offer.cpp
-index d457d7595d..6409e2081e 100644
+index f7c80f7acb..e45687d331 100644
 --- a/Telegram/SourceFiles/dialogs/ui/restore_windows_offer.cpp
 +++ b/Telegram/SourceFiles/dialogs/ui/restore_windows_offer.cpp
-@@ -97,7 +97,7 @@ Ui::Text::GeometryDescriptor RestoreWindowsOffer::questionGeometry() const {
+@@ -98,7 +98,7 @@ Ui::Text::GeometryDescriptor RestoreWindowsOffer::questionGeometry() const {
  }
  
  void RestoreWindowsOffer::relayout() {
@@ -17,7 +17,7 @@ index d457d7595d..6409e2081e 100644
  	const auto &padding = st::restoreWindowsOfferPadding;
  	const auto textMargin = ButtonTextMargin();
  	const auto buttonSkip = st::restoreWindowsOfferButtonSkip;
-@@ -190,13 +190,10 @@ void RestoreWindowsOffer::relayout() {
+@@ -191,13 +191,10 @@ void RestoreWindowsOffer::relayout() {
  
  void RestoreWindowsOffer::paintEvent(QPaintEvent *e) {
  	auto p = QPainter(this);

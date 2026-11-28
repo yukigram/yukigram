@@ -5,18 +5,18 @@ Subject: [PATCH] (Annoyances) Hide "Pasted as plain text" toast
 
 
 diff --git a/Telegram/SourceFiles/chat_helpers/rich_paste_toast.cpp b/Telegram/SourceFiles/chat_helpers/rich_paste_toast.cpp
-index ef1dadb82f..4e2c1af494 100644
+index 6455199649..3365328844 100644
 --- a/Telegram/SourceFiles/chat_helpers/rich_paste_toast.cpp
 +++ b/Telegram/SourceFiles/chat_helpers/rich_paste_toast.cpp
-@@ -23,6 +23,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
- #include "ui/widgets/buttons.h"
+@@ -24,6 +24,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
+ 
  #include "styles/style_chat.h"
  #include "styles/style_chat_helpers.h"
 +#include "yukigram/settings/hide_rich_paste_toast.h"
  
  #include <QtCore/QMimeData>
  
-@@ -119,6 +120,7 @@ bool RichPasteOfferThrottle::take() {
+@@ -120,6 +121,7 @@ bool RichPasteOfferThrottle::take() {
  }
  
  void ShowRichPasteToast(RichPasteToastArgs &&args) {

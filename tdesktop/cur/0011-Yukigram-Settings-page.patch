@@ -6,10 +6,10 @@ Subject: [PATCH] (Yukigram) Settings page
 Co-Authored-By: Lunya <241520024+lunya-miaou@users.noreply.github.com>
 
 diff --git a/Telegram/CMakeLists.txt b/Telegram/CMakeLists.txt
-index 5cfc8349ee..79fe5f3c29 100644
+index 80e0022d11..cd0c60bbce 100644
 --- a/Telegram/CMakeLists.txt
 +++ b/Telegram/CMakeLists.txt
-@@ -2113,6 +2113,8 @@ PRIVATE
+@@ -2120,6 +2120,8 @@ PRIVATE
      settings/sections/settings_shortcuts.h
      settings/sections/settings_websites.cpp
      settings/sections/settings_websites.h
@@ -19,7 +19,7 @@ index 5cfc8349ee..79fe5f3c29 100644
      storage/details/storage_file_utilities.h
      storage/details/storage_settings_scheme.cpp
 diff --git a/Telegram/Resources/langs/lang.strings b/Telegram/Resources/langs/lang.strings
-index ecae7ccee1..0426cf2714 100644
+index c779f5c712..d69dea91b4 100644
 --- a/Telegram/Resources/langs/lang.strings
 +++ b/Telegram/Resources/langs/lang.strings
 @@ -892,6 +892,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
@@ -31,18 +31,18 @@ index ecae7ccee1..0426cf2714 100644
  "lng_settings_messages" = "Messages";
  "lng_settings_themes" = "Themes";
 diff --git a/Telegram/SourceFiles/settings/sections/settings_main.cpp b/Telegram/SourceFiles/settings/sections/settings_main.cpp
-index 0afc991aed..70e1b9542c 100644
+index 06196a4b16..8de0da0665 100644
 --- a/Telegram/SourceFiles/settings/sections/settings_main.cpp
 +++ b/Telegram/SourceFiles/settings/sections/settings_main.cpp
-@@ -62,6 +62,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
- #include "settings/sections/settings_premium.h"
- #include "settings/sections/settings_privacy_security.h"
+@@ -61,6 +61,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
+ #include "settings/settings_faq_suggestions.h"
+ #include "settings/settings_power_saving.h"
  #include "settings/settings_scale_preview.h"
 +#include "settings/sections/settings_yukigram.h"
  #include "storage/localstorage.h"
- #include "ui/basic_click_handlers.h"
  #include "ui/boxes/confirm_box.h"
-@@ -457,6 +458,13 @@ void BuildSectionButtons(SectionBuilder &builder) {
+ #include "ui/boxes/peer_qr_box.h"
+@@ -456,6 +457,13 @@ void BuildSectionButtons(SectionBuilder &builder) {
  		.keywords = { u"battery"_q, u"animations"_q, u"power"_q, u"saving"_q },
  	});
  

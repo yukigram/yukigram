@@ -5,10 +5,10 @@ Subject: [PATCH] (Compose)(Opt) Replace preview links
 
 
 diff --git a/Telegram/SourceFiles/apiwrap.cpp b/Telegram/SourceFiles/apiwrap.cpp
-index 050fd64d91..d49393052c 100644
+index 8c48dad7df..7f1ed4a076 100644
 --- a/Telegram/SourceFiles/apiwrap.cpp
 +++ b/Telegram/SourceFiles/apiwrap.cpp
-@@ -4889,7 +4889,7 @@ void ApiWrap::sendMessage(
+@@ -4891,7 +4891,7 @@ void ApiWrap::sendMessage(
  			|| (exactWebPage && !isLast);
  		const auto manualWebPage = exactWebPage
  			&& !ignoreWebPage
@@ -30,18 +30,18 @@ index f610d7ab60..19c9fc6bcc 100644
  	friend inline bool operator==(const WebPageDraft&, const WebPageDraft&)
  		= default;
 diff --git a/Telegram/SourceFiles/history/view/controls/history_view_draft_options.cpp b/Telegram/SourceFiles/history/view/controls/history_view_draft_options.cpp
-index a6d40aadda..ac3a8e69ad 100644
+index 673b88177f..afed8ee4d7 100644
 --- a/Telegram/SourceFiles/history/view/controls/history_view_draft_options.cpp
 +++ b/Telegram/SourceFiles/history/view/controls/history_view_draft_options.cpp
 @@ -44,6 +44,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
- #include "ui/toast/toast.h"
- #include "ui/vertical_list.h"
+ #include "ui/painter.h"
  #include "ui/ui_utility.h"
+ #include "ui/vertical_list.h"
 +#include "yukigram/settings/preview_replace.h"
  #include "window/themes/window_theme.h"
  #include "window/section_widget.h"
  #include "window/window_peer_menu.h"
-@@ -990,8 +991,8 @@ void DraftOptionsBox(
+@@ -991,8 +992,8 @@ void DraftOptionsBox(
  		Ui::SettingsSlider *tabs = nullptr;
  		PreviewWrap *wrap = nullptr;
  
@@ -52,7 +52,7 @@ index a6d40aadda..ac3a8e69ad 100644
  		rpl::lifetime resolveLifetime;
  
  		Fn<void()> rebuild;
-@@ -1352,7 +1353,7 @@ void DraftOptionsBox(
+@@ -1353,7 +1354,7 @@ void DraftOptionsBox(
  	};
  
  	const auto &resolver = args.resolver;
@@ -61,7 +61,7 @@ index a6d40aadda..ac3a8e69ad 100644
  		const auto now = base::unixtime::now();
  		if (!page || (page->pendingTill > 0 && page->pendingTill < now)) {
  			show->showToast(tr::lng_preview_cant(tr::now));
-@@ -1361,26 +1362,27 @@ void DraftOptionsBox(
+@@ -1362,26 +1363,27 @@ void DraftOptionsBox(
  			base::timer_once(
  				(delay + 1) * crl::time(1000)
  			) | rpl::on_next([=] {
@@ -92,7 +92,7 @@ index a6d40aadda..ac3a8e69ad 100644
  		resolver->request(link, force);
  
  		state->resolveLifetime = resolver->resolved(
-@@ -1389,17 +1391,19 @@ void DraftOptionsBox(
+@@ -1390,17 +1392,19 @@ void DraftOptionsBox(
  				state->resolveLifetime.destroy();
  				state->performSwitch(
  					link,

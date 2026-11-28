@@ -5,18 +5,18 @@ Subject: [PATCH] (Reactions)(Opt) Hide Star reaction count completely
 
 
 diff --git a/Telegram/SourceFiles/history/view/reactions/history_view_reactions.cpp b/Telegram/SourceFiles/history/view/reactions/history_view_reactions.cpp
-index ee6fa13335..6cfc145062 100644
+index 7c6ce9e683..4f253cc780 100644
 --- a/Telegram/SourceFiles/history/view/reactions/history_view_reactions.cpp
 +++ b/Telegram/SourceFiles/history/view/reactions/history_view_reactions.cpp
-@@ -29,6 +29,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
- #include "ui/painter.h"
- #include "ui/rect.h"
- #include "ui/power_saving.h"
+@@ -15,6 +15,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
+ #include "data/data_peer.h"
+ #include "data/data_session.h"
+ #include "data/data_user.h"
 +#include "yukigram/settings/star_hide_always.h"
- #include "yukigram/settings/star_hide_empty.h"
- #include "styles/style_chat.h"
- #include "styles/style_chat_helpers.h"
-@@ -212,6 +213,9 @@ void InlineList::layoutButtons() {
+ #include "history/view/history_view_cursor_state.h"
+ #include "history/view/history_view_group_call_bar.h"
+ #include "history/view/history_view_message.h"
+@@ -213,6 +214,9 @@ void InlineList::layoutButtons() {
  	buttons.reserve(sorted.size());
  	for (const auto &reaction : sorted) {
  		const auto &id = reaction->id;

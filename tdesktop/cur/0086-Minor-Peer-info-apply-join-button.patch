@@ -5,18 +5,18 @@ Subject: [PATCH] (Minor) Peer info apply join button
 
 
 diff --git a/Telegram/SourceFiles/info/profile/info_profile_top_bar.cpp b/Telegram/SourceFiles/info/profile/info_profile_top_bar.cpp
-index ab098a6ee1..88e699148a 100644
+index 78e36a7a59..488b051f1c 100644
 --- a/Telegram/SourceFiles/info/profile/info_profile_top_bar.cpp
 +++ b/Telegram/SourceFiles/info/profile/info_profile_top_bar.cpp
-@@ -64,6 +64,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
- #include "info/userpic/info_userpic_emoji_builder_common.h"
+@@ -65,6 +65,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
  #include "info/userpic/info_userpic_emoji_builder_menu_item.h"
+ #include "info/info_memento.h"
  #include "lang/lang_keys.h"
 +#include "yukigram/lang.h"
  #include "lottie/lottie_animation.h"
  #include "lottie/lottie_multi_player.h"
  #include "main/main_session.h"
-@@ -1173,6 +1174,7 @@ void TopBar::setupActions(not_null<Window::SessionController*> controller) {
+@@ -1181,6 +1182,7 @@ void TopBar::setupActions(not_null<Window::SessionController*> controller) {
  	if (canJoin) {
  		const auto join = Ui::CreateChild<TopBarActionButton>(
  			this,

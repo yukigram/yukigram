@@ -5,10 +5,10 @@ Subject: [PATCH] (Shortcut) Hide "Join group" button in open groups
 
 
 diff --git a/Telegram/SourceFiles/history/history_widget.cpp b/Telegram/SourceFiles/history/history_widget.cpp
-index e3181e8437..fbe3bde3db 100644
+index 1b08318e1e..9c596e725e 100644
 --- a/Telegram/SourceFiles/history/history_widget.cpp
 +++ b/Telegram/SourceFiles/history/history_widget.cpp
-@@ -6970,7 +6970,7 @@ bool HistoryWidget::isBlocked() const {
+@@ -7004,7 +7004,7 @@ bool HistoryWidget::isBlocked() const {
  
  bool HistoryWidget::isJoinChannel() const {
  	if (const auto channel = _peer ? _peer->asChannel() : nullptr) {
@@ -18,10 +18,10 @@ index e3181e8437..fbe3bde3db 100644
  	return false;
  }
 diff --git a/Telegram/SourceFiles/history/view/controls/history_view_bottom_controls.cpp b/Telegram/SourceFiles/history/view/controls/history_view_bottom_controls.cpp
-index acbad4909e..19efafccdf 100644
+index 5cd986e13e..0c969070e7 100644
 --- a/Telegram/SourceFiles/history/view/controls/history_view_bottom_controls.cpp
 +++ b/Telegram/SourceFiles/history/view/controls/history_view_bottom_controls.cpp
-@@ -545,7 +545,10 @@ bool BottomControls::isJoinChannel() const {
+@@ -546,7 +546,10 @@ bool BottomControls::isJoinChannel() const {
  		return false;
  	}
  	if (const auto channel = _peer->asChannel()) {

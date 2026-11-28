@@ -7,18 +7,18 @@ This patch is adapted from Forkgram.
 Original author: 23rd <23rd@vivaldi.net>
 
 diff --git a/Telegram/SourceFiles/history/history_item_components.cpp b/Telegram/SourceFiles/history/history_item_components.cpp
-index 1bbfaa203b..109aa1aa6c 100644
+index fd08aa3ca5..e4fe866e4a 100644
 --- a/Telegram/SourceFiles/history/history_item_components.cpp
 +++ b/Telegram/SourceFiles/history/history_item_components.cpp
-@@ -11,6 +11,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
+@@ -12,6 +12,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
  #include "base/qt/qt_key_modifiers.h"
  #include "base/algorithm.h"
  #include "base/options.h"
 +#include "base/unixtime.h"
- #include "iv/iv_rich_page.h"
- #include "lang/lang_keys.h"
- #include "ui/effects/ripple_animation.h"
-@@ -380,6 +381,9 @@ TextWithEntities HistoryMessageForwarded::phrase(
+ #include "core/click_handler_types.h"
+ #include "core/local_url_handlers.h"
+ #include "core/ui_integration.h"
+@@ -381,6 +382,9 @@ TextWithEntities HistoryMessageForwarded::phrase(
  				tr::marked);
  		}
  	}

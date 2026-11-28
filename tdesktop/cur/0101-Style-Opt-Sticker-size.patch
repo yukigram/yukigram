@@ -5,10 +5,10 @@ Subject: [PATCH] (Style)(Opt) Sticker size
 
 
 diff --git a/Telegram/SourceFiles/history/view/media/history_view_sticker.cpp b/Telegram/SourceFiles/history/view/media/history_view_sticker.cpp
-index 49c64497a0..cee68a8d5e 100644
+index a0f01e5323..428e6d8c2e 100644
 --- a/Telegram/SourceFiles/history/view/media/history_view_sticker.cpp
 +++ b/Telegram/SourceFiles/history/view/media/history_view_sticker.cpp
-@@ -50,6 +50,7 @@ constexpr auto kMessageEffectMultiplier = 2;
+@@ -51,6 +51,7 @@ constexpr auto kMessageEffectMultiplier = 2;
  base::options::option<int> OptionStickerSize({
  	.id = "sticker-size",
  	.name = "Sticker size",
@@ -30,18 +30,18 @@ index 52e61da6c9..7c89a7789b 100644
  maxGifSize: 320px;
  maxVideoMessageSize: 240px;
 diff --git a/Telegram/SourceFiles/window/window_media_preview.cpp b/Telegram/SourceFiles/window/window_media_preview.cpp
-index 186410646c..f5869755e4 100644
+index ea18fd6acb..058a77427e 100644
 --- a/Telegram/SourceFiles/window/window_media_preview.cpp
 +++ b/Telegram/SourceFiles/window/window_media_preview.cpp
-@@ -25,6 +25,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
- #include "ui/ui_utility.h"
- #include "window/window_session_controller.h"
- #include "yukigram/settings/large_sticker_preview.h"
+@@ -17,6 +17,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
+ #include "data/data_session.h"
+ #include "history/view/media/history_view_sticker.h"
+ #include "lottie/lottie_single_player.h"
 +#include "yukigram/settings/sticker_size.h"
- #include "styles/style_chat_helpers.h"
- #include "styles/style_chat.h"
- 
-@@ -378,8 +379,8 @@ QSize MediaPreviewWidget::currentDimensions() const {
+ #include "main/main_session.h"
+ #include "ui/image/image.h"
+ #include "ui/emoji_config.h"
+@@ -379,8 +380,8 @@ QSize MediaPreviewWidget::currentDimensions() const {
  		const auto max = _maxContentSize
  			? _maxContentSize
  			: Yukigram::Settings::LargeStickerPreview->current()

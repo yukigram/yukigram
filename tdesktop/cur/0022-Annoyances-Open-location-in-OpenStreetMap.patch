@@ -5,7 +5,7 @@ Subject: [PATCH] (Annoyances) Open location in OpenStreetMap
 
 
 diff --git a/Telegram/SourceFiles/history/history_location_manager.cpp b/Telegram/SourceFiles/history/history_location_manager.cpp
-index 6cf1ecfddd..99a266be72 100644
+index 7ba17e64fb..0079aa1dc6 100644
 --- a/Telegram/SourceFiles/history/history_location_manager.cpp
 +++ b/Telegram/SourceFiles/history/history_location_manager.cpp
 @@ -33,10 +33,7 @@ void LocationClickHandler::setup() {

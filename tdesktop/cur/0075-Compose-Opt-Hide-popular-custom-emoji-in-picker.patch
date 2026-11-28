@@ -5,18 +5,18 @@ Subject: [PATCH] (Compose)(Opt) Hide popular custom emoji in picker
 
 
 diff --git a/Telegram/SourceFiles/chat_helpers/emoji_list_widget.cpp b/Telegram/SourceFiles/chat_helpers/emoji_list_widget.cpp
-index 59402c6478..e69b429fb8 100644
+index ed03b46f74..70c46c62d1 100644
 --- a/Telegram/SourceFiles/chat_helpers/emoji_list_widget.cpp
 +++ b/Telegram/SourceFiles/chat_helpers/emoji_list_widget.cpp
-@@ -54,6 +54,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
- #include "main/main_session.h"
- #include "main/main_session_settings.h"
- #include "mainwidget.h"
+@@ -58,6 +58,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
+ #include "ui/ui_utility.h"
+ #include "window/window_media_preview.h"
+ #include "window/window_session_controller.h"
 +#include "yukigram/settings/hide_popular_emoji_picker.h"
- #include "core/core_settings.h"
- #include "core/application.h"
- #include "settings/sections/settings_premium.h"
-@@ -3572,6 +3573,9 @@ void EmojiListWidget::refreshCustom() {
+ 
+ #include "styles/style_chat_helpers.h"
+ #include "styles/style_menu_icons.h"
+@@ -3573,6 +3574,9 @@ void EmojiListWidget::refreshCustom() {
  	const auto push = [&](uint64 setId, bool installed) {
  		const auto megagroup = _megagroupSet
  			&& (setId == Data::Stickers::MegagroupSetId);

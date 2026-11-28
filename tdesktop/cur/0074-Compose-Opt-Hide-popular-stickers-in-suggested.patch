@@ -5,7 +5,7 @@ Subject: [PATCH] (Compose)(Opt) Hide popular stickers in suggested
 
 
 diff --git a/Telegram/SourceFiles/chat_helpers/field_autocomplete.cpp b/Telegram/SourceFiles/chat_helpers/field_autocomplete.cpp
-index d35f358239..0f030f8084 100644
+index bff60a6ece..577c819ba9 100644
 --- a/Telegram/SourceFiles/chat_helpers/field_autocomplete.cpp
 +++ b/Telegram/SourceFiles/chat_helpers/field_autocomplete.cpp
 @@ -33,6 +33,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
@@ -16,7 +16,7 @@ index d35f358239..0f030f8084 100644
  #include "lang/lang_keys.h"
  #include "lottie/lottie_single_player.h"
  #include "main/main_session.h"
-@@ -466,6 +467,10 @@ FieldAutocomplete::StickerRows FieldAutocomplete::getStickerSuggestions() {
+@@ -467,6 +468,10 @@ FieldAutocomplete::StickerRows FieldAutocomplete::getStickerSuggestions() {
  	const auto list = data->getListByEmoji({ _emoji }, _stickersSeed);
  	auto result = ranges::views::all(
  		list

@@ -5,18 +5,18 @@ Subject: [PATCH] (Style)(Opt) Wide messages
 
 
 diff --git a/Telegram/SourceFiles/data/data_media_types.cpp b/Telegram/SourceFiles/data/data_media_types.cpp
-index 48795daf55..94c277204e 100644
+index e413e0a1f7..1543ab3a68 100644
 --- a/Telegram/SourceFiles/data/data_media_types.cpp
 +++ b/Telegram/SourceFiles/data/data_media_types.cpp
-@@ -9,6 +9,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
- 
- #include "base/random.h"
- #include "boxes/send_credits_box.h" // CreditsEmoji.
+@@ -60,6 +60,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
+ #include "history/view/media/history_view_web_page.h"
+ #include "history/view/history_view_element.h"
+ #include "history/view/history_view_item_preview.h"
 +#include "yukigram/settings/wide_messages.h"
  #include "history/history.h"
  #include "history/history_item.h" // CreateMedia.
  #include "history/history_item_components.h"
-@@ -1073,7 +1074,7 @@ std::unique_ptr<HistoryView::Media> MediaPhoto::createView(
+@@ -1074,7 +1075,7 @@ std::unique_ptr<HistoryView::Media> MediaPhoto::createView(
  					message,
  					_chat,
  					_photo,
@@ -26,18 +26,18 @@ index 48795daf55..94c277204e 100644
  		return std::make_unique<HistoryView::Photo>(
  			message,
 diff --git a/Telegram/SourceFiles/history/history_inner_widget.cpp b/Telegram/SourceFiles/history/history_inner_widget.cpp
-index cccecc4639..3949570ee0 100644
+index f12499b4aa..8de8e0691b 100644
 --- a/Telegram/SourceFiles/history/history_inner_widget.cpp
 +++ b/Telegram/SourceFiles/history/history_inner_widget.cpp
-@@ -15,6 +15,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
- #include "core/click_handler_types.h"
- #include "core/phone_click_handler.h"
- #include "data/data_chat_participant_status.h"
+@@ -57,6 +57,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
+ #include "data/data_session.h"
+ #include "data/data_user.h"
+ #include "dialogs/ui/dialogs_video_userpic.h"
 +#include "yukigram/settings/wide_messages.h"
- #include "history/history_item_helpers.h"
- #include "history/view/controls/history_view_forward_panel.h"
  #include "history/view/controls/history_view_draft_options.h"
-@@ -5626,7 +5627,7 @@ void HistoryInner::mouseActionUpdate() {
+ #include "history/view/controls/history_view_forward_panel.h"
+ #include "history/view/controls/history_view_suggest_options.h"
+@@ -5627,7 +5628,7 @@ void HistoryInner::mouseActionUpdate() {
  					dateWidth += st::msgServicePadding.left() + st::msgServicePadding.right();
  					auto dateLeft = st::msgServiceMargin.left();
  					auto maxwidth = _contentWidth;
@@ -47,18 +47,18 @@ index cccecc4639..3949570ee0 100644
  							maxwidth,
  							int32(st::msgMaxWidth
 diff --git a/Telegram/SourceFiles/history/view/history_view_element.cpp b/Telegram/SourceFiles/history/view/history_view_element.cpp
-index a84aae9ab2..086bf0570e 100644
+index 4a2083ff6f..d18db49df3 100644
 --- a/Telegram/SourceFiles/history/view/history_view_element.cpp
 +++ b/Telegram/SourceFiles/history/view/history_view_element.cpp
-@@ -9,6 +9,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
- 
- #include "apiwrap.h"
- #include "api/api_transcribes.h"
+@@ -26,6 +26,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
+ #include "data/data_session.h"
+ #include "data/data_todo_list.h"
+ #include "data/data_user.h"
 +#include "yukigram/settings/wide_messages.h"
- #include "history/view/history_view_service_message.h"
- #include "history/view/history_view_message.h"
  #include "history/view/media/history_view_community_added.h"
-@@ -804,7 +805,7 @@ void UnreadBar::paint(
+ #include "history/view/media/history_view_custom_emoji.h"
+ #include "history/view/media/history_view_gram_transfer.h"
+@@ -805,7 +806,7 @@ void UnreadBar::paint(
  	p.setPen(st->historyUnreadBarFg());
  
  	int maxwidth = w;
@@ -68,18 +68,18 @@ index a84aae9ab2..086bf0570e 100644
  			maxwidth,
  			st::msgMaxWidth
 diff --git a/Telegram/SourceFiles/history/view/history_view_list_widget.cpp b/Telegram/SourceFiles/history/view/history_view_list_widget.cpp
-index f6cd958982..ee771b6811 100644
+index 4922653ac7..0b079c5e96 100644
 --- a/Telegram/SourceFiles/history/view/history_view_list_widget.cpp
 +++ b/Telegram/SourceFiles/history/view/history_view_list_widget.cpp
-@@ -11,6 +11,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
- #include "base/unixtime.h"
- #include "base/qt/qt_key_modifiers.h"
- #include "base/qt/qt_common_adapters.h"
+@@ -67,6 +67,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
+ #include "history/view/history_view_top_peers_selector.h"
+ #include "history/view/history_view_touch_speed.h"
+ #include "history/view/history_view_translate_tracker.h"
 +#include "yukigram/settings/wide_messages.h"
  #include "history/history.h"
  #include "history/history_item.h"
  #include "history/history_item_components.h"
-@@ -5697,7 +5698,7 @@ void ListWidget::mouseActionUpdate() {
+@@ -5698,7 +5699,7 @@ void ListWidget::mouseActionUpdate() {
  					dateWidth += st::msgServicePadding.left() + st::msgServicePadding.right();
  					auto dateLeft = st::msgServiceMargin.left();
  					auto maxwidth = view->width();
@@ -89,18 +89,18 @@ index f6cd958982..ee771b6811 100644
  							maxwidth,
  							int32(st::msgMaxWidth
 diff --git a/Telegram/SourceFiles/history/view/history_view_message.cpp b/Telegram/SourceFiles/history/view/history_view_message.cpp
-index 3c3ed76fe0..6c3959c1d6 100644
+index eacdc4827c..c2ba730ed6 100644
 --- a/Telegram/SourceFiles/history/view/history_view_message.cpp
 +++ b/Telegram/SourceFiles/history/view/history_view_message.cpp
-@@ -16,6 +16,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
+@@ -19,6 +19,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
  #include "core/click_handler_types.h" // ClickHandlerContext
  #include "core/ui_integration.h"
  #include "core/update_checker.h"
 +#include "yukigram/settings/wide_messages.h"
- #include "history/view/history_view_cursor_state.h"
- #include "history/history_item_components.h"
- #include "history/history_item_helpers.h"
-@@ -6741,7 +6742,7 @@ int Message::resizeContentGetHeight(int newWidth) {
+ #include "history/view/media/history_view_media_generic.h"
+ #include "history/view/media/history_view_suggest_decision.h"
+ #include "history/view/media/history_view_web_page.h"
+@@ -6742,7 +6743,7 @@ int Message::resizeContentGetHeight(int newWidth) {
  		}
  	}
  	accumulate_min(contentWidth, maxWidth());
@@ -109,7 +109,7 @@ index 3c3ed76fe0..6c3959c1d6 100644
  		? 0x3FFFFFF
  		: std::max({
  			st::msgMaxWidth,
-@@ -6825,7 +6826,7 @@ int Message::resizeContentGetHeight(int newWidth) {
+@@ -6826,7 +6827,7 @@ int Message::resizeContentGetHeight(int newWidth) {
  		if (reactionsInBubble) {
  			_reactions->resizeGetHeight(textWidth);
  		}
@@ -119,18 +119,18 @@ index 3c3ed76fe0..6c3959c1d6 100644
  				newHeight += media->height() - media->minHeight();
  				if (check) {
 diff --git a/Telegram/SourceFiles/history/view/history_view_service_message.cpp b/Telegram/SourceFiles/history/view/history_view_service_message.cpp
-index 29bef2aec9..4e3e26d273 100644
+index e42b8e91cb..ae9aea1177 100644
 --- a/Telegram/SourceFiles/history/view/history_view_service_message.cpp
 +++ b/Telegram/SourceFiles/history/view/history_view_service_message.cpp
-@@ -14,6 +14,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
+@@ -19,6 +19,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
  #include "history/history_item.h"
  #include "history/history_item_components.h"
  #include "history/history_item_helpers.h"
 +#include "yukigram/settings/wide_messages.h"
- #include "data/data_abstract_structure.h"
- #include "data/data_chat.h"
- #include "data/data_channel.h"
-@@ -157,7 +158,7 @@ void PaintPreparedDate(
+ #include "info/profile/info_profile_cover.h"
+ #include "lang/lang_keys.h"
+ #include "mainwidget.h"
+@@ -158,7 +159,7 @@ void PaintPreparedDate(
  		int w,
  		bool chatWide) {
  	int left = st::msgServiceMargin.left();
@@ -139,7 +139,7 @@ index 29bef2aec9..4e3e26d273 100644
  		? std::min(w, WideChatWidth())
  		: w;
  	w = maxwidth - st::msgServiceMargin.left() - st::msgServiceMargin.left();
-@@ -469,7 +470,7 @@ bool Service::consumeHorizontalScroll(
+@@ -470,7 +471,7 @@ bool Service::consumeHorizontalScroll(
  
  QRect Service::countGeometry() const {
  	auto result = QRect(0, 0, width(), height());
@@ -148,7 +148,7 @@ index 29bef2aec9..4e3e26d273 100644
  		result.setWidth(std::min(
  			result.width(),
  			st::msgMaxWidth
-@@ -512,7 +513,7 @@ QSize Service::performCountCurrentSize(int newWidth) {
+@@ -513,7 +514,7 @@ QSize Service::performCountCurrentSize(int newWidth) {
  	const auto media = this->media();
  	const auto mediaDisplayed = media && media->isDisplayed();
  	auto contentWidth = newWidth;
@@ -158,18 +158,18 @@ index 29bef2aec9..4e3e26d273 100644
  	}
  	contentWidth -= st::msgServiceMargin.left() + st::msgServiceMargin.left(); // two small margins
 diff --git a/Telegram/SourceFiles/history/view/media/history_view_document.cpp b/Telegram/SourceFiles/history/view/media/history_view_document.cpp
-index a11530c4f1..457927f733 100644
+index efaf2b713f..ae4f638f16 100644
 --- a/Telegram/SourceFiles/history/view/media/history_view_document.cpp
 +++ b/Telegram/SourceFiles/history/view/media/history_view_document.cpp
-@@ -18,6 +18,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
- #include "history/history_item_components.h"
- #include "history/history_item.h"
- #include "history/history.h"
+@@ -10,6 +10,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
+ #include "api/api_transcribes.h"
+ #include "apiwrap.h"
+ #include "base/random.h"
 +#include "yukigram/settings/wide_messages.h"
  #include "core/click_handler_types.h" // kDocumentFilenameTooltipProperty.
- #include "history/view/history_view_element.h"
- #include "history/view/history_view_message.h"
-@@ -601,8 +602,10 @@ QSize Document::countOptimalSize() {
+ #include "data/data_document.h"
+ #include "data/data_document_media.h"
+@@ -602,8 +603,10 @@ QSize Document::countOptimalSize() {
  
  	if (const auto named = Get<HistoryDocumentNamed>()) {
  		accumulate_max(maxWidth, tleft + named->name.maxWidth() + tright);
@@ -181,18 +181,18 @@ index a11530c4f1..457927f733 100644
  		const auto maxWaveformWidth = ::Media::Player::kWaveformSamplesCount *
  			(st::msgWaveformBar + st::msgWaveformSkip);
 diff --git a/Telegram/SourceFiles/history/view/media/history_view_location.cpp b/Telegram/SourceFiles/history/view/media/history_view_location.cpp
-index e5958126ad..2d1353daf7 100644
+index 86e2285e0b..41438788a1 100644
 --- a/Telegram/SourceFiles/history/view/media/history_view_location.cpp
 +++ b/Telegram/SourceFiles/history/view/media/history_view_location.cpp
-@@ -15,6 +15,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
- #include "history/view/history_view_element.h"
- #include "history/view/history_view_message.h"
- #include "history/view/history_view_cursor_state.h"
+@@ -18,6 +18,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
+ #include "history/history_item.h"
+ #include "history/history_item_components.h"
+ #include "history/history_location_manager.h"
 +#include "yukigram/settings/wide_messages.h"
  #include "lang/lang_keys.h"
  #include "ui/chat/chat_style.h"
- #include "ui/dynamic_thumbnails.h"
-@@ -312,6 +313,9 @@ QSize Location::countOptimalSize() {
+ #include "ui/image/image.h"
+@@ -313,6 +314,9 @@ QSize Location::countOptimalSize() {
  
  	if (_parent->hasBubble()) {
  		if (!_title.isEmpty()) {
@@ -202,7 +202,7 @@ index e5958126ad..2d1353daf7 100644
  			minHeight += std::min(
  				_title.countHeight(maxWidth
  					- st::msgPadding.left()
-@@ -319,6 +323,9 @@ QSize Location::countOptimalSize() {
+@@ -320,6 +324,9 @@ QSize Location::countOptimalSize() {
  				2 * st::webPageTitleFont->height);
  		}
  		if (!_description.isEmpty()) {
@@ -212,7 +212,7 @@ index e5958126ad..2d1353daf7 100644
  			minHeight += std::min(
  				_description.countHeight(maxWidth
  					- st::msgPadding.left()
-@@ -346,11 +353,7 @@ QSize Location::countCurrentSize(int newWidth) {
+@@ -347,11 +354,7 @@ QSize Location::countCurrentSize(int newWidth) {
  		tw = st::maxMediaSize;
  	}
  	auto newHeight = th;
@@ -226,18 +226,18 @@ index e5958126ad..2d1353daf7 100644
  		? std::max(_parent->minWidthForMedia(), 1)
  		: std::clamp(
 diff --git a/Telegram/SourceFiles/history/view/media/history_view_media_common.cpp b/Telegram/SourceFiles/history/view/media/history_view_media_common.cpp
-index 5aac8c9d36..5951b30e31 100644
+index be5eb375f6..e08abe26b3 100644
 --- a/Telegram/SourceFiles/history/view/media/history_view_media_common.cpp
 +++ b/Telegram/SourceFiles/history/view/media/history_view_media_common.cpp
-@@ -30,6 +30,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
- #include "data/data_wall_paper.h"
- #include "data/data_media_types.h"
+@@ -18,6 +18,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
+ #include "data/data_session.h"
  #include "data/data_user.h"
+ #include "data/data_wall_paper.h"
 +#include "yukigram/settings/wide_messages.h"
- #include "history/view/history_view_element.h"
+ #include "history/view/media/history_view_document.h"
+ #include "history/view/media/history_view_gif.h"
  #include "history/view/media/history_view_media_grouped.h"
- #include "history/view/media/history_view_photo.h"
-@@ -320,7 +321,7 @@ QImage PrepareWithBlurredBackground(
+@@ -321,7 +322,7 @@ QImage PrepareWithBlurredBackground(
  QSize CountDesiredMediaSize(QSize original) {
  	return DownscaledSize(
  		style::ConvertScale(original),
@@ -247,18 +247,18 @@ index 5aac8c9d36..5951b30e31 100644
  
  QSize CountMediaSize(QSize desired, int newWidth) {
 diff --git a/Telegram/SourceFiles/history/view/media/history_view_media_grouped.cpp b/Telegram/SourceFiles/history/view/media/history_view_media_grouped.cpp
-index 61f27465a1..a79b35fa28 100644
+index 7eba56afce..22eb0b29e8 100644
 --- a/Telegram/SourceFiles/history/view/media/history_view_media_grouped.cpp
 +++ b/Telegram/SourceFiles/history/view/media/history_view_media_grouped.cpp
-@@ -13,6 +13,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
- #include "history/view/history_view_element.h"
- #include "history/view/history_view_cursor_state.h"
- #include "history/view/history_view_message.h"
+@@ -7,6 +7,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
+ */
+ #include "history/view/media/history_view_media_grouped.h"
+ 
 +#include "yukigram/settings/wide_messages.h"
  #include "data/data_document.h"
  #include "data/data_media_types.h"
  #include "data/data_session.h"
-@@ -171,7 +172,7 @@ QSize GroupedMedia::countOptimalSize() {
+@@ -172,7 +173,7 @@ QSize GroupedMedia::countOptimalSize() {
  	const auto layout = (_mode == Mode::Grid)
  		? Ui::LayoutMediaGroup(
  			sizes,
@@ -268,18 +268,18 @@ index 61f27465a1..a79b35fa28 100644
  			st::historyGroupSkip)
  		: LayoutPlaylist(sizes);
 diff --git a/Telegram/SourceFiles/history/view/media/history_view_photo.cpp b/Telegram/SourceFiles/history/view/media/history_view_photo.cpp
-index 4a563307fe..703a255dd2 100644
+index 6549efcffe..e1bd1dd169 100644
 --- a/Telegram/SourceFiles/history/view/media/history_view_photo.cpp
 +++ b/Telegram/SourceFiles/history/view/media/history_view_photo.cpp
-@@ -16,6 +16,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
- #include "history/view/history_view_cursor_state.h"
- #include "history/view/media/history_view_media_common.h"
- #include "history/view/media/history_view_media_spoiler.h"
+@@ -15,6 +15,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
+ #include "data/data_file_origin.h"
+ #include "data/data_photo.h"
+ #include "data/data_photo_media.h"
 +#include "yukigram/settings/wide_messages.h"
- #include "lang/lang_keys.h"
- #include "media/streaming/media_streaming_instance.h"
- #include "media/streaming/media_streaming_player.h"
-@@ -345,7 +346,7 @@ QSize Photo::countOptimalSize() {
+ #include "data/data_session.h"
+ #include "data/data_stories.h"
+ #include "data/data_streaming.h"
+@@ -346,7 +347,7 @@ QSize Photo::countOptimalSize() {
  		(_parent->hasBubble()
  			? st::historyPhotoBubbleMinWidth
  			: st::minPhotoSize),
@@ -288,7 +288,7 @@ index 4a563307fe..703a255dd2 100644
  	const auto maxActualWidth = std::max(scaled.width(), minWidth);
  	auto maxWidth = std::max(maxActualWidth, scaled.height());
  	auto minHeight = std::max(scaled.height(), st::minPhotoSize);
-@@ -356,9 +357,10 @@ QSize Photo::countOptimalSize() {
+@@ -357,9 +358,10 @@ QSize Photo::countOptimalSize() {
  			const auto maxWithCaption = std::min(
  				st::msgMaxWidth,
  				captionMaxWidth);
@@ -302,7 +302,7 @@ index 4a563307fe..703a255dd2 100644
  			minHeight = adjustHeightForLessCrop(
  				dimensions,
  				{ maxWidth, minHeight });
-@@ -378,7 +380,7 @@ QSize Photo::countCurrentSize(int newWidth) {
+@@ -379,7 +381,7 @@ QSize Photo::countCurrentSize(int newWidth) {
  	const auto hostedInstantView = IsHostedInstantViewMedia(_parent);
  	const auto thumbMaxWidth = hostedInstantView
  		? std::max(newWidth, 1)
@@ -312,10 +312,10 @@ index 4a563307fe..703a255dd2 100644
  		_parent->minWidthForMedia(),
  		std::min(thumbMaxWidth, _parent->hasBubble()
 diff --git a/Telegram/SourceFiles/history/view/media/history_view_web_page.cpp b/Telegram/SourceFiles/history/view/media/history_view_web_page.cpp
-index b0872ad9b0..8dc0b97a6e 100644
+index f6f2afd8ae..933475b72e 100644
 --- a/Telegram/SourceFiles/history/view/media/history_view_web_page.cpp
 +++ b/Telegram/SourceFiles/history/view/media/history_view_web_page.cpp
-@@ -20,6 +20,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
+@@ -18,6 +18,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
  #include "data/data_photo_media.h"
  #include "data/data_session.h"
  #include "data/data_web_page.h"
@@ -323,7 +323,7 @@ index b0872ad9b0..8dc0b97a6e 100644
  #include "history/view/media/history_view_media_common.h"
  #include "history/view/media/history_view_media_generic.h"
  #include "history/view/media/history_view_unique_gift.h"
-@@ -779,6 +780,9 @@ QSize WebPage::countCurrentSize(int newWidth) {
+@@ -780,6 +781,9 @@ QSize WebPage::countCurrentSize(int newWidth) {
  	}
  
  	const auto padding = inBubblePadding() + innerMargin();
@@ -363,18 +363,18 @@ index 6997b8e42f..92c81ab413 100644
  		st.pagePadding.left()
  			+ st.pagePadding.right()
 diff --git a/Telegram/SourceFiles/iv/markdown/iv_markdown_history_view_media.cpp b/Telegram/SourceFiles/iv/markdown/iv_markdown_history_view_media.cpp
-index e607c80cd6..22e6210103 100644
+index 25f95db452..7190b63d44 100644
 --- a/Telegram/SourceFiles/iv/markdown/iv_markdown_history_view_media.cpp
 +++ b/Telegram/SourceFiles/iv/markdown/iv_markdown_history_view_media.cpp
-@@ -48,6 +48,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
- #include "main/main_session_settings.h"
- #include "ui/basic_click_handlers.h"
- #include "window/window_session_controller.h"
-+#include "styles/style_chat.h"
- 
+@@ -49,6 +49,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
  #include "rpl/event_stream.h"
  #include "rpl/filter.h"
-@@ -1027,6 +1028,7 @@ int IvHistoryViewSlideshowBlock::frameHeight(int width) const {
+ #include "rpl/lifetime.h"
++#include "styles/style_chat.h"
+ #include "ui/effects/animations.h"
+ #include "ui/image/image_location.h"
+ #include "ui/basic_click_handlers.h"
+@@ -1028,6 +1029,7 @@ int IvHistoryViewSlideshowBlock::frameHeight(int width) const {
  	for (const auto &original : _slideOriginalSizes) {
  		const auto natural = MediaHeightForWidth(
  			outer,
@@ -383,21 +383,23 @@ index e607c80cd6..22e6210103 100644
  			original.height());
  		result = std::max(result, std::min(natural, outer));
 diff --git a/Telegram/SourceFiles/iv/markdown/iv_markdown_slideshow_chrome.cpp b/Telegram/SourceFiles/iv/markdown/iv_markdown_slideshow_chrome.cpp
-index 4bb831a59a..4cc6b4556d 100644
+index e21beff26e..f2d7d889ad 100644
 --- a/Telegram/SourceFiles/iv/markdown/iv_markdown_slideshow_chrome.cpp
 +++ b/Telegram/SourceFiles/iv/markdown/iv_markdown_slideshow_chrome.cpp
-@@ -8,8 +8,10 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
+@@ -7,10 +7,12 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
+ */
  #include "iv/markdown/iv_markdown_slideshow_chrome.h"
  
- #include "ui/image/image_prepare.h"
 +#include "yukigram/settings/wide_messages.h"
  #include "styles/palette.h"
+ #include "ui/image/image_prepare.h"
+ 
  #include "styles/style_iv.h"
 +#include "styles/style_chat.h"
  
  #include <algorithm>
  #include <cmath>
-@@ -57,15 +59,21 @@ constexpr auto kInactiveDotOpacity = 0.5;
+@@ -58,15 +60,21 @@ constexpr auto kInactiveDotOpacity = 0.5;
  
  } // namespace
  
@@ -434,7 +436,7 @@ index 1ed17984a1..97148ec117 100644
  	int aspectHeight);
  
 diff --git a/Telegram/SourceFiles/window/themes/window_theme_preview.cpp b/Telegram/SourceFiles/window/themes/window_theme_preview.cpp
-index e6e36389bf..bae300637f 100644
+index c00547ea67..4bf978f539 100644
 --- a/Telegram/SourceFiles/window/themes/window_theme_preview.cpp
 +++ b/Telegram/SourceFiles/window/themes/window_theme_preview.cpp
 @@ -11,6 +11,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
@@ -442,10 +444,10 @@ index e6e36389bf..bae300637f 100644
  #include "lottie/lottie_icon.h"
  #include "platform/platform_window_title.h"
 +#include "yukigram/settings/wide_messages.h"
- #include "ui/text/text_options.h"
- #include "ui/text/text_utilities.h"
- #include "ui/empty_userpic.h"
-@@ -268,7 +269,9 @@ void Generator::addAudioBubble(QVector<int> waveform, int waveactive, QString wa
+ #include "ui/chat/chat_style.h"
+ #include "ui/chat/chat_theme.h"
+ #include "ui/chat/message_bubble.h"
+@@ -269,7 +270,9 @@ void Generator::addAudioBubble(QVector<int> waveform, int waveactive, QString wa
  	const auto &st = st::msgFileLayout;
  	auto tleft = st.padding.left() + st.thumbSize + st.thumbSkip;
  	accumulate_max(width, tleft + st::normalFont->width(wavestatus) + skipBlock.width() + st::msgPadding.right());
@@ -455,7 +457,7 @@ index e6e36389bf..bae300637f 100644
  
  	auto height = st.padding.top() + st.thumbSize + st.padding.bottom();
  	addBubble(std::move(bubble), width, height, date, status);
-@@ -301,7 +304,9 @@ void Generator::addTextBubble(QString text, QString date, Status status) {
+@@ -302,7 +305,9 @@ void Generator::addTextBubble(QString text, QString date, Status status) {
  
  	auto width = _history.width() - st::msgMargin.left() - st::msgMargin.right();
  	accumulate_min(width, st::msgPadding.left() + bubble.text.maxWidth() + st::msgPadding.right());
@@ -465,7 +467,7 @@ index e6e36389bf..bae300637f 100644
  
  	auto textWidth = std::max(
  		width - st::msgPadding.left() - st::msgPadding.right(),
-@@ -332,7 +337,9 @@ void Generator::addPhotoBubble(QString image, QString caption, QString date, Sta
+@@ -333,7 +338,9 @@ void Generator::addPhotoBubble(QString image, QString caption, QString date, Sta
  
  	auto width = _history.width() - st::msgMargin.left() - st::msgMargin.right();
  	accumulate_min(width, bubble.photoWidth);

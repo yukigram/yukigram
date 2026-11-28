@@ -5,7 +5,7 @@ Subject: [PATCH] (Audio)(Opt) Call bitrate band
 
 
 diff --git a/Telegram/SourceFiles/calls/calls_call.cpp b/Telegram/SourceFiles/calls/calls_call.cpp
-index 22553a40fe..2d4849ac31 100644
+index d0d8c0c328..f7fc8f2f24 100644
 --- a/Telegram/SourceFiles/calls/calls_call.cpp
 +++ b/Telegram/SourceFiles/calls/calls_call.cpp
 @@ -32,6 +32,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
@@ -26,13 +26,13 @@ index 22553a40fe..2d4849ac31 100644
  	const auto &serverConfig = _user->session().serverConfig();
  
 diff --git a/Telegram/SourceFiles/calls/group/calls_group_call.cpp b/Telegram/SourceFiles/calls/group/calls_group_call.cpp
-index 65e86ca13b..5c731f467d 100644
+index 8f30956b2a..b402b10cc0 100644
 --- a/Telegram/SourceFiles/calls/group/calls_group_call.cpp
 +++ b/Telegram/SourceFiles/calls/group/calls_group_call.cpp
 @@ -39,6 +39,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
- #include "webrtc/webrtc_video_track.h"
  #include "webrtc/webrtc_create_adm.h"
  #include "webrtc/webrtc_environment.h"
+ #include "webrtc/webrtc_video_track.h"
 +#include "yukigram/settings/audio_bitrate.h"
  
  #include <tgcalls/group/GroupInstanceCustomImpl.h>

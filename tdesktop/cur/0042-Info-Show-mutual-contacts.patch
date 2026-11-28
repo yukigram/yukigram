@@ -5,10 +5,10 @@ Subject: [PATCH] (Info) Show mutual contacts
 
 
 diff --git a/Telegram/SourceFiles/boxes/contacts_box.cpp b/Telegram/SourceFiles/boxes/contacts_box.cpp
-index af2d4f5929..0c533e9ee2 100644
+index f7aa140598..da9843eb5b 100644
 --- a/Telegram/SourceFiles/boxes/contacts_box.cpp
 +++ b/Telegram/SourceFiles/boxes/contacts_box.cpp
-@@ -44,9 +44,15 @@ public:
+@@ -45,9 +45,15 @@ public:
  		int y,
  		int outerWidth) override;
  
@@ -24,7 +24,7 @@ index af2d4f5929..0c533e9ee2 100644
  
  };
  
-@@ -56,7 +62,8 @@ SelectableContactRow::SelectableContactRow(
+@@ -57,7 +63,8 @@ SelectableContactRow::SelectableContactRow(
  	Fn<void(not_null<PeerListRow*>)> repaint)
  : PeerListRow(user)
  , _selecting(std::move(selecting))
@@ -34,7 +34,7 @@ index af2d4f5929..0c533e9ee2 100644
  	_check.setDisplayInactive(true);
  }
  
-@@ -81,6 +88,30 @@ void SelectableContactRow::paintUserpicOverlay(
+@@ -82,6 +89,30 @@ void SelectableContactRow::paintUserpicOverlay(
  	_check.paint(p, x + shift, y + shift, outerWidth);
  }
  

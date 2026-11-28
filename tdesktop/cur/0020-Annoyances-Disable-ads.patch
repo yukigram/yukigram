@@ -5,7 +5,7 @@ Subject: [PATCH] (Annoyances) Disable ads
 
 
 diff --git a/Telegram/SourceFiles/data/components/sponsored_messages.cpp b/Telegram/SourceFiles/data/components/sponsored_messages.cpp
-index ef9712037b..c3710290cf 100644
+index 5c68109bc4..7700919b36 100644
 --- a/Telegram/SourceFiles/data/components/sponsored_messages.cpp
 +++ b/Telegram/SourceFiles/data/components/sponsored_messages.cpp
 @@ -302,25 +302,14 @@ HistoryItem *SponsoredMessages::injectItem(
@@ -36,10 +36,10 @@ index ef9712037b..c3710290cf 100644
  }
  
 diff --git a/Telegram/SourceFiles/dialogs/dialogs_inner_widget.cpp b/Telegram/SourceFiles/dialogs/dialogs_inner_widget.cpp
-index 3a9e279678..7a940701a6 100644
+index ceb9097a3f..0478ed378c 100644
 --- a/Telegram/SourceFiles/dialogs/dialogs_inner_widget.cpp
 +++ b/Telegram/SourceFiles/dialogs/dialogs_inner_widget.cpp
-@@ -5090,6 +5090,7 @@ void InnerWidget::peerSearchReceived(Api::PeerSearchResult result) {
+@@ -5108,6 +5108,7 @@ void InnerWidget::peerSearchReceived(Api::PeerSearchResult result) {
  		if (inlist(peer) || _sponsoredRemoved.contains(peer)) {
  			continue;
  		}

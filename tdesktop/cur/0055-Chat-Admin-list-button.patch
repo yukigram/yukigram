@@ -20,26 +20,21 @@ index 0000000000..07bc0f276e
 +    " stroke="#fff" fill="#0000" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
 +</svg>
 diff --git a/Telegram/SourceFiles/history/view/history_view_top_bar_widget.cpp b/Telegram/SourceFiles/history/view/history_view_top_bar_widget.cpp
-index b2af945260..03f15c6e2e 100644
+index 1368c98e59..a0582d6fa9 100644
 --- a/Telegram/SourceFiles/history/view/history_view_top_bar_widget.cpp
 +++ b/Telegram/SourceFiles/history/view/history_view_top_bar_widget.cpp
-@@ -12,6 +12,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
- #include "history/view/history_view_send_action.h"
- #include "boxes/add_contact_box.h"
- #include "ui/boxes/confirm_box.h"
-+#include "boxes/peers/edit_participants_box.h"
- #include "info/info_memento.h"
- #include "info/info_controller.h"
- #include "info/profile/info_profile_values.h"
-@@ -63,6 +64,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
- #include "data/data_send_action.h"
- #include "dialogs/dialogs_main_list.h"
- #include "chat_helpers/emoji_interactions.h"
-+#include "yukigram/settings/quick_admin_list.h"
- #include "yukigram/settings/quick_recent_actions.h"
+@@ -13,8 +13,10 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
  #include "base/call_delayed.h"
  #include "base/unixtime.h"
-@@ -131,6 +133,7 @@ TopBarWidget::TopBarWidget(
+ #include "boxes/add_contact_box.h"
++#include "boxes/peers/edit_participants_box.h"
+ #include "calls/calls_instance.h"
+ #include "chat_helpers/emoji_interactions.h"
++#include "yukigram/settings/quick_admin_list.h"
+ #include "core/application.h"
+ #include "core/core_settings.h"
+ #include "core/shortcuts.h"
+@@ -132,6 +134,7 @@ TopBarWidget::TopBarWidget(
  , _groupCall(this, st::topBarGroupCall)
  , _search(this, st::topBarSearch)
  , _recentActions(this, st::topBarRecentActions)
@@ -47,7 +42,7 @@ index b2af945260..03f15c6e2e 100644
  , _infoToggle(this, st::topBarInfo)
  , _menuToggle(this, st::topBarMenuToggle)
  , _titlePeerText(st::windowMinWidth / 3)
-@@ -168,6 +171,12 @@ TopBarWidget::TopBarWidget(
+@@ -169,6 +172,12 @@ TopBarWidget::TopBarWidget(
  		const auto channel = _activeChat.key.peer()->asChannel();
  		_controller->showSection(std::make_shared<AdminLog::SectionMemento>(channel));
  	});
@@ -60,7 +55,7 @@ index b2af945260..03f15c6e2e 100644
  	_infoToggle->setClickedCallback([=] { toggleInfoSection(); });
  	_back->setAcceptBoth();
  	_back->addClickHandler([=](Qt::MouseButton) {
-@@ -1310,6 +1319,10 @@ void TopBarWidget::updateControlsGeometry() {
+@@ -1311,6 +1320,10 @@ void TopBarWidget::updateControlsGeometry() {
  		_infoToggle->moveToRight(_rightTaken, otherButtonsTop);
  		_rightTaken += _infoToggle->width();
  	}
@@ -71,7 +66,7 @@ index b2af945260..03f15c6e2e 100644
  	_recentActions->moveToRight(_rightTaken, otherButtonsTop);
  	if (!_recentActions->isHidden()) {
  		_rightTaken += _recentActions->width() + st::topBarSkip;
-@@ -1457,6 +1470,30 @@ void TopBarWidget::updateControlsVisibility() {
+@@ -1458,6 +1471,30 @@ void TopBarWidget::updateControlsVisibility() {
  		return false;
  	}();
  	_recentActions->setVisible(isAdmin);
@@ -103,7 +98,7 @@ index b2af945260..03f15c6e2e 100644
  		if (const auto peer = _activeChat.key.peer()) {
  			if (const auto user = peer->asUser()) {
 diff --git a/Telegram/SourceFiles/history/view/history_view_top_bar_widget.h b/Telegram/SourceFiles/history/view/history_view_top_bar_widget.h
-index 379f468954..8b3221f8e6 100644
+index 970b9214cb..90bbd5f714 100644
 --- a/Telegram/SourceFiles/history/view/history_view_top_bar_widget.h
 +++ b/Telegram/SourceFiles/history/view/history_view_top_bar_widget.h
 @@ -256,6 +256,7 @@ private:

@@ -5,18 +5,19 @@ Subject: [PATCH] (Style)(Opt) Hide reply background emoji
 
 
 diff --git a/Telegram/SourceFiles/history/view/history_view_reply.cpp b/Telegram/SourceFiles/history/view/history_view_reply.cpp
-index 0b546cacad..b596166a92 100644
+index fc6be2a759..b596166a92 100644
 --- a/Telegram/SourceFiles/history/view/history_view_reply.cpp
 +++ b/Telegram/SourceFiles/history/view/history_view_reply.cpp
-@@ -36,6 +36,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
+@@ -36,7 +36,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
  #include "ui/painter.h"
  #include "ui/power_saving.h"
  #include "window/window_session_controller.h"
+-
 +#include "yukigram/settings/hide_reply_background_emoji.h"
  #include "styles/style_chat.h"
  #include "styles/style_dialogs.h"
  #include "styles/style_polls.h"
-@@ -293,6 +294,9 @@ void FillBackgroundEmoji(
+@@ -294,6 +294,9 @@ void FillBackgroundEmoji(
  		bool quote,
  		const Ui::BackgroundEmojiCache &cache,
  		const QImage &firstGiftFrame) {

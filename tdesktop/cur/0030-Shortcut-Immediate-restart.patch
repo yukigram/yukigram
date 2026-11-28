@@ -5,18 +5,18 @@ Subject: [PATCH] (Shortcut) Immediate restart
 
 
 diff --git a/Telegram/SourceFiles/settings/sections/settings_main.cpp b/Telegram/SourceFiles/settings/sections/settings_main.cpp
-index 70e1b9542c..120734b0ea 100644
+index 8de0da0665..33a8f7165b 100644
 --- a/Telegram/SourceFiles/settings/sections/settings_main.cpp
 +++ b/Telegram/SourceFiles/settings/sections/settings_main.cpp
-@@ -39,6 +39,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
+@@ -37,6 +37,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
  #include "lang/lang_cloud_manager.h"
  #include "lang/lang_instance.h"
  #include "lang/lang_keys.h"
 +#include "yukigram/lang.h"
  #include "lottie/lottie_icon.h"
- #include "menu/menu_checked_action.h"
  #include "main/main_account.h"
-@@ -716,6 +717,13 @@ void Main::fillTopBarMenu(const Ui::Menu::MenuCallback &addAction) {
+ #include "main/main_app_config.h"
+@@ -715,6 +716,13 @@ void Main::fillTopBarMenu(const Ui::Menu::MenuCallback &addAction) {
  			&st::menuIconEdit);
  	}
  	const auto window = &controller()->window();

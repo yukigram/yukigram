@@ -5,10 +5,10 @@ Subject: [PATCH] (Interface) Show custom title in group call bar
 
 
 diff --git a/Telegram/SourceFiles/ui/chat/group_call_bar.cpp b/Telegram/SourceFiles/ui/chat/group_call_bar.cpp
-index 5870107971..bce1a1db62 100644
+index 5c11edec4a..9c8adf2647 100644
 --- a/Telegram/SourceFiles/ui/chat/group_call_bar.cpp
 +++ b/Telegram/SourceFiles/ui/chat/group_call_bar.cpp
-@@ -297,17 +297,17 @@ void GroupCallBar::paintTitleAndStatus(Painter &p) {
+@@ -298,17 +298,17 @@ void GroupCallBar::paintTitleAndStatus(Painter &p) {
  		left,
  		titleTop,
  		width,

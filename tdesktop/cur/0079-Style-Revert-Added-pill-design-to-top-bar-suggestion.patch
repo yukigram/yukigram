@@ -6,10 +6,10 @@ Subject: [PATCH] (Style) Revert "Added pill design to top bar suggestion."
 This reverts commit 5a7621eef9c201b84f8c7a178d17a59e645f426a.
 
 diff --git a/Telegram/SourceFiles/dialogs/ui/dialogs_top_bar_suggestion_content.cpp b/Telegram/SourceFiles/dialogs/ui/dialogs_top_bar_suggestion_content.cpp
-index e05dd91606..d2d5abcd06 100644
+index c8f20e813d..ae63c3b248 100644
 --- a/Telegram/SourceFiles/dialogs/ui/dialogs_top_bar_suggestion_content.cpp
 +++ b/Telegram/SourceFiles/dialogs/ui/dialogs_top_bar_suggestion_content.cpp
-@@ -136,6 +136,10 @@ int PaintSuggestionBubbleBackground(
+@@ -137,6 +137,10 @@ int PaintSuggestionBubbleBackground(
  		QRect outer,
  		const Ui::BoxShadow &shadow,
  		int cornerRadius) {
@@ -20,7 +20,7 @@ index e05dd91606..d2d5abcd06 100644
  	const auto &margins = st::dialogsTopBarSuggestionMargins;
  	const auto pill = outer - margins;
  	PaintTopFade(
-@@ -237,19 +241,12 @@ not_null<UnconfirmedAuthWrap*> CreateUnconfirmedAuthContent(
+@@ -238,19 +242,12 @@ not_null<UnconfirmedAuthWrap*> CreateUnconfirmedAuthContent(
  		object_ptr<Ui::VerticalLayout>(parent));
  	wrap->setCollapseProgress(std::move(collapseProgress));
  	const auto content = wrap->entity();
@@ -41,7 +41,7 @@ index e05dd91606..d2d5abcd06 100644
  	Ui::AddSkip(content);
  
  	content->add(
-@@ -329,7 +326,7 @@ not_null<UnconfirmedAuthWrap*> CreateUnconfirmedAuthContent(
+@@ -330,7 +327,7 @@ not_null<UnconfirmedAuthWrap*> CreateUnconfirmedAuthContent(
  			0);
  	}, buttons->lifetime());
  	Ui::AddSkip(content);
@@ -50,7 +50,7 @@ index e05dd91606..d2d5abcd06 100644
  
  	return wrap;
  }
-@@ -372,7 +369,6 @@ void TopBarSuggestionContent::setRightIcon(RightIcon icon) {
+@@ -373,7 +370,6 @@ void TopBarSuggestionContent::setRightIcon(RightIcon icon) {
  	_rightHide = nullptr;
  	_rightArrow = nullptr;
  	_rightIcon = icon;
@@ -58,7 +58,7 @@ index e05dd91606..d2d5abcd06 100644
  	if (icon == RightIcon::Close) {
  		_rightHide = base::make_unique_q<Ui::IconButton>(
  			this,
-@@ -380,15 +376,7 @@ void TopBarSuggestionContent::setRightIcon(RightIcon icon) {
+@@ -381,15 +377,7 @@ void TopBarSuggestionContent::setRightIcon(RightIcon icon) {
  		const auto rightHide = _rightHide.get();
  		sizeValue() | rpl::filter_size(
  		) | rpl::on_next([=](const QSize &s) {
@@ -75,7 +75,7 @@ index e05dd91606..d2d5abcd06 100644
  		}, rightHide->lifetime());
  		rightHide->show();
  	} else if (icon == RightIcon::Arrow) {
-@@ -403,13 +391,9 @@ void TopBarSuggestionContent::setRightIcon(RightIcon icon) {
+@@ -404,13 +392,9 @@ void TopBarSuggestionContent::setRightIcon(RightIcon icon) {
  		sizeValue() | rpl::filter_size(
  		) | rpl::on_next([=](const QSize &s) {
  			const auto &point = st::settingsPremiumArrowShift;
@@ -91,7 +91,7 @@ index e05dd91606..d2d5abcd06 100644
  		}, arrow->lifetime());
  		arrow->show();
  	}
-@@ -432,15 +416,12 @@ void TopBarSuggestionContent::setRightButton(
+@@ -433,15 +417,12 @@ void TopBarSuggestionContent::setRightButton(
  		rpl::single(QString()),
  		st::dialogsTopBarRightButton);
  	_rightButton->setText(std::move(text));
@@ -109,7 +109,7 @@ index e05dd91606..d2d5abcd06 100644
  	}, _rightButton->lifetime());
  	_rightButton->setFullRadius(true);
  	_rightButton->setClickedCallback(std::move(callback));
-@@ -512,21 +493,9 @@ void TopBarSuggestionContent::draw(QPainter &p) {
+@@ -513,21 +494,9 @@ void TopBarSuggestionContent::draw(QPainter &p) {
  	};
  	if (TopBarSuggestionNarrow(width())) {
  		setControlsVisible(false);
@@ -133,7 +133,7 @@ index e05dd91606..d2d5abcd06 100644
  		const auto accentSide = st::dialogsRequestsBubbleIconSize;
  		const auto accent = QRect(
  			pill.x() + (pill.width() - accentSide) / 2,
-@@ -542,31 +511,17 @@ void TopBarSuggestionContent::draw(QPainter &p) {
+@@ -543,31 +512,17 @@ void TopBarSuggestionContent::draw(QPainter &p) {
  		return;
  	}
  	setControlsVisible(true);
@@ -175,7 +175,7 @@ index e05dd91606..d2d5abcd06 100644
  	const auto availableWidthNoPhoto = outer.width()
  		- (_rightArrow
  			? (_rightArrow->width() / 4 * 3) // Takes full height.
-@@ -637,10 +592,10 @@ void TopBarSuggestionContent::draw(QPainter &p) {
+@@ -638,10 +593,10 @@ void TopBarSuggestionContent::draw(QPainter &p) {
  		auto st = Ui::UnreadBadgeStyle();
  		const auto rightInset = _geometry.rightInset
  			? _geometry.rightInset
@@ -188,7 +188,7 @@ index e05dd91606..d2d5abcd06 100644
  			+ (_geometry.cardInnerHeight - st.size) / 2;
  		Ui::PaintUnreadBadge(p, _rightBadgeText, badgeRight, badgeTop, st);
  	}
-@@ -711,23 +666,19 @@ int TopBarSuggestionContent::resizeGetHeight(int newWidth) {
+@@ -712,23 +667,19 @@ int TopBarSuggestionContent::resizeGetHeight(int newWidth) {
  			fullHeight * (1. - _collapseProgress)));
  	}
  	if (TopBarSuggestionNarrow(newWidth)) {
@@ -214,7 +214,7 @@ index e05dd91606..d2d5abcd06 100644
  		- (_rightArrow
  			? (_rightArrow->width() / 4 * 3) // Takes full height.
  			: 0)
-@@ -744,7 +695,6 @@ int TopBarSuggestionContent::resizeGetHeight(int newWidth) {
+@@ -745,7 +696,6 @@ int TopBarSuggestionContent::resizeGetHeight(int newWidth) {
  			availableWidthNoButton,
  			newWidth
  				- rightButtonSkip(outerHeight)
@@ -222,7 +222,7 @@ index e05dd91606..d2d5abcd06 100644
  				- _leftPadding);
  	};
  	// The button inset grows with the height, which can wrap more text.
-@@ -762,7 +712,7 @@ int TopBarSuggestionContent::resizeGetHeight(int newWidth) {
+@@ -763,7 +713,7 @@ int TopBarSuggestionContent::resizeGetHeight(int newWidth) {
  	if (!settled) {
  		const auto tallest = (_geometry.cardInnerHeight
  			? _geometry.cardInnerHeight
@@ -231,7 +231,7 @@ index e05dd91606..d2d5abcd06 100644
  		const auto available = availableFor(tallest);
  		outerHeight = (available > 0) ? fullHeightFor(available) : tallest;
  	}
-@@ -770,11 +720,10 @@ int TopBarSuggestionContent::resizeGetHeight(int newWidth) {
+@@ -771,11 +721,10 @@ int TopBarSuggestionContent::resizeGetHeight(int newWidth) {
  }
  
  int TopBarSuggestionContent::fullHeightFor(int availableWidth) const {
@@ -244,7 +244,7 @@ index e05dd91606..d2d5abcd06 100644
  	}
  	const auto hasSecondLineTitle
  		= (availableWidth < _contentTitle.maxWidth());
-@@ -805,7 +754,7 @@ int TopBarSuggestionContent::fullHeightFor(int availableWidth) const {
+@@ -806,7 +755,7 @@ int TopBarSuggestionContent::fullHeightFor(int availableWidth) const {
  	const auto capped = std::min(
  		natural,
  		st::sponsoredMessageBarMaxHeight);
@@ -253,7 +253,7 @@ index e05dd91606..d2d5abcd06 100644
  }
  
  void TopBarSuggestionContent::setCollapseProgress(
-@@ -845,25 +794,15 @@ void TopBarSuggestionContent::setLeadingWidget(Ui::RpWidget *widget) {
+@@ -846,25 +795,15 @@ void TopBarSuggestionContent::setLeadingWidget(Ui::RpWidget *widget) {
  	}
  	widget->setParent(this);
  	widget->setAttribute(Qt::WA_TransparentForMouseEvents);

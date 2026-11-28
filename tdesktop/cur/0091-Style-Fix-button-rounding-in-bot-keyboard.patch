@@ -5,10 +5,10 @@ Subject: [PATCH] (Style) Fix button rounding in bot keyboard
 
 
 diff --git a/Telegram/SourceFiles/chat_helpers/bot_keyboard.cpp b/Telegram/SourceFiles/chat_helpers/bot_keyboard.cpp
-index 2022e12db8..160cad2a40 100644
+index 5a709a5178..65dedbc669 100644
 --- a/Telegram/SourceFiles/chat_helpers/bot_keyboard.cpp
 +++ b/Telegram/SourceFiles/chat_helpers/bot_keyboard.cpp
-@@ -26,10 +26,10 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
+@@ -27,10 +27,10 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
  namespace {
  
  const auto kBotKeyboardRounding = Ui::BubbleRounding{

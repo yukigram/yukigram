@@ -5,18 +5,18 @@ Subject: [PATCH] (Yukigram) Changelog
 
 
 diff --git a/changelog.txt b/changelog.txt
-index b05453f4ea..bbde464de7 100644
+index d4db363d20..ebe655bb4f 100644
 --- a/changelog.txt
 +++ b/changelog.txt
 @@ -1,3 +1,7 @@
 +9999 wip (01.01.99)
 +
-+- Upstream updated to 7.4.6
++- Upstream updated to 7.4.7
 +
- 7.4.6 (23.11.26)
+ 7.4.7 (26.11.26)
  
- - On-chain gifts offers and sales from your Money section.
-@@ -11,14 +15,31 @@
+ - Add music to stories.
+@@ -19,14 +23,31 @@
  - Bug fixes and other minor improvements.
  - Update Qt to 6.12 and other dependencies.
  
@@ -48,7 +48,7 @@ index b05453f4ea..bbde464de7 100644
  7.4.2 (10.11.26)
  
  - Bug fixes and other minor improvements.
-@@ -32,6 +53,15 @@
+@@ -40,6 +61,15 @@
  
  - HTML widgets in bots.
  
@@ -64,7 +64,7 @@ index b05453f4ea..bbde464de7 100644
  7.3.5 (03.11.26)
  
  - Ask for camera and microphone access in mini apps on Windows and macOS.
-@@ -52,6 +82,18 @@
+@@ -60,6 +90,18 @@
  - Fix several crashes when forum topics are deleted.
  - Fix several other crashes and bugs.
  
@@ -83,7 +83,7 @@ index b05453f4ea..bbde464de7 100644
  7.3.3 (21.10.26)
  
  - Show TON DNS gift owners as links, not address groups.
-@@ -97,10 +139,24 @@
+@@ -105,10 +147,24 @@
  - Fix animated emoji effects autoplaying on already read messages.
  - Fix many crashes.
  
@@ -108,7 +108,7 @@ index b05453f4ea..bbde464de7 100644
  7.2.8 (09.09.26)
  
  - Fix some more crashes with bad lottie files.
-@@ -147,6 +203,10 @@
+@@ -155,6 +211,10 @@
  
  - First version of v2 update system.
  
@@ -119,7 +119,7 @@ index b05453f4ea..bbde464de7 100644
  7.1.5 (02.09.26)
  
  - Fix crash on Linux.
-@@ -165,6 +225,11 @@
+@@ -173,6 +233,11 @@
  - Fix window activation from the tray on X11.
  - Crash fixes.
  
@@ -131,7 +131,7 @@ index b05453f4ea..bbde464de7 100644
  7.1.3 (27.08.26)
  
  - Add emoji status actions to the custom emoji context menu.
-@@ -187,6 +252,10 @@
+@@ -195,6 +260,10 @@
  - Warn about possible risks when adding a WEB proxy.
  - Crash fixes.
  
@@ -142,7 +142,7 @@ index b05453f4ea..bbde464de7 100644
  7.1.1 (22.08.26)
  
  - Fix broken chats loading for some users.
-@@ -205,6 +274,10 @@
+@@ -213,6 +282,10 @@
  - Add new WEB proxy type to connection settings.
  - Crash fixes.
  
@@ -153,7 +153,7 @@ index b05453f4ea..bbde464de7 100644
  7.0.9 (05.08.26)
  
  - Add saving rich messages to HTML and importing them back.
-@@ -225,6 +298,10 @@
+@@ -233,6 +306,10 @@
  - Fix Mini App cookies on Linux.
  - Crash fixes.
  
@@ -164,7 +164,7 @@ index b05453f4ea..bbde464de7 100644
  7.0.6 (27.07.26)
  
  - Allow muting forever by left click on the profile mute button.
-@@ -232,6 +309,11 @@
+@@ -240,6 +317,11 @@
  - Fix adding admins in communities.
  - Crash fixes.
  
@@ -176,7 +176,7 @@ index b05453f4ea..bbde464de7 100644
  7.0.5 (23.07.26)
  
  - Improve slideshow preload / animation / swipes in rich messages.
-@@ -250,6 +332,10 @@
+@@ -258,6 +340,10 @@
  
  - Fix media viewer freezes on macOS.
  
@@ -187,7 +187,7 @@ index b05453f4ea..bbde464de7 100644
  7.0.2 (17.07.26)
  
  - Fix editing existing rich messages.
-@@ -257,6 +343,12 @@
+@@ -265,6 +351,12 @@
  - Improve rich messages editor (drag-n-drop, changing tables).
  - Allow forwarding to chats hidden inside a community.
  
@@ -200,7 +200,7 @@ index b05453f4ea..bbde464de7 100644
  7.0.1 (14.07.26)
  
  - Rich Text Editor.
-@@ -269,6 +361,22 @@
+@@ -277,6 +369,22 @@
  - Ephemeral messages in groups.
  - Communities of chats.
  
@@ -223,7 +223,7 @@ index b05453f4ea..bbde464de7 100644
  6.9.4 beta (02.07.26)
  
  - Add rich message editor with media, tables and math formulas.
-@@ -281,12 +389,39 @@
+@@ -289,12 +397,39 @@
  - Add alphabetical fast-scroll index to contacts box.
  - Improve screen reader accessibility for chats list and folders.
  
@@ -263,7 +263,7 @@ index b05453f4ea..bbde464de7 100644
  6.9.2 (10.06.26)
  
  - Fix possible crash in OpenGL init (Linux).
-@@ -296,6 +431,24 @@
+@@ -304,6 +439,24 @@
  - Fix display of rich messages in Recent Actions.
  - Replace dispatch with TooManyCooks (Linux).
  
@@ -288,7 +288,7 @@ index b05453f4ea..bbde464de7 100644
  6.9.1 (09.06.26)
  
  - Fix sending several same custom emoji.
-@@ -309,6 +462,10 @@
+@@ -317,6 +470,10 @@
  - Viewer for Markdown files in .md format.
  - Instant View that's really instant.
  
@@ -299,7 +299,7 @@ index b05453f4ea..bbde464de7 100644
  6.8.5 beta (04.06.26)
  
  - Animated 3D objects on settings covers (premium star, coin, diamond).
-@@ -325,6 +482,54 @@
+@@ -333,6 +490,54 @@
  - Fix pause of animated reactions when opening their context menu.
  - Improve performance with RHI enabled.
  
@@ -354,7 +354,7 @@ index b05453f4ea..bbde464de7 100644
  6.8.4 beta (27.05.26)
  
  - Drag-and-drop of photos into chats.
-@@ -337,6 +542,31 @@
+@@ -345,6 +550,31 @@
  - Fix borders in Instant View tables.
  - Fix several possible crashes.
  
@@ -386,7 +386,7 @@ index b05453f4ea..bbde464de7 100644
  6.8.3 beta (19.05.26)
  
  - In-app markdown file viewer.
-@@ -347,6 +577,63 @@
+@@ -355,6 +585,63 @@
  - Upgrade to Qt 6.11.1 on macOS and Linux.
  - Test QRhi for Thanos effect on Qt 6.11.1.
  
@@ -450,7 +450,7 @@ index b05453f4ea..bbde464de7 100644
  6.8.2 (12.05.26)
  
  - Fix non-premium sending of existing custom reactions.
-@@ -359,6 +646,23 @@
+@@ -367,6 +654,23 @@
  - Return "Chatbots" to Telegram Business.
  - Separate badge background color keys for sidebar buttons.
  
@@ -474,7 +474,7 @@ index b05453f4ea..bbde464de7 100644
  6.8.1 (08.05.26)
  
  - Fix crash in anonymous group admins messages.
-@@ -376,6 +680,54 @@
+@@ -384,6 +688,54 @@
  - Fix tg:// link handling on cold start and login widget window activation.
  - Copy and paste formatting to and from HTML.
  
@@ -529,7 +529,7 @@ index b05453f4ea..bbde464de7 100644
  6.7.8 (24.04.26)
  
  - Proxy auto-rotation option.
-@@ -392,6 +744,12 @@
+@@ -400,6 +752,12 @@
  - Fix crash in proxy sharing before auth.
  - Fix layout for RTL messages.
  
@@ -542,7 +542,7 @@ index b05453f4ea..bbde464de7 100644
  6.7.7 beta (20.04.26)
  
  - Proxy auto-rotation option.
-@@ -406,6 +764,32 @@
+@@ -414,6 +772,32 @@
  - Fix stories in albums with reorder enabled.
  - Fix layout for RTL messages.
  
@@ -575,7 +575,7 @@ index b05453f4ea..bbde464de7 100644
  6.7.6 (14.04.26)
  
  - Gradient-reveal animation for text appearing in messages.
-@@ -422,6 +806,40 @@
+@@ -430,6 +814,40 @@
  - Fix several poll display and voting menu issues.
  - Fix possible crashes in chats list, url auth and others.
  
@@ -616,7 +616,7 @@ index b05453f4ea..bbde464de7 100644
  6.7.5 (07.04.26)
  
  - Support for gradual appearing of bot reply messages.
-@@ -441,6 +859,36 @@
+@@ -449,6 +867,36 @@
  - Fix tooltip crash in top peers selector with small width.
  - Fix preserving markers after video quality switch in media view.
  

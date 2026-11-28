@@ -5,10 +5,10 @@ Subject: [PATCH] (Info)(Opt) Show inferred peer DC
 
 
 diff --git a/Telegram/SourceFiles/info/profile/info_profile_actions.cpp b/Telegram/SourceFiles/info/profile/info_profile_actions.cpp
-index a5e7bcc324..28e0aa841c 100644
+index 9c2d7c17f5..2346cfb9b3 100644
 --- a/Telegram/SourceFiles/info/profile/info_profile_actions.cpp
 +++ b/Telegram/SourceFiles/info/profile/info_profile_actions.cpp
-@@ -45,6 +45,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
+@@ -47,6 +47,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
  #include "data/data_forum.h"
  #include "data/data_forum_topic.h"
  #include "data/data_peer_values.h"
@@ -16,15 +16,16 @@ index a5e7bcc324..28e0aa841c 100644
  #include "data/data_saved_sublist.h"
  #include "data/data_session.h"
  #include "data/data_user.h"
-@@ -107,6 +108,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
+@@ -107,7 +108,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
  #include "window/window_peer_menu.h"
  #include "window/window_separate_id.h"
  #include "window/window_session_controller.h"
+-
 +#include "yukigram/settings/inferred_peer_dc.h"
  #include "styles/style_boxes.h"
  #include "styles/style_channel_earn.h" // st::channelEarnCurrencyCommonMargins
  #include "styles/style_chat_helpers.h"
-@@ -1642,6 +1644,22 @@ BlockPart DetailsFiller::makeInfo() {
+@@ -1643,6 +1644,22 @@ BlockPart DetailsFiller::makeInfo() {
  			);
  		}
  	};
@@ -47,7 +48,7 @@ index a5e7bcc324..28e0aa841c 100644
  	const auto setupJoinDate = [&] {
  		if (ShowChannelJoinedBelowAbout.value()) {
  			if (const auto channel = _peer->asChannel()) {
-@@ -1765,6 +1783,7 @@ BlockPart DetailsFiller::makeInfo() {
+@@ -1766,6 +1783,7 @@ BlockPart DetailsFiller::makeInfo() {
  		qrButton->setClickedCallback(showQr);
  
  		setupPeerId();
@@ -55,7 +56,7 @@ index a5e7bcc324..28e0aa841c 100644
  
  		if (!user->isBot()) {
  			tracker.track(result->add(
-@@ -1886,6 +1905,7 @@ BlockPart DetailsFiller::makeInfo() {
+@@ -1887,6 +1905,7 @@ BlockPart DetailsFiller::makeInfo() {
  		}
  
  		setupPeerId();

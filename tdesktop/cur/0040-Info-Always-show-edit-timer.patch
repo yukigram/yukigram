@@ -7,10 +7,10 @@ This patch is adapted from Kotatogram.
 Original author: RadRussianRus <radrussianrus@gmail.com>
 
 diff --git a/Telegram/SourceFiles/history/history_widget.cpp b/Telegram/SourceFiles/history/history_widget.cpp
-index fbe3bde3db..44dc48c8e7 100644
+index 9c596e725e..5c0f84bc2b 100644
 --- a/Telegram/SourceFiles/history/history_widget.cpp
 +++ b/Telegram/SourceFiles/history/history_widget.cpp
-@@ -11745,10 +11745,6 @@ void HistoryWidget::paintEditHeader(
+@@ -11787,10 +11787,6 @@ void HistoryWidget::paintEditHeader(
  		- timeSinceMessage;
  	if (editTimeLeft < 2) {
  		editTimeLeftText = u"0:00"_q;
@@ -21,7 +21,7 @@ index fbe3bde3db..44dc48c8e7 100644
  	} else {
  		updateIn = static_cast<int>(editTimeLeft % 1000);
  		if (!updateIn) {
-@@ -11757,9 +11753,9 @@ void HistoryWidget::paintEditHeader(
+@@ -11799,9 +11795,9 @@ void HistoryWidget::paintEditHeader(
  		++updateIn;
  
  		editTimeLeft = (editTimeLeft - 1) / 1000; // seconds
@@ -35,7 +35,7 @@ index fbe3bde3db..44dc48c8e7 100644
  
  	// Restart timer only if we are sure that we've painted the whole timer.
 diff --git a/Telegram/SourceFiles/history/view/controls/history_view_compose_controls.cpp b/Telegram/SourceFiles/history/view/controls/history_view_compose_controls.cpp
-index 16ebda7556..b99fb98490 100644
+index 1f1cca2379..0a0a237c0a 100644
 --- a/Telegram/SourceFiles/history/view/controls/history_view_compose_controls.cpp
 +++ b/Telegram/SourceFiles/history/view/controls/history_view_compose_controls.cpp
 @@ -859,10 +859,6 @@ void FieldHeader::paintEditTimeLeft(

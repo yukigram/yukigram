@@ -5,18 +5,18 @@ Subject: [PATCH] (Style)(Opt) Round message size
 
 
 diff --git a/Telegram/SourceFiles/history/view/media/history_view_gif.cpp b/Telegram/SourceFiles/history/view/media/history_view_gif.cpp
-index 1f6659e9e9..03346a8ab6 100644
+index 23d9c66e94..312a84414f 100644
 --- a/Telegram/SourceFiles/history/view/media/history_view_gif.cpp
 +++ b/Telegram/SourceFiles/history/view/media/history_view_gif.cpp
-@@ -53,6 +53,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
- #include "ui/ui_utility.h"
- #include "ui/effects/path_shift_gradient.h"
- #include "ui/effects/spoiler_mess.h"
+@@ -39,6 +39,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
+ #include "main/main_session.h"
+ #include "main/main_session_settings.h"
+ #include "mainwindow.h"
 +#include "yukigram/settings/round_size.h"
- #include "data/data_photo.h"
- #include "data/data_photo_media.h"
- #include "data/data_session.h"
-@@ -363,7 +364,7 @@ QSize Gif::countThumbSize(int &inOutWidthMax) const {
+ #include "media/audio/media_audio.h"
+ #include "media/clip/media_clip_reader.h"
+ #include "media/player/media_player_instance.h"
+@@ -364,7 +365,7 @@ QSize Gif::countThumbSize(int &inOutWidthMax) const {
  		} else if (_data->isVideoFile()) {
  			return st::maxMediaSize;
  		} else if (_data->isVideoMessage()) {

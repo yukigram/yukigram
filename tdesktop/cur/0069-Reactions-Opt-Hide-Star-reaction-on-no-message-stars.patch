@@ -5,18 +5,18 @@ Subject: [PATCH] (Reactions)(Opt) Hide Star reaction on no message stars
 
 
 diff --git a/Telegram/SourceFiles/history/view/reactions/history_view_reactions.cpp b/Telegram/SourceFiles/history/view/reactions/history_view_reactions.cpp
-index d815bb936b..ee6fa13335 100644
+index 9b85fc0e5c..7c6ce9e683 100644
 --- a/Telegram/SourceFiles/history/view/reactions/history_view_reactions.cpp
 +++ b/Telegram/SourceFiles/history/view/reactions/history_view_reactions.cpp
 @@ -29,6 +29,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
  #include "ui/painter.h"
- #include "ui/rect.h"
  #include "ui/power_saving.h"
+ #include "ui/rect.h"
 +#include "yukigram/settings/star_hide_empty.h"
+ 
  #include "styles/style_chat.h"
  #include "styles/style_chat_helpers.h"
- 
-@@ -211,6 +212,9 @@ void InlineList::layoutButtons() {
+@@ -212,6 +213,9 @@ void InlineList::layoutButtons() {
  	buttons.reserve(sorted.size());
  	for (const auto &reaction : sorted) {
  		const auto &id = reaction->id;

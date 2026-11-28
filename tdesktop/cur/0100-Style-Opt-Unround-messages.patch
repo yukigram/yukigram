@@ -5,18 +5,18 @@ Subject: [PATCH] (Style)(Opt) Unround messages
 
 
 diff --git a/Telegram/SourceFiles/history/view/media/history_view_gif.cpp b/Telegram/SourceFiles/history/view/media/history_view_gif.cpp
-index f28bab7367..1f6659e9e9 100644
+index 1ccbb6c368..23d9c66e94 100644
 --- a/Telegram/SourceFiles/history/view/media/history_view_gif.cpp
 +++ b/Telegram/SourceFiles/history/view/media/history_view_gif.cpp
-@@ -40,6 +40,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
- #include "history/view/media/history_view_video_message_seek.h"
- #include "history/view/media/history_view_video_status.h"
- #include "window/window_session_controller.h"
+@@ -49,6 +49,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
+ #include "media/view/media_view_playback_progress.h"
+ #include "media/media_common.h"
+ #include "storage/storage_account.h"
 +#include "yukigram/settings/unround_messages.h"
- #include "core/application.h" // Application::showDocument.
- #include "core/core_settings.h"
+ #include "ui/boxes/confirm_box.h"
  #include "ui/chat/attach/attach_prepare.h"
-@@ -754,8 +755,10 @@ void Gif::draw(Painter &p, const PaintContext &context) const {
+ #include "ui/chat/chat_style.h"
+@@ -755,8 +756,10 @@ void Gif::draw(Painter &p, const PaintContext &context) const {
  			} else {
  				displayMute = true;
  			}
@@ -27,7 +27,7 @@ index f28bab7367..1f6659e9e9 100644
  		} else {
  			request.rounding = MediaRoundingMask(rounding);
  		}
-@@ -812,7 +815,11 @@ void Gif::draw(Painter &p, const PaintContext &context) const {
+@@ -813,7 +816,11 @@ void Gif::draw(Painter &p, const PaintContext &context) const {
  				auto q = QPainter(&frame);
  				fillImageSpoiler(q, _spoiler.get(), rthumb, context);
  			}
@@ -39,7 +39,7 @@ index f28bab7367..1f6659e9e9 100644
  		}
  		p.setOpacity(1.);
  	}
-@@ -1255,9 +1262,13 @@ void Gif::validateThumbCache(
+@@ -1256,9 +1263,13 @@ void Gif::validateThumbCache(
  		return;
  	}
  	auto cache = prepareThumbCache(scaled);
@@ -54,18 +54,18 @@ index f28bab7367..1f6659e9e9 100644
  	_thumbCacheBlurred = blurred;
  }
 diff --git a/Telegram/SourceFiles/media/player/media_player_float.cpp b/Telegram/SourceFiles/media/player/media_player_float.cpp
-index 60364958e2..7a036d0c0a 100644
+index 8c32098623..d0522729eb 100644
 --- a/Telegram/SourceFiles/media/player/media_player_float.cpp
 +++ b/Telegram/SourceFiles/media/player/media_player_float.cpp
-@@ -17,6 +17,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
+@@ -21,6 +21,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
+ #include "media/player/media_player_instance.h"
  #include "media/streaming/media_streaming_instance.h"
  #include "media/view/media_view_playback_progress.h"
- #include "media/player/media_player_instance.h"
 +#include "yukigram/settings/unround_messages.h"
- #include "window/window_session_controller.h"
+ #include "ui/painter.h"
+ #include "ui/ui_utility.h"
  #include "window/section_widget.h"
- #include "core/application.h"
-@@ -57,7 +58,9 @@ bool RoundPainter::fillFrame(const QSize &size) {
+@@ -58,7 +59,9 @@ bool RoundPainter::fillFrame(const QSize &size) {
  		if (_roundingMask.size() != request.outer) {
  			_roundingMask = Images::EllipseMask(frameInner().size());
  		}
@@ -75,7 +75,7 @@ index 60364958e2..7a036d0c0a 100644
  		auto frame = streamed->frame(request);
  		if (!frame.isNull()) {
  			_frame.fill(Qt::transparent);
-@@ -75,7 +78,11 @@ bool RoundPainter::fillFrame(const QSize &size) {
+@@ -76,7 +79,11 @@ bool RoundPainter::fillFrame(const QSize &size) {
  		PainterHighQualityEnabler hq(p);
  		p.setPen(Qt::NoPen);
  		p.setBrush(st::imageBg);

@@ -5,10 +5,10 @@ Subject: [PATCH] (Yukigram) AppId
 
 
 diff --git a/Telegram/CMakeLists.txt b/Telegram/CMakeLists.txt
-index 796c871615..71d33a9c39 100644
+index 6a76859d59..dae81d2546 100644
 --- a/Telegram/CMakeLists.txt
 +++ b/Telegram/CMakeLists.txt
-@@ -2759,6 +2759,21 @@ PRIVATE
+@@ -2770,6 +2770,21 @@ PRIVATE
  file(GLOB_RECURSE yuki_src CONFIGURE_DEPENDS "${src_loc}/yukigram/*.cpp" "${src_loc}/yukigram/*.h")
  target_sources(Telegram PRIVATE ${yuki_src})
  
@@ -30,7 +30,7 @@ index 796c871615..71d33a9c39 100644
  if (APPLE)
      nice_target_sources(Telegram ${src_loc}
      PRIVATE
-@@ -2990,7 +3005,7 @@ else()
+@@ -3001,7 +3016,7 @@ else()
          set(bundle_identifier "com.tdesktop.Telegram")
      endif()
      set(bundle_entitlements "Telegram.entitlements")
@@ -39,7 +39,7 @@ index 796c871615..71d33a9c39 100644
  endif()
  
  if (CMAKE_GENERATOR STREQUAL Xcode)
-@@ -3047,7 +3062,7 @@ get_property(is_multi_config GLOBAL PROPERTY GENERATOR_IS_MULTI_CONFIG)
+@@ -3058,7 +3073,7 @@ get_property(is_multi_config GLOBAL PROPERTY GENERATOR_IS_MULTI_CONFIG)
  if (APPLE
      OR is_multi_config
      OR NOT CMAKE_EXECUTABLE_SUFFIX STREQUAL ""
@@ -48,7 +48,7 @@ index 796c871615..71d33a9c39 100644
      set(output_folder ${CMAKE_BINARY_DIR})
  else()
      set(output_folder ${CMAKE_BINARY_DIR}/bin)
-@@ -3271,30 +3286,37 @@ elseif (build_winstore)
+@@ -3282,30 +3297,37 @@ elseif (build_winstore)
      )
  endif()
  
@@ -132,7 +132,7 @@ index 0000000000..9efde8c043
 +  </qresource>
 +</RCC>
 diff --git a/Telegram/SourceFiles/core/launcher.cpp b/Telegram/SourceFiles/core/launcher.cpp
-index d95d6e0d71..de2e490879 100644
+index 368395062d..6a6a972372 100644
 --- a/Telegram/SourceFiles/core/launcher.cpp
 +++ b/Telegram/SourceFiles/core/launcher.cpp
 @@ -19,6 +19,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
@@ -143,7 +143,7 @@ index d95d6e0d71..de2e490879 100644
  
  #include <QtCore/QLoggingCategory>
  #include <QtCore/QStandardPaths>
-@@ -343,7 +344,7 @@ void Launcher::init() {
+@@ -340,7 +341,7 @@ void Launcher::init() {
  	prepareSettings();
  	initQtMessageLogging();
  
