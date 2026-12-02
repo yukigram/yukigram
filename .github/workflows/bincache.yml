@@ -228,7 +228,8 @@ jobs:
         run: |
           set -exuo pipefail
 
-          nix-shell -p nix-serve --run 'NIX_SECRET_KEY_FILE=$PWD/bincache-key.priv nix-serve &'
+          # XXX: https://github.com/NixOS/nixpkgs/issues/596437
+          nix-shell -I nixpkgs=https://releases.nixos.org/nixos/unstable/nixos-26.11pre1097682.02c087f3fe67/nixexprs.tar.xz -p nix-serve --run 'NIX_SECRET_KEY_FILE=$PWD/bincache-key.priv nix-serve &'
           while ! curl http://127.0.0.1:5000/; do sleep 1; done
 
           mkdir -p out/nar
