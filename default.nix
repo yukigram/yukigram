@@ -36,7 +36,25 @@ in
       inherit sources;
 
       inputs = {
-        pkgs = import self.sources.nixpkgs {inherit system;};
+        pkgs' = import self.sources.nixpkgs {inherit system;};
+        pkgs = import (self.inputs.pkgs'.applyPatches {
+          src = self.sources.nixpkgs;
+          patches = with self.inputs.pkgs'; [
+            # XXX: https://github.com/NixOS/nixpkgs/pull/595331
+            (fetchpatch2 {
+              url = "https://github.com/NixOS/nixpkgs/commit/24bccb1940b2210e3d07a1effa3f16491063bd7a.diff?full_index=1";
+              hash = "sha256-o3yCit/AKNSifc19MQVOXp5sKP8MGGQH92Wd1K9M3AY=";
+            })
+            (fetchpatch2 {
+              url = "https://github.com/NixOS/nixpkgs/commit/0824115ed3e1526f33ea79e270cdb6166ac083ec.diff?full_index=1";
+              hash = "sha256-f8NacYd4HB9xw7lmUKQ0dbLVQVssqHLdfdir/z/lstI=";
+            })
+            (fetchpatch2 {
+              url = "https://github.com/NixOS/nixpkgs/commit/d7322d7f58c6abfe160de1188325820f0f2952fe.diff?full_index=1";
+              hash = "sha256-bF5E6BaJmYPpAeN5hv37Gr+2sIHR+5dN53L2oZ9jyfU=";
+            })
+          ];
+        }) {inherit system;};
         nixpak = import self.sources.nixpak;
       };
 
