@@ -5,13 +5,13 @@ Subject: [PATCH] (Yukigram) Changelog
 
 
 diff --git a/changelog.txt b/changelog.txt
-index d4db363d20..0bb94086dc 100644
+index d4db363d20..06c6ab2454 100644
 --- a/changelog.txt
 +++ b/changelog.txt
 @@ -1,3 +1,11 @@
 +9999 wip (01.01.99)
 +
-+- No changes
++- Fix "Disable edit by up key" on new chat view
 +
 +7.4.7.0 (02.12.26)
 +
