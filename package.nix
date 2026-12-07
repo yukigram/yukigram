@@ -32,8 +32,6 @@ telegram-desktop.overrideAttrs (final: prev: {
       changelog = "https://github.com/yukigram/yukigram/releases";
       mainProgram = "io.github.yukigram.devel";
     };
-    # 7.2 requires pango?
-    buildInputs = [pango cairo tlottie] ++ prev.buildInputs;
   });
 
   # webkitgtk requires gstreamer for audio support
