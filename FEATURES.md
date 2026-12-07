@@ -48,10 +48,6 @@ These are placed under `(Yukigram)` category.
 - Disable `~/.TelegramDesktop` tdata fallback
 - Allow opening channel direct messages from kebab menus
     even if user is not an admin
-- Always use bundled TooManyCooks
-    (same situation as with libada,
-    no distro packages it yet,
-    and breaking bulids is not fun)
 - Scale sticker/GIF preview to fit the window
 - Workaround for `QGuiApplication::setBadgeNumber`
     (it uses `QCoreApplication::applicationName` without escaping
