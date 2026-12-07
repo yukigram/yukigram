@@ -74,6 +74,8 @@ This is what I mean by "minus the bullshit"
 - :zap: Hide "Pasted as plain text" toast
 - No proxy sponsored channels
 - :star: Disable Widgets
+- Disable `reportReadMetrics`
+    (reports view times of certain messages)
 
 [OpenStreetMap]: https://openstreetmap.org
 

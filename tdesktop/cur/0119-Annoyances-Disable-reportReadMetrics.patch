@@ -1,0 +1,18 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Yuki Sireneva <sylfn@disroot.org>
+Date: Mon, 7 Dec 2026 13:36:50 +0000
+Subject: [PATCH] (Annoyances) Disable reportReadMetrics
+
+
+diff --git a/Telegram/SourceFiles/api/api_read_metrics.cpp b/Telegram/SourceFiles/api/api_read_metrics.cpp
+index 8d2f03c3ef..6db25008be 100644
+--- a/Telegram/SourceFiles/api/api_read_metrics.cpp
++++ b/Telegram/SourceFiles/api/api_read_metrics.cpp
+@@ -32,6 +32,7 @@ void ReadMetrics::add(
+ }
+ 
+ void ReadMetrics::send() {
++	return;
+ 	for (auto i = _pending.begin(); i != _pending.end();) {
+ 		if (_requests.contains(i->first)) {
+ 			++i;
