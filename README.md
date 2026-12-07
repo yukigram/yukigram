@@ -156,7 +156,7 @@ let
     }
 
     # or bring your own patches (disables binary caches)
-    packages.nonisolated = prev.packages // {
+    packages = prev.packages // {
       nonisolated = prev.packages.nonisolated.overrideAttrs (prev: {
         unwrapped = prev.unwrapped.overrideAttrs (prev: {
           patches = prev.patches ++ [./my-cool.patch];
