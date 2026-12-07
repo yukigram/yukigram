@@ -5,10 +5,10 @@ Subject: [PATCH] (Audio)(Opt) Call bitrate band
 
 
 diff --git a/Telegram/SourceFiles/calls/calls_call.cpp b/Telegram/SourceFiles/calls/calls_call.cpp
-index d0d8c0c328..f7fc8f2f24 100644
+index b1b6a49aba..6c59d866f0 100644
 --- a/Telegram/SourceFiles/calls/calls_call.cpp
 +++ b/Telegram/SourceFiles/calls/calls_call.cpp
-@@ -32,6 +32,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
+@@ -33,6 +33,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
  #include "webrtc/webrtc_environment.h"
  #include "webrtc/webrtc_video_track.h"
  #include "window/window_controller.h"
@@ -16,7 +16,7 @@ index d0d8c0c328..f7fc8f2f24 100644
  
  #include <tgcalls/Instance.h>
  #include <tgcalls/VideoCaptureInterface.h>
-@@ -1105,6 +1106,8 @@ void Call::createAndStartController(const MTPDphoneCall &call) {
+@@ -1156,6 +1157,8 @@ void Call::createAndStartController(const MTPDphoneCall &call) {
  
  	_conferenceSupported = call.is_conference_supported();
  
@@ -24,31 +24,31 @@ index d0d8c0c328..f7fc8f2f24 100644
 +
  	const auto &protocol = call.vprotocol().c_phoneCallProtocol();
  	const auto &serverConfig = _user->session().serverConfig();
- 
+ 	const auto customParameters = call.vcustom_parameters()
 diff --git a/Telegram/SourceFiles/calls/group/calls_group_call.cpp b/Telegram/SourceFiles/calls/group/calls_group_call.cpp
-index 8f30956b2a..b402b10cc0 100644
+index 0f3c31dc98..80dea946fa 100644
 --- a/Telegram/SourceFiles/calls/group/calls_group_call.cpp
 +++ b/Telegram/SourceFiles/calls/group/calls_group_call.cpp
-@@ -39,6 +39,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
+@@ -46,6 +46,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
  #include "webrtc/webrtc_create_adm.h"
  #include "webrtc/webrtc_environment.h"
  #include "webrtc/webrtc_video_track.h"
 +#include "yukigram/settings/audio_bitrate.h"
  
- #include <tgcalls/group/GroupInstanceCustomImpl.h>
- #include <tgcalls/VideoCaptureInterface.h>
-@@ -3010,6 +3011,7 @@ bool GroupCall::tryCreateController() {
+ #include <macos/Sources/BroadcastAudio/BroadcastAudioCore.h>
+ #include <tgcalls/group/GroupInstanceImpl.h>
+@@ -2959,6 +2960,7 @@ bool GroupCall::tryCreateController() {
  	}
  	const auto &settings = Core::App().settings();
  
 +	const auto audioBand = Yukigram::Settings::PublishGroupCallBand();
  	const auto weak = base::make_weak(&_instanceGuard);
  	const auto myLevel = std::make_shared<tgcalls::GroupLevelValue>();
- 	const auto playbackDeviceIdInitial = _playbackDeviceId.current();
-@@ -3107,6 +3109,10 @@ bool GroupCall::tryCreateController() {
- 			});
- 			return result;
- 		},
+ 	const auto listenerAudio
+@@ -3022,6 +3024,10 @@ bool GroupCall::tryCreateController() {
+ 		.createAudioDeviceModule = Webrtc::AudioDeviceModuleCreator(
+ 			saveSetDeviceIdCallback),
+ 		.videoCapture = _cameraCapture,
 +		.outgoingAudioBitrateKbit = std::max(
 +			1,
 +			(audioBand.mainBps + 500) / 1000),
@@ -56,15 +56,15 @@ index 8f30956b2a..b402b10cc0 100644
  		.videoContentType = tgcalls::VideoContentType::Generic,
  		.initialEnableNoiseSuppression
  			= settings.groupCallNoiseSuppression(),
-@@ -3162,6 +3168,7 @@ bool GroupCall::tryCreateScreencast() {
+@@ -3078,6 +3084,7 @@ bool GroupCall::tryCreateScreencast() {
  		return false;
  	}
  
 +	const auto audioBand = Yukigram::Settings::PublishGroupCallBand();
- 	const auto weak = base::make_weak(&_screenInstanceGuard);
  	tgcalls::GroupInstanceDescriptor descriptor = {
  		.threads = tgcalls::StaticThreads::getThreads(),
-@@ -3175,6 +3182,10 @@ bool GroupCall::tryCreateScreencast() {
+ 		.config = tgcalls::GroupConfig{
+@@ -3085,6 +3092,10 @@ bool GroupCall::tryCreateScreencast() {
  		},
  		.createAudioDeviceModule = Webrtc::LoopbackAudioDeviceModuleCreator(),
  		.videoCapture = _screenCapture,
@@ -436,36 +436,8 @@ index 0000000000..d83f5ecd39
 +} // namespace tgcalls
 +
 +#endif // TGCALLS_AUDIO_BITRATE_BAND_H
-diff --git a/Telegram/ThirdParty/tgcalls/tgcalls/MediaManager.cpp b/Telegram/ThirdParty/tgcalls/tgcalls/MediaManager.cpp
-index 9ee29398ec..f34e454928 100644
---- a/Telegram/ThirdParty/tgcalls/tgcalls/MediaManager.cpp
-+++ b/Telegram/ThirdParty/tgcalls/tgcalls/MediaManager.cpp
-@@ -1,4 +1,5 @@
- #include "MediaManager.h"
-+#include "AudioBitrateBand.h"
- 
- #include "Instance.h"
- #include "VideoCaptureInterfaceImpl.h"
-@@ -288,7 +289,7 @@ _enableHighBitrateVideo(enableHighBitrateVideo) {
- 	_audioNetworkInterface = std::unique_ptr<MediaManager::NetworkInterfaceImpl>(new MediaManager::NetworkInterfaceImpl(this, false));
- 	_videoNetworkInterface = std::unique_ptr<MediaManager::NetworkInterfaceImpl>(new MediaManager::NetworkInterfaceImpl(this, true));
- 
--	webrtc::field_trial::InitFieldTrialsFromString(
-+	webrtc::field_trial::InitFieldTrialsFromString(tgcalls::YukigramAudioFieldTrials(
- 		"WebRTC-Audio-SendSideBwe/Enabled/"
- 		"WebRTC-Audio-Allocation/min:32kbps,max:32kbps/"
- 		"WebRTC-Audio-OpusMinPacketLossRate/Enabled-1/"
-@@ -296,7 +297,7 @@ _enableHighBitrateVideo(enableHighBitrateVideo) {
- 		"WebRTC-FlexFEC-03-Advertised/Enabled/"
-         "WebRTC-Turn-AllowSystemPorts/Enabled/"
-         "WebRTC-Audio-iOS-Holding/Enabled/"
--	);
-+	));
-     
-     _audioRtpHeaderExtensionMap.RegisterByUri(1, webrtc::RtpExtension::kTransportSequenceNumberUri);
-     
 diff --git a/Telegram/ThirdParty/tgcalls/tgcalls/group/GroupInstanceCustomImpl.cpp b/Telegram/ThirdParty/tgcalls/tgcalls/group/GroupInstanceCustomImpl.cpp
-index c8b7e8abaa..449fd8b9b2 100644
+index 2cdfb43e25..44fbf7992d 100644
 --- a/Telegram/ThirdParty/tgcalls/tgcalls/group/GroupInstanceCustomImpl.cpp
 +++ b/Telegram/ThirdParty/tgcalls/tgcalls/group/GroupInstanceCustomImpl.cpp
 @@ -4,6 +4,7 @@
@@ -476,10 +448,19 @@ index c8b7e8abaa..449fd8b9b2 100644
  #include "VideoCaptureInterfaceImpl.h"
  #include "VideoCapturerInterface.h"
  #include "CodecSelectHelper.h"
-@@ -2100,6 +2101,12 @@ public:
-     _disableIncomingChannels(descriptor.disableIncomingChannels),
-     _useDummyChannel(descriptor.useDummyChannel),
-     _outgoingAudioBitrateKbit(descriptor.outgoingAudioBitrateKbit),
+@@ -480,7 +481,7 @@ public:
+         webrtc::MutexLock lock(&_mutex);
+         _value = value;
+     }
+-    
++
+     GroupLevelValue get() {
+         webrtc::MutexLock lock(&_mutex);
+         return _value;
+@@ -971,6 +972,12 @@ public:
+     _dredReceiveEnabled(groupDredReceiveEnabled(descriptor.dredReceiveEnabled,
+                                                 groupOpusDnnWeightsUsable(descriptor.opusDnnWeights))),
+     _opusDnnWeights(descriptor.opusDnnWeights),
 +    _outgoingAudioBitrateBps(std::clamp(
 +        descriptor.outgoingAudioBitrateBps > 0
 +            ? descriptor.outgoingAudioBitrateBps
@@ -489,25 +470,25 @@ index c8b7e8abaa..449fd8b9b2 100644
      _disableOutgoingAudioProcessing(descriptor.disableOutgoingAudioProcessing),
  #ifdef WEBRTC_IOS
      _disableAudioInput(descriptor.disableAudioInput),
-@@ -2173,7 +2180,7 @@ public:
+@@ -1320,7 +1327,7 @@ public:
+             strong->updateScreencastLayerSizesIfNeeded();
  
-         const auto weak = std::weak_ptr<GroupInstanceCustomInternal>(shared_from_this());
- 
--        webrtc::field_trial::InitFieldTrialsFromString(
-+        webrtc::field_trial::InitFieldTrialsFromString(tgcalls::YukigramAudioFieldTrials(
-             "WebRTC-DataChannel-Dcsctp/Enabled/"
-             "WebRTC-Audio-Allocation/min:32kbps,max:32kbps/"
-             "WebRTC-Audio-OpusMinPacketLossRate/Enabled-1/"
-@@ -2182,7 +2189,7 @@ public:
-             "WebRTC-Audio-MinimizeResamplingOnMobile/Enabled/"
-             "WebRTC-BweLossExperiment/Enabled/"
-             "WebRTC-Video-DiscardPacketsWithUnknownSsrc/Enabled/"
--        );
-+        ));
- 
-         bool takeAudioLevelFromNetwork = _e2eEncryptDecrypt == nullptr;
- 
-@@ -2713,9 +2720,16 @@ public:
+             strong->beginLogTimer(1000);
+-            
++
+             //strong->generateVideoKeyframe();
+         }, webrtc::TimeDelta::Millis(delayMs));
+     }
+@@ -1802,7 +1809,7 @@ public:
+             }
+         });
+     }
+-    
++
+     void generateVideoKeyframe() {
+         if (!_outgoingVideoChannel) {
+             return;
+@@ -1859,9 +1866,16 @@ public:
              _outgoingAudioChannel->SetRtpTransport(_rtpTransport);
          });
  
@@ -526,21 +507,25 @@ index c8b7e8abaa..449fd8b9b2 100644
 +        const int opusBitrateBps = band.mainBps.load();
          const uint8_t opusPTimeMs = 120;
  
-         cricket::AudioCodec opusCodec = cricket::CreateAudioCodec(111, "opus", 48000, 2);
-@@ -2725,6 +2739,7 @@ public:
-         opusCodec.SetParam(cricket::kCodecParamMaxBitrate, opusMaxBitrateKbps);
-         opusCodec.SetParam(cricket::kCodecParamUseInbandFec, 1);
-         opusCodec.SetParam(cricket::kCodecParamPTime, opusPTimeMs);
+         webrtc::Codec opusCodec = webrtc::CreateAudioCodec(111, "opus", 48000, 2);
+@@ -1871,6 +1885,7 @@ public:
+         opusCodec.SetParam(webrtc::kCodecParamMaxBitrate, opusMaxBitrateKbps);
+         opusCodec.SetParam(webrtc::kCodecParamUseInbandFec, 1);
+         opusCodec.SetParam(webrtc::kCodecParamPTime, opusPTimeMs);
 +        opusCodec.SetParam("maxaveragebitrate", opusBitrateBps);
  
-         auto outgoingAudioDescription = std::make_unique<cricket::AudioContentDescription>();
-         outgoingAudioDescription->AddRtpHeaderExtension(webrtc::RtpExtension(webrtc::RtpExtension::kAudioLevelUri, 1));
-@@ -3185,16 +3200,17 @@ public:
-                 preferences.start_bitrate_bps = std::max(preferences.min_bitrate_bps, 400 * 1000);
-             }
-             if (_videoContentType == VideoContentType::Screencast) {
--                preferences.max_bitrate_bps = std::max(preferences.min_bitrate_bps, (1020 + 32) * 1000);
-+                preferences.max_bitrate_bps = std::max(preferences.min_bitrate_bps, (1020 * 1000) + _outgoingAudioBitrateBps);
+         auto outgoingAudioDescription = std::make_unique<webrtc::AudioContentDescription>();
+         outgoingAudioDescription->AddRtpHeaderExtension(webrtc::RtpExtension(webrtc::RtpExtension::kAudioLevelUri, webrtc::RtpHeaderExtensionId(1)));
+@@ -2314,20 +2329,21 @@ public:
+                 if (_iosInAppScreencast) {
+                     preferences.max_bitrate_bps = std::max(preferences.min_bitrate_bps, iosScreencastTotalMaxBitrateBps());
+                 } else {
+-                    preferences.max_bitrate_bps = std::max(preferences.min_bitrate_bps, (1020 + 32) * 1000);
++                    preferences.max_bitrate_bps = std::max(preferences.min_bitrate_bps, (1020 * 1000) + _outgoingAudioBitrateBps);
+                 }
+ #else
+                 preferences.max_bitrate_bps = std::max(preferences.min_bitrate_bps, (1020 + 32) * 1000);
+ #endif
              } else {
 -                preferences.max_bitrate_bps = std::max(preferences.min_bitrate_bps, (1020 + 32) * 1000);
 +                preferences.max_bitrate_bps = std::max(preferences.min_bitrate_bps, (1020 * 1000) + _outgoingAudioBitrateBps);
@@ -558,28 +543,59 @@ index c8b7e8abaa..449fd8b9b2 100644
          }
  
          settings.min_bitrate_bps = preferences.min_bitrate_bps;
-@@ -4410,6 +4426,7 @@ private:
-     bool _disableIncomingChannels = false;
-     bool _useDummyChannel{true};
-     int _outgoingAudioBitrateKbit{32};
+@@ -2700,7 +2716,7 @@ public:
+             GroupConnectionMode previousMode = _connectionMode;
+             _connectionMode = connectionMode;
+             onConnectionModeUpdated(previousMode);
+-            
++
+             GroupNetworkState effectiveNetworkState = _effectiveNetworkState;
+             effectiveNetworkState.connectionMode = _connectionMode;
+ 
+@@ -3442,6 +3458,7 @@ private:
+     GroupOpusDnnWeights _opusDnnWeights;
+     // From groupCustomEngineFieldTrialsForConnection for a main connection (0 for a screen share's).
+     uint64_t _mainConnectionTrialsToken{0};
 +    int _outgoingAudioBitrateBps{32000};
      bool _disableOutgoingAudioProcessing{false};
  #ifdef WEBRTC_IOS
      bool _disableAudioInput{false};
 diff --git a/Telegram/ThirdParty/tgcalls/tgcalls/group/GroupInstanceImpl.h b/Telegram/ThirdParty/tgcalls/tgcalls/group/GroupInstanceImpl.h
-index 962f192bfb..00169aa2b7 100644
+index 1b811bf93a..0c4590d795 100644
 --- a/Telegram/ThirdParty/tgcalls/tgcalls/group/GroupInstanceImpl.h
 +++ b/Telegram/ThirdParty/tgcalls/tgcalls/group/GroupInstanceImpl.h
-@@ -176,6 +176,7 @@ struct GroupInstanceDescriptor {
-     std::function<std::shared_ptr<BroadcastPartTask>(int64_t, int64_t, std::function<void(BroadcastPart &&)>)> requestAudioBroadcastPart;
-     std::function<std::shared_ptr<BroadcastPartTask>(int64_t, int64_t, int32_t, VideoChannelDescription::Quality, std::function<void(BroadcastPart &&)>)> requestVideoBroadcastPart;
-     int outgoingAudioBitrateKbit{32};
+@@ -158,6 +158,7 @@ struct GroupInstanceDescriptor {
+     // Opus DRED: libopus's neural weights (GroupOpusDred.h, the blob //third-party/opus:opus_dnn_weights), which libopus
+     // is built without. None, or a malformed blob: no DRED, sending or receiving, whatever the two settings above say.
+     std::shared_ptr<const std::vector<uint8_t>> opusDnnWeights;
 +    int outgoingAudioBitrateBps{0};
      bool disableOutgoingAudioProcessing{false};
      bool disableAudioInput{false};
      bool ios_enableSystemMute{false};
+diff --git a/Telegram/ThirdParty/tgcalls/tgcalls/group/GroupOpusDred.cpp b/Telegram/ThirdParty/tgcalls/tgcalls/group/GroupOpusDred.cpp
+index dc55496789..9cd8e824c5 100644
+--- a/Telegram/ThirdParty/tgcalls/tgcalls/group/GroupOpusDred.cpp
++++ b/Telegram/ThirdParty/tgcalls/tgcalls/group/GroupOpusDred.cpp
+@@ -1,4 +1,5 @@
+ #include "group/GroupOpusDred.h"
++#include "AudioBitrateBand.h"
+ 
+ #include <algorithm>
+ #include <mutex>
+@@ -207,9 +208,9 @@ const char *groupCustomEngineFieldTrials(bool receive, bool send) {
+     receive = receive && groupOpusDredAvailable();
+     send = send && groupOpusDredAvailable();
+     if (receive) {
+-        return send ? kCustomEngineTrialsReceiveSend : kCustomEngineTrialsReceive;
++        return tgcalls::YukigramAudioFieldTrials(send ? kCustomEngineTrialsReceiveSend : kCustomEngineTrialsReceive);
+     }
+-    return send ? kCustomEngineTrialsSend : kCustomEngineTrials;
++    return tgcalls::YukigramAudioFieldTrials(send ? kCustomEngineTrialsSend : kCustomEngineTrials);
+ }
+ 
+ namespace {
 diff --git a/Telegram/ThirdParty/tgcalls/tgcalls/v2/InstanceV2Impl.cpp b/Telegram/ThirdParty/tgcalls/tgcalls/v2/InstanceV2Impl.cpp
-index f34c47562c..89e92a5132 100644
+index 5948deaa96..0b96bac579 100644
 --- a/Telegram/ThirdParty/tgcalls/tgcalls/v2/InstanceV2Impl.cpp
 +++ b/Telegram/ThirdParty/tgcalls/tgcalls/v2/InstanceV2Impl.cpp
 @@ -1,6 +1,7 @@
@@ -590,10 +606,10 @@ index f34c47562c..89e92a5132 100644
  #include "VideoCaptureInterfaceImpl.h"
  #include "VideoCapturerInterface.h"
  #include "v2/NativeNetworkingImpl.h"
-@@ -161,6 +162,19 @@ public:
+@@ -165,6 +166,19 @@ public:
  
-                 codec.SetParam(cricket::kCodecParamUseInbandFec, 1);
-                 codec.SetParam(cricket::kCodecParamPTime, 60);
+                 codec.SetParam(webrtc::kCodecParamUseInbandFec, 1);
+                 codec.SetParam(webrtc::kCodecParamPTime, 60);
 +                const auto &band = AudioBitrateBand();
 +                const auto minKbps = AudioBitrateBandKbps(band.minBps.load());
 +                const auto maxKbps = std::max(
@@ -603,29 +619,75 @@ index f34c47562c..89e92a5132 100644
 +                    AudioBitrateBandKbps(band.mainBps.load()),
 +                    minKbps,
 +                    maxKbps);
-+                codec.SetParam(cricket::kCodecParamMinBitrate, minKbps);
-+                codec.SetParam(cricket::kCodecParamStartBitrate, startKbps);
-+                codec.SetParam(cricket::kCodecParamMaxBitrate, maxKbps);
++                codec.SetParam(webrtc::kCodecParamMinBitrate, minKbps);
++                codec.SetParam(webrtc::kCodecParamStartBitrate, startKbps);
++                codec.SetParam(webrtc::kCodecParamMaxBitrate, maxKbps);
 +                codec.SetParam("maxaveragebitrate", band.mainBps.load());
  
                  for (const auto &feedbackType : payloadType.feedbackTypes) {
-                     codec.AddFeedbackParam(cricket::FeedbackParam(feedbackType.type, feedbackType.subtype));
-@@ -928,12 +942,12 @@ public:
+                     codec.AddFeedbackParam(webrtc::FeedbackParam(feedbackType.type, feedbackType.subtype));
+@@ -968,12 +982,12 @@ public:
      _initialInputDeviceId(std::move(descriptor.initialInputDeviceId)),
      _initialOutputDeviceId(std::move(descriptor.initialOutputDeviceId)),
      _videoCapture(descriptor.videoCapture) {
--        webrtc::field_trial::InitFieldTrialsFromString(
-+        webrtc::field_trial::InitFieldTrialsFromString(tgcalls::YukigramAudioFieldTrials(
-             "WebRTC-DataChannel-Dcsctp/Enabled/"
+-        webrtc::DeprecatedGlobalFieldTrials::Set(
++        webrtc::DeprecatedGlobalFieldTrials::Set(tgcalls::YukigramAudioFieldTrials(
              "WebRTC-Audio-MinimizeResamplingOnMobile/Enabled/"
              "WebRTC-Audio-iOS-Holding/Enabled/"
              "WebRTC-IceFieldTrials/skip_relay_to_non_relay_connections:true/"
 -        );
+-        
 +        ));
-         
++
          if (!descriptor.config.customParameters.empty()) {
              std::string parsingError;
-@@ -2144,7 +2158,8 @@ public:
+             auto customParametersJson = json11::Json::parse(descriptor.config.customParameters, parsingError);
+@@ -981,7 +995,7 @@ public:
+                 _customParameters = customParametersJson.object_items();
+             }
+         }
+-        
++
+         _signalingProtocolVersion = signalingProtocolVersion(descriptor.version);
+         if (getCustomParameterBool(_customParameters, "network_kcp_experiment")) {
+             _signalingProtocolVersion = SignalingProtocolVersion::V3;
+@@ -1138,7 +1152,7 @@ public:
+         _threads->getWorkerThread()->BlockingCall([&]() {
+             _audioDeviceModule = createAudioDeviceModule();
+         });
+-        
++
+         webrtc::PeerConnectionFactoryDependencies peerConnectionFactoryDependencies;
+         peerConnectionFactoryDependencies.signaling_thread = _threads->getMediaThread();
+         peerConnectionFactoryDependencies.network_thread = _threads->getNetworkThread();
+@@ -1157,7 +1171,7 @@ public:
+         peerConnectionFactoryDependencies.audio_processing_builder = webrtc::CustomAudioProcessing(audioProcessingBuilder.Build(_webrtcEnvironment));
+ 
+         _availableVideoFormats = peerConnectionFactoryDependencies.video_encoder_factory->GetSupportedFormats();
+-        
++
+         webrtc::EnableMedia(peerConnectionFactoryDependencies);
+ 
+         auto mediaEngine = peerConnectionFactoryDependencies.media_factory->CreateMediaEngine(_webrtcEnvironment, peerConnectionFactoryDependencies);
+@@ -1272,7 +1286,7 @@ public:
+                 networkBitrateLogRecord.bitrate = (int32_t)sendBitrateKbps;
+ 
+                 strong->_networkBitrateLogRecords.emplace_back(webrtc::TimeMillis(), std::move(networkBitrateLogRecord));
+-                
++
+                 strong.reset();
+             });
+         });
+@@ -1876,7 +1890,7 @@ public:
+         record.route = state.route;
+         record.connection = state.connection;
+         record.isFailed = state.isFailed;
+-        
++
+         if (state.isReadyToSendData && !_hasBeenConnected) {
+             _hasBeenConnected = true;
+             auto connectionTimeMs = webrtc::TimeMillis() - _startTimestamp;
+@@ -2188,7 +2202,8 @@ public:
  
      void adjustBitratePreferences(bool resetStartBitrate) {
          if (_outgoingAudioChannel) {
@@ -635,8 +697,17 @@ index f34c47562c..89e92a5132 100644
          }
          if (_outgoingVideoChannel) {
              _outgoingVideoChannel->setMaxBitrate(1000 * 1024);
+@@ -2242,7 +2257,7 @@ private:
+     std::function<webrtc::scoped_refptr<WrappedAudioDeviceModule>(webrtc::TaskQueueFactory*)> _createWrappedAudioDeviceModule;
+     MediaDevicesConfig _devicesConfig;
+     FilePath _statsLogPath;
+-    
++
+     std::map<std::string, json11::Json> _customParameters;
+ 
+     std::shared_ptr<SignalingConnection> _signalingConnection;
 diff --git a/Telegram/ThirdParty/tgcalls/tgcalls/v2/InstanceV2ReferenceImpl.cpp b/Telegram/ThirdParty/tgcalls/tgcalls/v2/InstanceV2ReferenceImpl.cpp
-index dbaf093fcc..2694e96f1d 100644
+index 8887c08b06..9822081890 100644
 --- a/Telegram/ThirdParty/tgcalls/tgcalls/v2/InstanceV2ReferenceImpl.cpp
 +++ b/Telegram/ThirdParty/tgcalls/tgcalls/v2/InstanceV2ReferenceImpl.cpp
 @@ -1,6 +1,7 @@
@@ -646,32 +717,89 @@ index dbaf093fcc..2694e96f1d 100644
 +#include "AudioBitrateBand.h"
  #include "VideoCaptureInterfaceImpl.h"
  #include "VideoCapturerInterface.h"
- #include "v2/NativeNetworkingImpl.h"
-@@ -392,10 +393,10 @@ public:
+ #include "v2/InstanceNetworking.h"
+@@ -556,12 +557,12 @@ public:
+         peerConnectionFactoryDependencies.network_monitor_factory = PlatformInterface::SharedInstance()->createNetworkMonitorFactory();
  
-         _useAddTrack = getCustomParameterBool(_customParameters, "network_reference_use_addtrack");
+         peerConnectionFactoryDependencies.adm = _audioDeviceModule;
+-        
++
+         webrtc::BuiltinAudioProcessingBuilder audioProcessingBuilder;
+         audioProcessingBuilder.SetCapturePostProcessing(std::make_unique<AudioInjectionPostProcessor>(&_externalAudioSamples, &_externalAudioSamplesMutex));
+         peerConnectionFactoryDependencies.audio_processing_builder = webrtc::CustomAudioProcessing(
+             audioProcessingBuilder.Build(*peerConnectionFactoryDependencies.env));
+-        
++
+         // Opus only, as webrtc::CreateAudio{En,De}coderFactory<AudioEncoderOpus/AudioDecoderOpus>; with DRED the
+         // encoders get its duration and the weights, the decoders the weights (group/GroupOpusDred.h).
+         peerConnectionFactoryDependencies.audio_encoder_factory = CreateP2PAudioEncoderFactory(_dred, _opusDnnWeights);
+@@ -795,12 +796,12 @@ public:
+         _peerConnectionObserver = std::make_unique<PeerConnectionDelegateAdapter>(std::move(delegateParameters));
  
--        webrtc::field_trial::InitFieldTrialsFromString(
-+        webrtc::field_trial::InitFieldTrialsFromString(tgcalls::YukigramAudioFieldTrials(
-             "WebRTC-DataChannel-Dcsctp/Enabled/"
-             "WebRTC-Audio-iOS-Holding/Enabled/"
--        );
-+        ));
-     }
+         peerConnectionDependencies.observer = _peerConnectionObserver.get();
+-        
++
+         _networkMonitorFactory = PlatformInterface::SharedInstance()->createNetworkMonitorFactory();
+         _socketFactory = std::make_unique<webrtc::BasicPacketSocketFactory>(_threads->getNetworkThread()->socketserver());
+         _networkManager = std::make_unique<webrtc::BasicNetworkManager>(webrtc::CreateEnvironment(createFieldTrials()), _threads->getNetworkThread()->socketserver(), _networkMonitorFactory.get());
+         _relayPortFactory = std::make_unique<ReflectorRelayPortFactory>(_rtcServers, false, 0, _threads->getNetworkThread()->socketserver(), getCustomParameterBoolDefaultTrue(_customParameters, "network_reflector_resolve_remote_candidate_ip"));
+-        
++
+         auto portAllocator = std::make_unique<webrtc::BasicPortAllocator>(webrtc::CreateEnvironment(createFieldTrials()), _networkManager.get(), _socketFactory.get(), nullptr, _relayPortFactory.get());
  
-     ~InstanceV2ReferenceImplInternal() {
-@@ -831,7 +832,8 @@ public:
+         if (getCustomParameterBool(_customParameters, "network_disable_stun_when_unconfigured")) {
+@@ -951,6 +952,7 @@ public:
                  if (parameters.encodings.empty()) {
                      parameters.encodings.push_back(webrtc::RtpEncodingParameters());
                  }
--                parameters.encodings[0].max_bitrate_bps = 32 * 1024;
 +                parameters.encodings[0].min_bitrate_bps = AudioBitrateBand().minBps.load();
-+                parameters.encodings[0].max_bitrate_bps = AudioBitrateBand().maxBps.load();
+                 parameters.encodings[0].max_bitrate_bps = outgoingAudioMaxBitrateBps();
                  _outgoingAudioTransceiver->sender()->SetParameters(parameters);
  
-                 _outgoingAudioTrack->set_enabled(true);
+@@ -1426,7 +1428,7 @@ public:
+ 
+     void beginSignaling() {
+         _didBeginNegotiation = true;
+-        
++
+         if (_encryptionKey.isOutgoing) {
+             sendLocalDescription();
+         }
+@@ -1606,7 +1608,7 @@ public:
+             }
+         }
+     }
+-    
++
+     void handleRemoteSdp(std::string const &type, std::string const &sdp) {
+         webrtc::SdpParseError sdpParseError;
+         const auto parsedType = webrtc::SdpTypeFromString(type);
+@@ -1928,7 +1930,7 @@ public:
+     // voice engine sends at it (min = max); with DRED the call's WebRTC-Audio-Allocation lowers the min to
+     // kP2PDredMinBitrateBps, so the audio floats between the two with the bandwidth estimate.
+     int outgoingAudioMaxBitrateBps() const {
+-        return _dred ? kP2PDredMaxBitrateBps : 32 * 1024;
++        return _dred ? kP2PDredMaxBitrateBps : AudioBitrateBand().maxBps.load();
+     }
+ 
+     // A copy of the call's field trials for one Environment, which owns it.
+@@ -2463,12 +2465,12 @@ private:
+ 
+     std::unique_ptr<webrtc::RtcEventLogNull> _eventLog;
+     std::unique_ptr<webrtc::TaskQueueFactory> _taskQueueFactory;
+-    
++
+     std::unique_ptr<webrtc::NetworkMonitorFactory> _networkMonitorFactory;
+     std::unique_ptr<webrtc::BasicPacketSocketFactory> _socketFactory;
+     std::unique_ptr<webrtc::BasicNetworkManager> _networkManager;
+     std::unique_ptr<webrtc::RelayPortFactoryInterface> _relayPortFactory;
+-    
++
+     webrtc::scoped_refptr<webrtc::PeerConnectionFactoryInterface> _peerConnectionFactory;
+     std::unique_ptr<PeerConnectionDelegateAdapter> _peerConnectionObserver;
+     webrtc::scoped_refptr<webrtc::PeerConnectionInterface> _peerConnection;
 diff --git a/Telegram/cmake/lib_tgcalls.cmake b/Telegram/cmake/lib_tgcalls.cmake
-index 9207524e7d..2110fa613b 100644
+index 17be10a785..486868edfc 100644
 --- a/Telegram/cmake/lib_tgcalls.cmake
 +++ b/Telegram/cmake/lib_tgcalls.cmake
 @@ -20,6 +20,7 @@ PRIVATE

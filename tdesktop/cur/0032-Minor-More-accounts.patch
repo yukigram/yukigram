@@ -5,7 +5,7 @@ Subject: [PATCH] (Minor) More accounts
 
 
 diff --git a/Telegram/SourceFiles/main/main_domain.h b/Telegram/SourceFiles/main/main_domain.h
-index 7f85abc8fd..aff667d823 100644
+index b9093beec5..e794447dac 100644
 --- a/Telegram/SourceFiles/main/main_domain.h
 +++ b/Telegram/SourceFiles/main/main_domain.h
 @@ -36,8 +36,8 @@ public:

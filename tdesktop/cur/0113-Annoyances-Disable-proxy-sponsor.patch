@@ -5,10 +5,10 @@ Subject: [PATCH] (Annoyances) Disable proxy sponsor
 
 
 diff --git a/Telegram/SourceFiles/history/history.cpp b/Telegram/SourceFiles/history/history.cpp
-index 265bfca769..23c6102e15 100644
+index 46cebe1e89..a499810985 100644
 --- a/Telegram/SourceFiles/history/history.cpp
 +++ b/Telegram/SourceFiles/history/history.cpp
-@@ -4601,7 +4601,7 @@ void History::cacheTopPromoted(bool promoted) {
+@@ -4609,7 +4609,7 @@ void History::cacheTopPromoted(bool promoted) {
  }
  
  bool History::isTopPromoted() const {

@@ -51,10 +51,10 @@ index 24c41aef9b..7383de839b 100644
  		int64 tonStake = 0;
  		int stars = 0;
 diff --git a/Telegram/SourceFiles/history/view/history_view_element.cpp b/Telegram/SourceFiles/history/view/history_view_element.cpp
-index d18db49df3..7766868674 100644
+index bf35a0b23c..398302a34c 100644
 --- a/Telegram/SourceFiles/history/view/history_view_element.cpp
 +++ b/Telegram/SourceFiles/history/view/history_view_element.cpp
-@@ -56,6 +56,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
+@@ -58,6 +58,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
  #include "iv/iv_rich_page_quote.h"
  #include "iv/iv_rich_page_quote_builder.h"
  #include "lang/lang_keys.h"
@@ -62,7 +62,7 @@ index d18db49df3..7766868674 100644
  #include "main/main_app_config.h"
  #include "main/main_session.h"
  #include "payments/payments_reaction_process.h" // TryAddingPaidReaction.
-@@ -73,6 +74,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
+@@ -75,6 +76,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
  #include "ui/painter.h"
  #include "ui/rect.h"
  #include "ui/round_rect.h"
@@ -70,7 +70,7 @@ index d18db49df3..7766868674 100644
  #include "window/themes/window_theme.h" // IsNightMode.
  #include "window/section_widget.h"
  #include "window/window_session_controller.h"
-@@ -761,6 +763,10 @@ QString DateTooltipText(not_null<Element*> view) {
+@@ -779,6 +781,10 @@ QString DateTooltipText(not_null<Element*> view) {
  	if (const auto stars = item->out() ? item->starsPaid() : 0) {
  		dateText += '\n' + tr::lng_you_paid_stars(tr::now, lt_count, stars);
  	}

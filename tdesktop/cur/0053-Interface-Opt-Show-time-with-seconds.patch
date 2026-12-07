@@ -75,7 +75,7 @@ index e89caaddf6..c62299ca2e 100644
  }
  
 diff --git a/Telegram/SourceFiles/history/history_item.cpp b/Telegram/SourceFiles/history/history_item.cpp
-index 8e56f95a98..3b85eabceb 100644
+index 7a404becde..640c26312d 100644
 --- a/Telegram/SourceFiles/history/history_item.cpp
 +++ b/Telegram/SourceFiles/history/history_item.cpp
 @@ -1555,7 +1555,7 @@ void HistoryItem::setCommentsItemId(FullMsgId id) {
@@ -87,7 +87,7 @@ index 8e56f95a98..3b85eabceb 100644
  	}
  	return QString();
  }
-@@ -8999,7 +8999,7 @@ PreparedServiceText HistoryItem::prepareCallScheduledText(
+@@ -9012,7 +9012,7 @@ PreparedServiceText HistoryItem::prepareCallScheduledText(
  	};
  	const auto time = QLocale().toString(
  		scheduled.time(),
@@ -221,10 +221,10 @@ index 5afbe693cd..7b6bd7dec2 100644
  [[nodiscard]] rpl::producer<> Updated();
  [[nodiscard]] QString GetNonDefaultValue(const QByteArray &key);
 diff --git a/Telegram/SourceFiles/ui/controls/who_reacted_context_action.cpp b/Telegram/SourceFiles/ui/controls/who_reacted_context_action.cpp
-index 3ae0c44abf..6adf583c0f 100644
+index 1717e3afbf..4e8e49abe0 100644
 --- a/Telegram/SourceFiles/ui/controls/who_reacted_context_action.cpp
 +++ b/Telegram/SourceFiles/ui/controls/who_reacted_context_action.cpp
-@@ -673,7 +673,7 @@ void WhenAction::resolveMinWidth() {
+@@ -655,7 +655,7 @@ void WhenAction::resolveMinWidth() {
  	const auto sampleDate = QDate::currentDate();
  	const auto sampleTime = QLocale().toString(
  		QTime::currentTime(),

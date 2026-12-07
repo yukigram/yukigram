@@ -5,7 +5,7 @@ Subject: [PATCH] (Interface)(Opt) Compact chat list
 
 
 diff --git a/Telegram/SourceFiles/dialogs/dialogs.style b/Telegram/SourceFiles/dialogs/dialogs.style
-index 7c25601857..6185a9602d 100644
+index ec86f665c8..0bb59c9c42 100644
 --- a/Telegram/SourceFiles/dialogs/dialogs.style
 +++ b/Telegram/SourceFiles/dialogs/dialogs.style
 @@ -101,6 +101,11 @@ defaultDialogRow: DialogRow {
@@ -43,10 +43,10 @@ index 2a47f889e2..602e35316a 100644
  		return false;
  	}
 diff --git a/Telegram/SourceFiles/dialogs/dialogs_inner_widget.cpp b/Telegram/SourceFiles/dialogs/dialogs_inner_widget.cpp
-index 0478ed378c..30ab21afba 100644
+index d15c1fbb06..09e10db739 100644
 --- a/Telegram/SourceFiles/dialogs/dialogs_inner_widget.cpp
 +++ b/Telegram/SourceFiles/dialogs/dialogs_inner_widget.cpp
-@@ -24,6 +24,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
+@@ -26,6 +26,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
  #include "core/file_utilities.h"
  #include "core/shortcuts.h"
  #include "core/ui_integration.h"
@@ -54,7 +54,7 @@ index 0478ed378c..30ab21afba 100644
  #include "data/components/sponsored_messages.h"
  #include "data/stickers/data_custom_emoji.h"
  #include "data/stickers/data_stickers.h"
-@@ -427,6 +428,7 @@ InnerWidget::InnerWidget(
+@@ -453,6 +454,7 @@ InnerWidget::InnerWidget(
  	}, lifetime());
  
  	rpl::merge(
@@ -62,7 +62,7 @@ index 0478ed378c..30ab21afba 100644
  		session().data().chatsFilters().changed(),
  		session().data().chatsFilters().tagsEnabledChanges() | rpl::to_empty
  	) | rpl::on_next([=] {
-@@ -1173,7 +1175,9 @@ void InnerWidget::paintEvent(QPaintEvent *e) {
+@@ -1214,7 +1216,9 @@ void InnerWidget::paintEvent(QPaintEvent *e) {
  			}
  		}
  
@@ -72,7 +72,7 @@ index 0478ed378c..30ab21afba 100644
  
  		const auto videoUserpic = validateVideoUserpic(row);
  		const auto cacheRatio = style::DevicePixelRatio();
-@@ -2247,7 +2251,7 @@ void InnerWidget::performDrag() {
+@@ -2288,7 +2292,7 @@ void InnerWidget::performDrag() {
  			('@' + u).toUtf8());
  	}
  
@@ -81,7 +81,7 @@ index 0478ed378c..30ab21afba 100644
  	auto pixmap = QPixmap(Size(st.height * style::DevicePixelRatio()));
  	pixmap.setDevicePixelRatio(style::DevicePixelRatio());
  	pixmap.fill(Qt::transparent);
-@@ -6424,7 +6428,7 @@ void InnerWidget::repaintDialogRowCornerStatus(not_null<History*> history) {
+@@ -6569,7 +6573,7 @@ void InnerWidget::repaintDialogRowCornerStatus(not_null<History*> history) {
  		: st::dialogsCallBadgeSize;
  	const auto stroke = st::dialogsOnlineBadgeStroke;
  	const auto skip = user
@@ -91,7 +91,7 @@ index 0478ed378c..30ab21afba 100644
  	const auto updateRect = QRect(
  		_st->photoSize - skip.x() - size,
 diff --git a/Telegram/SourceFiles/dialogs/dialogs_row.cpp b/Telegram/SourceFiles/dialogs/dialogs_row.cpp
-index adea00a85a..28aa6f2af4 100644
+index f98faa666f..a5d73d3d2d 100644
 --- a/Telegram/SourceFiles/dialogs/dialogs_row.cpp
 +++ b/Telegram/SourceFiles/dialogs/dialogs_row.cpp
 @@ -19,6 +19,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
@@ -140,7 +140,7 @@ index adea00a85a..28aa6f2af4 100644
  		|| (activeMatters && _cornerBadgeUserpic->active != active)
  		|| _cornerBadgeUserpic->hidden != (hidden ? 1 : 0)
 diff --git a/Telegram/SourceFiles/dialogs/ui/dialogs_layout.cpp b/Telegram/SourceFiles/dialogs/ui/dialogs_layout.cpp
-index 5b3d1bdc3d..0dce31b30a 100644
+index 7e8e333b3a..7d3090cb09 100644
 --- a/Telegram/SourceFiles/dialogs/ui/dialogs_layout.cpp
 +++ b/Telegram/SourceFiles/dialogs/ui/dialogs_layout.cpp
 @@ -20,6 +20,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
@@ -212,7 +212,7 @@ index 5b3d1bdc3d..0dce31b30a 100644
  	const auto sendStateIcon = [&]() -> const style::icon* {
  		if (!thread) {
  			return nullptr;
-@@ -1292,6 +1311,7 @@ void RowPainter::Paint(
+@@ -1293,6 +1312,7 @@ void RowPainter::Paint(
  	PaintRow(
  		p,
  		row,
@@ -220,7 +220,7 @@ index 5b3d1bdc3d..0dce31b30a 100644
  		QRect(0, 0, context.width, row->height()),
  		entry,
  		videoUserpic,
-@@ -1404,6 +1424,7 @@ void RowPainter::Paint(
+@@ -1405,6 +1425,7 @@ void RowPainter::Paint(
  	PaintRow(
  		p,
  		row,

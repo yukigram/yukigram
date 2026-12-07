@@ -28,7 +28,7 @@ index d9164e90ed..68cbf9154f 100644
  	// Must be called after options are inited.
  	initHighDpi();
 diff --git a/Telegram/SourceFiles/settings/sections/settings_chat.cpp b/Telegram/SourceFiles/settings/sections/settings_chat.cpp
-index 7e0e6c0083..c9e0173b22 100644
+index d089c20ba0..10e3ced1e5 100644
 --- a/Telegram/SourceFiles/settings/sections/settings_chat.cpp
 +++ b/Telegram/SourceFiles/settings/sections/settings_chat.cpp
 @@ -7,6 +7,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
@@ -48,8 +48,8 @@ index 7e0e6c0083..c9e0173b22 100644
  #include "main/main_session.h"
  #include "main/main_session_settings.h"
 @@ -83,6 +85,15 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
- 
- #include <QAction>
+ #include "styles/style_settings.h"
+ #include "styles/style_window.h"
  
 +base::options::option<QString> MonospaceFontName({
 +	.id = "monospace-font",
@@ -79,7 +79,7 @@ index 7e0e6c0083..c9e0173b22 100644
  }
  
  void BuildCloudThemesSection(SectionBuilder &builder) {
-@@ -2559,7 +2579,7 @@ void SetupThemeSettings(
+@@ -2568,7 +2588,7 @@ void SetupThemeSettings(
  			return result;
  		};
  		controller->show(
@@ -88,7 +88,7 @@ index 7e0e6c0083..c9e0173b22 100644
  	});
  	if (highlights) {
  		highlights->push_back({
-@@ -2568,6 +2588,59 @@ void SetupThemeSettings(
+@@ -2577,6 +2597,59 @@ void SetupThemeSettings(
  		});
  	}
  

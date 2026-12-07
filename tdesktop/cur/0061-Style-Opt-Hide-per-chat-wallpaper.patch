@@ -5,7 +5,7 @@ Subject: [PATCH] (Style)(Opt) Hide per-chat wallpaper
 
 
 diff --git a/Telegram/SourceFiles/data/data_channel.cpp b/Telegram/SourceFiles/data/data_channel.cpp
-index 69a98fd2e4..bea1d08650 100644
+index ca2ebb609b..d7a50be4ca 100644
 --- a/Telegram/SourceFiles/data/data_channel.cpp
 +++ b/Telegram/SourceFiles/data/data_channel.cpp
 @@ -33,6 +33,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
@@ -16,7 +16,7 @@ index 69a98fd2e4..bea1d08650 100644
  #include "history/history.h"
  #include "history/history_item.h"
  #include "main/session/send_as_peers.h"
-@@ -1564,7 +1565,7 @@ void ApplyChannelUpdate(
+@@ -1571,7 +1572,7 @@ void ApplyChannelUpdate(
  		session->sendAsPeers().setChosen(channel, PeerId());
  	}
  
@@ -26,7 +26,7 @@ index 69a98fd2e4..bea1d08650 100644
  			Data::WallPaper::Create(&channel->session(), *paper));
  	} else {
 diff --git a/Telegram/SourceFiles/data/data_user.cpp b/Telegram/SourceFiles/data/data_user.cpp
-index cac0e60628..5ce5eab6a7 100644
+index 160fff40e1..460345231d 100644
 --- a/Telegram/SourceFiles/data/data_user.cpp
 +++ b/Telegram/SourceFiles/data/data_user.cpp
 @@ -17,6 +17,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
@@ -37,7 +37,7 @@ index cac0e60628..5ce5eab6a7 100644
  #include "data/business/data_business_common.h"
  #include "data/business/data_business_info.h"
  #include "data/components/credits.h"
-@@ -1066,7 +1067,7 @@ void ApplyUserUpdate(
+@@ -1118,7 +1119,7 @@ void ApplyUserUpdate(
  		}
  	}
  

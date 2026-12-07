@@ -5,7 +5,7 @@ Subject: [PATCH] (Style)(Opt) Old-style spoilers
 
 
 diff --git a/Telegram/SourceFiles/history/view/media/history_view_media.cpp b/Telegram/SourceFiles/history/view/media/history_view_media.cpp
-index c5ce5b142c..2344ef649a 100644
+index 04c1cc566a..7e319b6b3f 100644
 --- a/Telegram/SourceFiles/history/view/media/history_view_media.cpp
 +++ b/Telegram/SourceFiles/history/view/media/history_view_media.cpp
 @@ -23,6 +23,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
@@ -24,7 +24,7 @@ index c5ce5b142c..2344ef649a 100644
  
  #include "styles/style_chat.h"
  #include "styles/style_chat_helpers.h"
-@@ -366,6 +368,18 @@ void Media::fillImageSpoiler(
+@@ -373,6 +375,18 @@ void Media::fillImageSpoiler(
  		Ui::DefaultImageSpoiler().frame(
  			spoiler->animation->index(context.now, pausedSpoiler)),
  		spoiler->cornerCache);
@@ -125,7 +125,7 @@ index 61edbb2345..6a06670438 100644
  	const auto source = frame.source;
  	const auto ratio = style::DevicePixelRatio();
 diff --git a/Telegram/lib_ui/ui/text/text_renderer.cpp b/Telegram/lib_ui/ui/text/text_renderer.cpp
-index e41512ae8b..e642771b95 100644
+index 979a5cb171..a293720385 100644
 --- a/Telegram/lib_ui/ui/text/text_renderer.cpp
 +++ b/Telegram/lib_ui/ui/text/text_renderer.cpp
 @@ -14,6 +14,10 @@
@@ -139,7 +139,7 @@ index e41512ae8b..e642771b95 100644
  namespace Ui::Text {
  namespace {
  
-@@ -1895,7 +1899,7 @@ void Renderer::paintSpoilerRects(
+@@ -1976,7 +1980,7 @@ void Renderer::paintSpoilerRects(
  	if (_spoilerCache) {
  		const auto frame = _spoilerCache->lookup(color->c)->frame(index);
  		for (const auto &rect : rects) {

@@ -5,14 +5,14 @@ Subject: [PATCH] (Annoyances) Disable reportReadMetrics
 
 
 diff --git a/Telegram/SourceFiles/api/api_read_metrics.cpp b/Telegram/SourceFiles/api/api_read_metrics.cpp
-index 8d2f03c3ef..6db25008be 100644
+index abdcb01f9e..ccf6564dd7 100644
 --- a/Telegram/SourceFiles/api/api_read_metrics.cpp
 +++ b/Telegram/SourceFiles/api/api_read_metrics.cpp
-@@ -32,6 +32,7 @@ void ReadMetrics::add(
- }
+@@ -92,6 +92,7 @@ bool ReadMetrics::isQuitPrevent() {
  
  void ReadMetrics::send() {
+ 	prune();
 +	return;
- 	for (auto i = _pending.begin(); i != _pending.end();) {
- 		if (_requests.contains(i->first)) {
- 			++i;
+ 	if (const auto wait = _floodUntil - crl::now(); wait > 0) {
+ 		_timer.callOnce(std::min(wait, kMaxWait)); // Sent after the wait.
+ 		return;

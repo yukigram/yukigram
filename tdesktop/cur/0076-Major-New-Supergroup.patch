@@ -7,10 +7,10 @@ This patch is adapted from 64Gram.
 Original author: c0re100 <corehusky@gmail.com>
 
 diff --git a/Telegram/SourceFiles/window/window_main_menu.cpp b/Telegram/SourceFiles/window/window_main_menu.cpp
-index 8fdb970d37..f63e72ec53 100644
+index 55da714613..1e5dd72e57 100644
 --- a/Telegram/SourceFiles/window/window_main_menu.cpp
 +++ b/Telegram/SourceFiles/window/window_main_menu.cpp
-@@ -32,6 +32,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
+@@ -33,6 +33,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
  #include "info/stories/info_stories_widget.h"
  #include "info/info_memento.h"
  #include "lang/lang_keys.h"
@@ -18,7 +18,7 @@ index 8fdb970d37..f63e72ec53 100644
  #include "main/main_account.h"
  #include "main/main_app_config.h"
  #include "main/main_domain.h"
-@@ -695,6 +696,15 @@ void MainMenu::setupMenu() {
+@@ -720,6 +721,15 @@ void MainMenu::setupMenu() {
  			}
  		});
  
@@ -35,10 +35,10 @@ index 8fdb970d37..f63e72ec53 100644
  			tr::lng_create_channel_title(),
  			{ &st::menuIconChannel }
 diff --git a/Telegram/SourceFiles/window/window_session_controller.cpp b/Telegram/SourceFiles/window/window_session_controller.cpp
-index a15be9c37d..c23c134a18 100644
+index 66ef9b5072..d373212233 100644
 --- a/Telegram/SourceFiles/window/window_session_controller.cpp
 +++ b/Telegram/SourceFiles/window/window_session_controller.cpp
-@@ -3558,6 +3558,10 @@ void SessionController::showNewGroup() {
+@@ -3596,6 +3596,10 @@ void SessionController::showNewGroup() {
  	_window->show(Box<GroupInfoBox>(this, GroupInfoBox::Type::Group));
  }
  
@@ -50,10 +50,10 @@ index a15be9c37d..c23c134a18 100644
  	_window->show(Box<GroupInfoBox>(this, GroupInfoBox::Type::Channel));
  }
 diff --git a/Telegram/SourceFiles/window/window_session_controller.h b/Telegram/SourceFiles/window/window_session_controller.h
-index 096f76e986..0811fd5d04 100644
+index 1743e0d6c5..4bd9708599 100644
 --- a/Telegram/SourceFiles/window/window_session_controller.h
 +++ b/Telegram/SourceFiles/window/window_session_controller.h
-@@ -597,6 +597,7 @@ public:
+@@ -601,6 +601,7 @@ public:
  
  	void showAddContact();
  	void showNewGroup();

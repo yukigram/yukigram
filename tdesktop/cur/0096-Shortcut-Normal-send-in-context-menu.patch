@@ -5,14 +5,14 @@ Subject: [PATCH] (Shortcut) Normal send in context menu
 
 
 diff --git a/Telegram/SourceFiles/menu/menu_send.cpp b/Telegram/SourceFiles/menu/menu_send.cpp
-index d6d0a2fa3c..17a93e6a1c 100644
+index db4af3b7d1..ba6e1e2547 100644
 --- a/Telegram/SourceFiles/menu/menu_send.cpp
 +++ b/Telegram/SourceFiles/menu/menu_send.cpp
-@@ -744,6 +744,7 @@ FillMenuResult FillSendMenu(
+@@ -764,6 +764,7 @@ FillMenuResult FillSendMenu(
  		? *iconsOverride
  		: st::defaultComposeIcons;
  
 +	menu->addAction(tr::lng_send_button(tr::now), [=] { action({}, details); }, &st::menuIconSend);
  	if (sending && type != Type::Reminder) {
- 		menu->addAction(
- 			tr::lng_send_silent_message(tr::now),
+ 		AddAlternateSendAction(
+ 			menu,

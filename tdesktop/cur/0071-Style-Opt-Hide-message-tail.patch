@@ -5,10 +5,10 @@ Subject: [PATCH] (Style)(Opt) Hide message tail
 
 
 diff --git a/Telegram/SourceFiles/history/view/history_view_message.cpp b/Telegram/SourceFiles/history/view/history_view_message.cpp
-index ae53d18c06..a5ce1bea4d 100644
+index 3446307837..b4a0eebb36 100644
 --- a/Telegram/SourceFiles/history/view/history_view_message.cpp
 +++ b/Telegram/SourceFiles/history/view/history_view_message.cpp
-@@ -36,6 +36,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
+@@ -37,6 +37,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
  #include "history/history.h"
  #include "history/history_item_components.h"
  #include "history/history_item_helpers.h"
@@ -16,7 +16,7 @@ index ae53d18c06..a5ce1bea4d 100644
  #include "iv/markdown/iv_markdown_article_text.h"
  #include "iv/markdown/iv_markdown_prepare_links.h"
  #include "iv/iv_instance.h"
-@@ -6712,6 +6713,7 @@ Ui::BubbleRounding Message::countMessageRounding() const {
+@@ -6714,6 +6715,7 @@ Ui::BubbleRounding Message::countMessageRounding() const {
  			&& (rich->article.edgeBlocks().bottom == Block::VisualMedia);
  	};
  	const auto skipTail = smallBottom

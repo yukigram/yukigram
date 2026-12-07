@@ -5,10 +5,10 @@ Subject: [PATCH] (Audio)(Opt) Live BWE meter
 
 
 diff --git a/Telegram/SourceFiles/calls/calls_panel.cpp b/Telegram/SourceFiles/calls/calls_panel.cpp
-index cc71b9654b..e9b079a25f 100644
+index 75c34b30f2..90808d683e 100644
 --- a/Telegram/SourceFiles/calls/calls_panel.cpp
 +++ b/Telegram/SourceFiles/calls/calls_panel.cpp
-@@ -67,6 +67,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
+@@ -68,6 +68,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
  #include "window/main_window.h"
  #include "window/window_controller.h"
  #include "window/window_unlock_passcode_box.h"
@@ -16,7 +16,7 @@ index cc71b9654b..e9b079a25f 100644
  
  #include "styles/style_calls.h"
  #include "styles/style_chat_helpers.h"
-@@ -1878,7 +1879,8 @@ void Panel::refreshAnswerHangupRedialLabel() {
+@@ -1889,7 +1890,8 @@ void Panel::refreshAnswerHangupRedialLabel() {
  }
  
  void Panel::updateStatusText(State state) {
@@ -26,7 +26,7 @@ index cc71b9654b..e9b079a25f 100644
  		if (_rateCall && _endedDuration > 0) {
  			return Ui::FormatDurationText(_endedDuration);
  		}
-@@ -1892,7 +1894,13 @@ void Panel::updateStatusText(State state) {
+@@ -1903,7 +1905,13 @@ void Panel::updateStatusText(State state) {
  				auto durationMs = _call->getDurationMs();
  				auto durationSeconds = durationMs / 1000;
  				startDurationUpdateTimer(durationMs);
@@ -41,7 +41,7 @@ index cc71b9654b..e9b079a25f 100644
  			}
  			return tr::lng_call_status_ended(tr::now);
  		} break;
-@@ -1915,6 +1923,11 @@ void Panel::updateStatusText(State state) {
+@@ -1926,6 +1934,11 @@ void Panel::updateStatusText(State state) {
  		Unexpected("State in stateChanged()");
  	};
  	_status->setText(statusText());
@@ -54,7 +54,7 @@ index cc71b9654b..e9b079a25f 100644
  }
  
 diff --git a/Telegram/SourceFiles/calls/calls_top_bar.cpp b/Telegram/SourceFiles/calls/calls_top_bar.cpp
-index da2d6db529..fff3345824 100644
+index 585ba1b2b7..3f2defc314 100644
 --- a/Telegram/SourceFiles/calls/calls_top_bar.cpp
 +++ b/Telegram/SourceFiles/calls/calls_top_bar.cpp
 @@ -34,6 +34,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
@@ -75,7 +75,7 @@ index da2d6db529..fff3345824 100644
  , _fullInfoLabel(this, st::callBarInfoLabel)
  , _shortInfoLabel(this, st::callBarInfoLabel)
  , _hangupLabel(_call
-@@ -740,7 +744,21 @@ void TopBar::updateDurationText() {
+@@ -741,7 +745,21 @@ void TopBar::updateDurationText() {
  	auto durationSeconds = durationMs / 1000;
  	startDurationUpdateTimer(durationMs);
  	_durationLabel->setText(Ui::FormatDurationText(durationSeconds));
@@ -98,7 +98,7 @@ index da2d6db529..fff3345824 100644
  		updateControlsGeometry();
  	}
  }
-@@ -774,6 +792,11 @@ void TopBar::updateControlsGeometry() {
+@@ -775,6 +793,11 @@ void TopBar::updateControlsGeometry() {
  		_signalBars->moveToLeft(left, (height() - _signalBars->height()) / 2);
  		left += _signalBars->width() + st::callBarSkip;
  	}
@@ -123,7 +123,7 @@ index 963856e12d..b816793807 100644
  	object_ptr<Ui::FlatLabel> _shortInfoLabel;
  	object_ptr<Ui::LabelSimple> _hangupLabel;
 diff --git a/Telegram/SourceFiles/calls/group/calls_group_panel.cpp b/Telegram/SourceFiles/calls/group/calls_group_panel.cpp
-index d519478b2a..9e1b81ac62 100644
+index 425854f04e..367c6fe813 100644
 --- a/Telegram/SourceFiles/calls/group/calls_group_panel.cpp
 +++ b/Telegram/SourceFiles/calls/group/calls_group_panel.cpp
 @@ -68,7 +68,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
@@ -135,7 +135,7 @@ index d519478b2a..9e1b81ac62 100644
  #include "styles/style_calls.h"
  #include "styles/style_chat_helpers.h"
  #include "styles/style_layers.h"
-@@ -3003,6 +3003,41 @@ void Panel::refreshTitle() {
+@@ -3004,6 +3004,41 @@ void Panel::refreshTitle() {
  			: (widget()->width() - _subtitle->width()) / 2;
  		_subtitle->moveToLeft(left, top);
  	}
@@ -472,7 +472,7 @@ index 0000000000..383dc3f450
 +
 +#endif // TGCALLS_SEND_BANDWIDTH_ESTIMATE_H
 diff --git a/Telegram/ThirdParty/tgcalls/tgcalls/group/GroupInstanceCustomImpl.cpp b/Telegram/ThirdParty/tgcalls/tgcalls/group/GroupInstanceCustomImpl.cpp
-index 449fd8b9b2..6969fbee9f 100644
+index 44fbf7992d..186a42e3aa 100644
 --- a/Telegram/ThirdParty/tgcalls/tgcalls/group/GroupInstanceCustomImpl.cpp
 +++ b/Telegram/ThirdParty/tgcalls/tgcalls/group/GroupInstanceCustomImpl.cpp
 @@ -5,6 +5,7 @@
@@ -483,9 +483,9 @@ index 449fd8b9b2..6969fbee9f 100644
  #include "VideoCaptureInterfaceImpl.h"
  #include "VideoCapturerInterface.h"
  #include "CodecSelectHelper.h"
-@@ -2381,6 +2382,9 @@ public:
+@@ -1308,6 +1309,9 @@ public:
+         }*/
  
-         beginNetworkStatusTimer(0);
          beginLogTimer(0);
 +        if (_videoContentType != VideoContentType::Screencast) {
 +            beginBandwidthTimer();
@@ -493,7 +493,7 @@ index 449fd8b9b2..6969fbee9f 100644
          //beginAudioChannelCleanupTimer(0);
  
          adjustBitratePreferences(true);
-@@ -2388,6 +2392,18 @@ public:
+@@ -1315,6 +1319,18 @@ public:
          beginRemoteConstraintsUpdateTimer(5000);
      }
  
@@ -513,7 +513,7 @@ index 449fd8b9b2..6969fbee9f 100644
          const auto weak = std::weak_ptr<GroupInstanceCustomInternal>(shared_from_this());
          _threads->getMediaThread()->PostDelayedTask([weak]() {
 diff --git a/Telegram/ThirdParty/tgcalls/tgcalls/v2/InstanceV2Impl.cpp b/Telegram/ThirdParty/tgcalls/tgcalls/v2/InstanceV2Impl.cpp
-index 89e92a5132..176a6042b2 100644
+index 0b96bac579..79c7b9b535 100644
 --- a/Telegram/ThirdParty/tgcalls/tgcalls/v2/InstanceV2Impl.cpp
 +++ b/Telegram/ThirdParty/tgcalls/tgcalls/v2/InstanceV2Impl.cpp
 @@ -2,6 +2,7 @@
@@ -524,7 +524,7 @@ index 89e92a5132..176a6042b2 100644
  #include "VideoCaptureInterfaceImpl.h"
  #include "VideoCapturerInterface.h"
  #include "v2/NativeNetworkingImpl.h"
-@@ -1190,6 +1191,7 @@ public:
+@@ -1219,6 +1220,7 @@ public:
  
          beginQualityTimer(0);
          beginLogTimer(0);
@@ -532,7 +532,7 @@ index 89e92a5132..176a6042b2 100644
  
          InstanceNetworking::State initialNetworkState;
          initialNetworkState.isReadyToSendData = false;
-@@ -1210,6 +1212,18 @@ public:
+@@ -1239,6 +1241,18 @@ public:
          }, webrtc::TimeDelta::Millis(delayMs));
      }
  
@@ -552,11 +552,11 @@ index 89e92a5132..176a6042b2 100644
          const auto weak = std::weak_ptr<InstanceV2ImplInternal>(shared_from_this());
          _threads->getMediaThread()->PostDelayedTask([weak]() {
 diff --git a/Telegram/cmake/lib_tgcalls.cmake b/Telegram/cmake/lib_tgcalls.cmake
-index 2110fa613b..bf7126d09a 100644
+index 486868edfc..9a6e4a2cf0 100644
 --- a/Telegram/cmake/lib_tgcalls.cmake
 +++ b/Telegram/cmake/lib_tgcalls.cmake
-@@ -50,6 +50,7 @@ PRIVATE
-     NetworkManager.h
+@@ -42,6 +42,7 @@ PRIVATE
+     Message.h
      SctpDataChannelProviderInterfaceImpl.cpp
      SctpDataChannelProviderInterfaceImpl.h
 +    SendBandwidthEstimate.h

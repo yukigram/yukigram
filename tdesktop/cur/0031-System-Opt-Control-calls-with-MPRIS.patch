@@ -15,7 +15,7 @@ State mapping:
 Co-Authored-By: Sonya Sireneva <sleirsgoevy@gmail.com>
 
 diff --git a/Telegram/SourceFiles/calls/calls_instance.cpp b/Telegram/SourceFiles/calls/calls_instance.cpp
-index fbc5f3397d..ee30bc13fa 100644
+index 5f3dd2e857..a0e63e01ee 100644
 --- a/Telegram/SourceFiles/calls/calls_instance.cpp
 +++ b/Telegram/SourceFiles/calls/calls_instance.cpp
 @@ -6,6 +6,8 @@ For license and copyright information please follow this link:
@@ -26,14 +26,20 @@ index fbc5f3397d..ee30bc13fa 100644
 +#include "yukigram/settings/mpris_call_hangup.h"
  
  #include "apiwrap.h"
- #include "base/unixtime.h"
-@@ -188,7 +190,93 @@ Instance::Instance()
- : _delegate(std::make_unique<Delegate>(this))
- , _cachedDhConfig(std::make_unique<DhConfig>())
- , _chooseJoinAs(std::make_unique<Group::ChooseJoinAsProcess>())
--, _startWithRtmp(std::make_unique<Group::StartRtmpProcess>()) {
-+, _startWithRtmp(std::make_unique<Group::StartRtmpProcess>())
+ #include "base/platform/base_platform_file_utilities.h"
+@@ -230,13 +232,99 @@ Instance::Instance()
+ 	if (const auto session = Core::App().maybePrimarySession()) {
+ 		requestVoipModels(session);
+ 	}
+-}) {
++})
 +, _controls(std::make_unique<base::Platform::SystemMediaControls>()) {
+ 	Core::App().domain().activeSessionValue(
+ 	) | rpl::on_next([=](Main::Session *session) {
+ 		if (session && !_voipModelsTimer.isActive()) {
+ 			requestVoipModels(session);
+ 		}
+ 	}, _lifetime);
 +
 +	using Command = base::Platform::SystemMediaControls::Command;
 +
@@ -123,11 +129,11 @@ index fbc5f3397d..ee30bc13fa 100644
  
  Instance::~Instance() {
 diff --git a/Telegram/SourceFiles/calls/calls_instance.h b/Telegram/SourceFiles/calls/calls_instance.h
-index 3d6aa986f1..0515af134a 100644
+index e43406b8e7..afdce663a6 100644
 --- a/Telegram/SourceFiles/calls/calls_instance.h
 +++ b/Telegram/SourceFiles/calls/calls_instance.h
-@@ -9,6 +9,10 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
- 
+@@ -10,6 +10,10 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
+ #include "base/timer.h"
  #include "mtproto/sender.h"
  
 +namespace base::Platform {
@@ -137,16 +143,16 @@ index 3d6aa986f1..0515af134a 100644
  namespace crl {
  class semaphore;
  } // namespace crl
-@@ -231,6 +235,9 @@ private:
- 		not_null<Main::Session*>,
- 		std::vector<base::weak_ptr<GroupCall>>> _streams;
- 
+@@ -259,8 +263,8 @@ private:
+ 	mtpRequestId _voipModelsRequestId = 0;
+ 	bool _voipModelUnavailable = false;
+ 	bool _voipModelWaitExpired = false;
+-
+ 	rpl::lifetime _lifetime;
 +	const std::unique_ptr<base::Platform::SystemMediaControls> _controls;
-+	rpl::lifetime _lifetime;
-+
+ 
  };
  
- } // namespace Calls
 diff --git a/Telegram/SourceFiles/yukigram/settings/mpris_call_hangup.cpp b/Telegram/SourceFiles/yukigram/settings/mpris_call_hangup.cpp
 new file mode 100644
 index 0000000000..1c3eaa2005

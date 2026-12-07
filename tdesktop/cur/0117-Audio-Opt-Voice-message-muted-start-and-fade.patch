@@ -5,10 +5,10 @@ Subject: [PATCH] (Audio)(Opt) Voice message muted start and fade
 
 
 diff --git a/Telegram/SourceFiles/media/audio/media_audio_capture.cpp b/Telegram/SourceFiles/media/audio/media_audio_capture.cpp
-index 305219502f..ef163ccb71 100644
+index fe49b7d784..204a5c619a 100644
 --- a/Telegram/SourceFiles/media/audio/media_audio_capture.cpp
 +++ b/Telegram/SourceFiles/media/audio/media_audio_capture.cpp
-@@ -24,8 +24,6 @@ namespace Capture {
+@@ -25,8 +25,6 @@ namespace Capture {
  namespace {
  
  constexpr auto kCaptureFrequency = Player::kDefaultFrequency;
@@ -17,16 +17,16 @@ index 305219502f..ef163ccb71 100644
  constexpr auto kCaptureBufferSlice = 256 * 1024;
  constexpr auto kCaptureUpdateDelta = crl::time(100);
  
-@@ -501,7 +499,7 @@ void Instance::Inner::stop(Fn<void(Result&&)> callback) {
+@@ -579,7 +577,7 @@ void Instance::Inner::stop(Fn<void(Result&&)> callback) {
  
  	// Write what is left
  	if (needResult && !_captured.isEmpty()) {
 -		auto fadeSamples = kCaptureFadeInDuration * kCaptureFrequency / 1000;
 +		auto fadeSamples = Yukigram::Settings::VoiceFadeMs() * kCaptureFrequency / 1000;
  		auto capturedSamples = static_cast<int>(_captured.size() / sizeof(short));
- 		if ((_captured.size() % sizeof(short)) || (d->fullSamples + capturedSamples < kCaptureFrequency) || (capturedSamples < fadeSamples)) {
- 			d->fullSamples = 0;
-@@ -661,8 +659,8 @@ void Instance::Inner::process() {
+ 		// fail() in the last process() took _error, _captured is unusable.
+ 		if (!_error || (_captured.size() % sizeof(short)) || (d->fullSamples + capturedSamples < kCaptureFrequency) || (capturedSamples < fadeSamples)) {
+@@ -700,8 +698,8 @@ void Instance::Inner::process() {
  		}
  
  		// Count new recording level and update view
@@ -37,7 +37,7 @@ index 305219502f..ef163ccb71 100644
  		auto levelindex = d->fullSamples + static_cast<int>(s / sizeof(short));
  		for (auto ptr = (const short*)(_captured.constData() + s), end = (const short*)(_captured.constData() + news); ptr < end; ++ptr, ++levelindex) {
  			if (levelindex > skipSamples) {
-@@ -721,8 +719,8 @@ bool Instance::Inner::processFrame(int32 offset, int32 framesize) {
+@@ -760,8 +758,8 @@ bool Instance::Inner::processFrame(int32 offset, int32 framesize) {
  	auto srcSamplesData = &srcSamplesDataChannel;
  
  	//	memcpy(d->srcSamplesData[0], _captured.constData() + offset, framesize);

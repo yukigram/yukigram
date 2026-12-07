@@ -5,10 +5,10 @@ Subject: [PATCH] (Compose)(Opt) Hide popular custom emoji in picker
 
 
 diff --git a/Telegram/SourceFiles/chat_helpers/emoji_list_widget.cpp b/Telegram/SourceFiles/chat_helpers/emoji_list_widget.cpp
-index ed03b46f74..70c46c62d1 100644
+index a31ddc1343..3efb4c57c9 100644
 --- a/Telegram/SourceFiles/chat_helpers/emoji_list_widget.cpp
 +++ b/Telegram/SourceFiles/chat_helpers/emoji_list_widget.cpp
-@@ -58,6 +58,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
+@@ -57,6 +57,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
  #include "ui/ui_utility.h"
  #include "window/window_media_preview.h"
  #include "window/window_session_controller.h"
@@ -16,7 +16,7 @@ index ed03b46f74..70c46c62d1 100644
  
  #include "styles/style_chat_helpers.h"
  #include "styles/style_menu_icons.h"
-@@ -3573,6 +3574,9 @@ void EmojiListWidget::refreshCustom() {
+@@ -3570,6 +3571,9 @@ void EmojiListWidget::refreshCustom() {
  	const auto push = [&](uint64 setId, bool installed) {
  		const auto megagroup = _megagroupSet
  			&& (setId == Data::Stickers::MegagroupSetId);

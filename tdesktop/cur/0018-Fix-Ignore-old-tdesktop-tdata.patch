@@ -5,10 +5,10 @@ Subject: [PATCH] (Fix) Ignore old tdesktop tdata
 
 
 diff --git a/Telegram/SourceFiles/platform/linux/specific_linux.cpp b/Telegram/SourceFiles/platform/linux/specific_linux.cpp
-index 6428070800..cebb849f47 100644
+index c99d702772..b16c98a06b 100644
 --- a/Telegram/SourceFiles/platform/linux/specific_linux.cpp
 +++ b/Telegram/SourceFiles/platform/linux/specific_linux.cpp
-@@ -727,16 +727,6 @@ QString psAppDataPath() {
+@@ -745,16 +745,6 @@ QString psAppDataPath() {
  		return false;
  	};
  

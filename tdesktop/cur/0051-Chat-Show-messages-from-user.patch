@@ -21,10 +21,10 @@ index 9f21966044..246d324aa9 100644
  	if (user && SupportsMemberTags(_peer)) {
  		const auto isSelf = user->isSelf();
 diff --git a/Telegram/SourceFiles/history/history_inner_widget.cpp b/Telegram/SourceFiles/history/history_inner_widget.cpp
-index 8de8e0691b..43d470b18c 100644
+index 6b73ee8488..f4337d2992 100644
 --- a/Telegram/SourceFiles/history/history_inner_widget.cpp
 +++ b/Telegram/SourceFiles/history/history_inner_widget.cpp
-@@ -3138,6 +3138,17 @@ void HistoryInner::showContextMenu(QContextMenuEvent *e, bool showFromTouch) {
+@@ -3140,6 +3140,17 @@ void HistoryInner::showContextMenu(QContextMenuEvent *e, bool showFromTouch) {
  				std::move(callback),
  				&st::menuIconStats);
  		}
@@ -43,10 +43,10 @@ index 8de8e0691b..43d470b18c 100644
  	const auto addPhotoActions = [&](not_null<PhotoData*> photo, HistoryItem *item) {
  		const auto media = photo->activeMediaView();
 diff --git a/Telegram/SourceFiles/history/view/history_view_context_menu.cpp b/Telegram/SourceFiles/history/view/history_view_context_menu.cpp
-index 3c7291379c..f1ae575893 100644
+index 8f602bf976..b540215897 100644
 --- a/Telegram/SourceFiles/history/view/history_view_context_menu.cpp
 +++ b/Telegram/SourceFiles/history/view/history_view_context_menu.cpp
-@@ -643,6 +643,27 @@ void AddOfferAction(
+@@ -635,6 +635,27 @@ void AddOfferAction(
  	}), &st::menuIconTagSell);
  }
  
@@ -74,8 +74,8 @@ index 3c7291379c..f1ae575893 100644
  bool AddSendNowSelectedAction(
  		not_null<Ui::PopupMenu*> menu,
  		const ContextMenuRequest &request,
-@@ -1401,6 +1422,7 @@ void AddMessageActions(
- 	AddPostLinkAction(menu, request);
+@@ -1393,6 +1414,7 @@ void AddMessageActions(
+ 	AddPostLinkAction(menu, request, list);
  	AddForwardAction(menu, request, list);
  	AddOfferAction(menu, request, list);
 +	AddMsgsFromUserAction(menu, request, list);
@@ -83,10 +83,10 @@ index 3c7291379c..f1ae575893 100644
  	AddDeleteAction(menu, request, list);
  	AddDownloadFilesAction(menu, request, list);
 diff --git a/Telegram/SourceFiles/window/window_session_controller.cpp b/Telegram/SourceFiles/window/window_session_controller.cpp
-index f218b5ee2c..a15be9c37d 100644
+index 794e57c3c4..66ef9b5072 100644
 --- a/Telegram/SourceFiles/window/window_session_controller.cpp
 +++ b/Telegram/SourceFiles/window/window_session_controller.cpp
-@@ -1678,6 +1678,15 @@ void SessionNavigation::searchMessages(
+@@ -1685,6 +1685,15 @@ void SessionNavigation::searchMessages(
  	parentController()->content()->searchMessages(query, inChat, searchFrom);
  }
  
@@ -103,10 +103,10 @@ index f218b5ee2c..a15be9c37d 100644
  -> base::weak_ptr<Ui::Toast::Instance> {
  	return uiShow()->showToast(std::move(config));
 diff --git a/Telegram/SourceFiles/window/window_session_controller.h b/Telegram/SourceFiles/window/window_session_controller.h
-index f3d3e82e3a..096f76e986 100644
+index 5dbb80b422..1743e0d6c5 100644
 --- a/Telegram/SourceFiles/window/window_session_controller.h
 +++ b/Telegram/SourceFiles/window/window_session_controller.h
-@@ -314,6 +314,8 @@ public:
+@@ -315,6 +315,8 @@ public:
  		Dialogs::Key inChat,
  		PeerData *searchFrom = nullptr);
  

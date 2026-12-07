@@ -5,18 +5,18 @@ Subject: [PATCH] (Audio)(Opt) Opus bitrate for voice messages
 
 
 diff --git a/Telegram/SourceFiles/media/audio/media_audio_capture.cpp b/Telegram/SourceFiles/media/audio/media_audio_capture.cpp
-index 1ff52e055f..305219502f 100644
+index 6a36409440..fe49b7d784 100644
 --- a/Telegram/SourceFiles/media/audio/media_audio_capture.cpp
 +++ b/Telegram/SourceFiles/media/audio/media_audio_capture.cpp
-@@ -12,6 +12,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
- #include "media/audio/media_audio_capture_common.h"
+@@ -13,6 +13,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
  #include "media/audio/media_audio_ffmpeg_loader.h"
  #include "media/audio/media_audio_track.h"
+ #include "webrtc/webrtc_environment.h"
 +#include "yukigram/settings/audio_bitrate.h"
  
  #include <al.h>
  #include <alc.h>
-@@ -399,7 +400,7 @@ bool Instance::Inner::initializeFFmpeg() {
+@@ -406,7 +407,7 @@ bool Instance::Inner::initializeFFmpeg() {
  	av_opt_set_int(d->codecContext, "refcounted_frames", 1, 0);
  
  	d->codecContext->sample_fmt = AV_SAMPLE_FMT_FLTP;

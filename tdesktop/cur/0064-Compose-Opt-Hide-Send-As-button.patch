@@ -5,10 +5,10 @@ Subject: [PATCH] (Compose)(Opt) Hide Send As button
 
 
 diff --git a/Telegram/SourceFiles/history/history_widget.cpp b/Telegram/SourceFiles/history/history_widget.cpp
-index 161a16fda0..0ac2a9faef 100644
+index d607c2d86b..f5ef3ed776 100644
 --- a/Telegram/SourceFiles/history/history_widget.cpp
 +++ b/Telegram/SourceFiles/history/history_widget.cpp
-@@ -88,6 +88,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
+@@ -89,6 +89,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
  #include "data/data_todo_list.h"
  #include "data/data_user.h"
  #include "data/data_web_page.h"
@@ -16,7 +16,7 @@ index 161a16fda0..0ac2a9faef 100644
  #include "dialogs/dialogs_key.h"
  #include "history/admin_log/history_admin_log_section.h"
  #include "history/view/controls/compose_controls_common.h"
-@@ -4257,6 +4258,14 @@ void HistoryWidget::refreshSuggestPostToggle() {
+@@ -4332,6 +4333,14 @@ void HistoryWidget::refreshSuggestPostToggle() {
  }
  
  void HistoryWidget::setupSendAsToggle() {
@@ -31,7 +31,7 @@ index 161a16fda0..0ac2a9faef 100644
  	session().sendAsPeers().updated(
  	) | rpl::filter([=](Main::SendAsKey key) {
  		return (key.peer == _peer)
-@@ -4273,7 +4282,7 @@ void HistoryWidget::refreshSendAsToggle() {
+@@ -4348,7 +4357,7 @@ void HistoryWidget::refreshSendAsToggle() {
  	Expects(_peer != nullptr);
  
  	const auto key = Main::SendAsKey{ _peer, Main::SendAsType::Message };

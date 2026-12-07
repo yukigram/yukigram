@@ -5,7 +5,7 @@ Subject: [PATCH] (Shortcut) Immediate restart
 
 
 diff --git a/Telegram/SourceFiles/settings/sections/settings_main.cpp b/Telegram/SourceFiles/settings/sections/settings_main.cpp
-index 8de0da0665..33a8f7165b 100644
+index 4e14dea7bf..8b7e6525d7 100644
 --- a/Telegram/SourceFiles/settings/sections/settings_main.cpp
 +++ b/Telegram/SourceFiles/settings/sections/settings_main.cpp
 @@ -37,6 +37,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
@@ -16,7 +16,7 @@ index 8de0da0665..33a8f7165b 100644
  #include "lottie/lottie_icon.h"
  #include "main/main_account.h"
  #include "main/main_app_config.h"
-@@ -715,6 +716,13 @@ void Main::fillTopBarMenu(const Ui::Menu::MenuCallback &addAction) {
+@@ -714,6 +715,13 @@ void Main::fillTopBarMenu(const Ui::Menu::MenuCallback &addAction) {
  			&st::menuIconEdit);
  	}
  	const auto window = &controller()->window();

@@ -49,10 +49,10 @@ index ed81cb3189..5cad748706 100644
  }
 -
 diff --git a/Telegram/SourceFiles/core/update_checker.cpp b/Telegram/SourceFiles/core/update_checker.cpp
-index fe25fb67b0..7a466c933d 100644
+index 1c6c0d7e44..7aa3f03c8c 100644
 --- a/Telegram/SourceFiles/core/update_checker.cpp
 +++ b/Telegram/SourceFiles/core/update_checker.cpp
-@@ -2344,6 +2344,7 @@ ReadyUpdateInstall prepareReadyUpdate() {
+@@ -2347,6 +2347,7 @@ ReadyUpdateInstall prepareReadyUpdate() {
  void UpdateApplication() {
  	if (UpdaterDisabled()) {
  		const auto url = [&] {
@@ -61,7 +61,7 @@ index fe25fb67b0..7a466c933d 100644
  			return "https://www.microsoft.com/en-us/store/p/telegram-desktop/9nztwsqntd0s";
  #elif defined OS_MAC_STORE // OS_WIN_STORE
 diff --git a/Telegram/SourceFiles/history/history_item_helpers.cpp b/Telegram/SourceFiles/history/history_item_helpers.cpp
-index 8b2ec0357e..d70efa869e 100644
+index 17613579a0..4dfee4111f 100644
 --- a/Telegram/SourceFiles/history/history_item_helpers.cpp
 +++ b/Telegram/SourceFiles/history/history_item_helpers.cpp
 @@ -40,6 +40,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL

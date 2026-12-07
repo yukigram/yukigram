@@ -4,8 +4,28 @@ Date: Wed, 11 Nov 2026 14:03:13 +0000
 Subject: [PATCH] (Annoyances) Disable Widgets
 
 
+diff --git a/Telegram/SourceFiles/data/data_user.cpp b/Telegram/SourceFiles/data/data_user.cpp
+index 460345231d..f3bf67977c 100644
+--- a/Telegram/SourceFiles/data/data_user.cpp
++++ b/Telegram/SourceFiles/data/data_user.cpp
+@@ -356,6 +356,7 @@ const BotProfileWidget *UserData::botProfileWidget() const {
+ }
+ 
+ void UserData::setBotProfileWidget(std::optional<BotProfileWidget> widget) {
++	return;
+ 	const auto info = botInfo.get();
+ 	if (!info) {
+ 		return;
+@@ -1230,6 +1231,7 @@ StarRefProgram ParseStarRefProgram(const MTPStarRefProgram *program) {
+ 
+ std::optional<BotProfileWidget> ParseBotProfileWidget(
+ 		const MTPBotProfileWidget *widget) {
++	return std::nullopt;
+ 	if (!widget) {
+ 		return std::nullopt;
+ 	}
 diff --git a/Telegram/SourceFiles/history/history_item.cpp b/Telegram/SourceFiles/history/history_item.cpp
-index 3b85eabceb..8d7ffbc09f 100644
+index 640c26312d..a1c2fe776d 100644
 --- a/Telegram/SourceFiles/history/history_item.cpp
 +++ b/Telegram/SourceFiles/history/history_item.cpp
 @@ -561,6 +561,7 @@ std::unique_ptr<Data::Media> HistoryItem::CreateMedia(
@@ -17,7 +37,7 @@ index 3b85eabceb..8d7ffbc09f 100644
  			item,
  			Tgw::ParseWidgetFields(media));
 diff --git a/Telegram/SourceFiles/history/history_item_helpers.cpp b/Telegram/SourceFiles/history/history_item_helpers.cpp
-index d70efa869e..062c639923 100644
+index 4dfee4111f..fa781105b9 100644
 --- a/Telegram/SourceFiles/history/history_item_helpers.cpp
 +++ b/Telegram/SourceFiles/history/history_item_helpers.cpp
 @@ -1157,6 +1157,7 @@ MediaCheckResult CheckMessageMedia(const MTPMessageMedia &media) {

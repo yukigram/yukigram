@@ -5,10 +5,10 @@ Subject: [PATCH] (Minor) Peer info apply join button
 
 
 diff --git a/Telegram/SourceFiles/info/profile/info_profile_top_bar.cpp b/Telegram/SourceFiles/info/profile/info_profile_top_bar.cpp
-index 78e36a7a59..488b051f1c 100644
+index 37978e90ee..718377f47c 100644
 --- a/Telegram/SourceFiles/info/profile/info_profile_top_bar.cpp
 +++ b/Telegram/SourceFiles/info/profile/info_profile_top_bar.cpp
-@@ -65,6 +65,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
+@@ -66,6 +66,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
  #include "info/userpic/info_userpic_emoji_builder_menu_item.h"
  #include "info/info_memento.h"
  #include "lang/lang_keys.h"
@@ -16,11 +16,11 @@ index 78e36a7a59..488b051f1c 100644
  #include "lottie/lottie_animation.h"
  #include "lottie/lottie_multi_player.h"
  #include "main/main_session.h"
-@@ -1181,6 +1182,7 @@ void TopBar::setupActions(not_null<Window::SessionController*> controller) {
- 	if (canJoin) {
+@@ -1193,6 +1194,7 @@ void TopBar::setupActions(not_null<Window::SessionController*> controller) {
+ 			: tr::lng_profile_action_short_join(tr::now);
  		const auto join = Ui::CreateChild<TopBarActionButton>(
  			this,
 +			(channel->requestToJoin() && !channel->amCreator()) ? ktr("info/profile/top-bar/join/apply") :
- 			tr::lng_profile_action_short_join(tr::now),
+ 			text,
  			st::infoProfileTopBarActionJoin);
  		join->setClickedCallback([=] {

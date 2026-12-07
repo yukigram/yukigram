@@ -6,23 +6,23 @@ Subject: [PATCH] (Yukigram) Settings page
 Co-Authored-By: Lunya <241520024+lunya-miaou@users.noreply.github.com>
 
 diff --git a/Telegram/CMakeLists.txt b/Telegram/CMakeLists.txt
-index 80e0022d11..cd0c60bbce 100644
+index 3ed1af557d..d0962814e4 100644
 --- a/Telegram/CMakeLists.txt
 +++ b/Telegram/CMakeLists.txt
-@@ -2120,6 +2120,8 @@ PRIVATE
+@@ -2194,6 +2194,8 @@ PRIVATE
      settings/sections/settings_shortcuts.h
      settings/sections/settings_websites.cpp
      settings/sections/settings_websites.h
 +    settings/sections/settings_yukigram.cpp
 +    settings/sections/settings_yukigram.h
-     storage/details/storage_file_utilities.cpp
-     storage/details/storage_file_utilities.h
-     storage/details/storage_settings_scheme.cpp
+     speech/speech_catalog.cpp
+     speech/speech_catalog.h
+     speech/speech_model_rules.cpp
 diff --git a/Telegram/Resources/langs/lang.strings b/Telegram/Resources/langs/lang.strings
-index c779f5c712..d69dea91b4 100644
+index f9c7dc273f..8e72c464c3 100644
 --- a/Telegram/Resources/langs/lang.strings
 +++ b/Telegram/Resources/langs/lang.strings
-@@ -892,6 +892,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
+@@ -896,6 +896,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
  "lng_settings_channel_removed" = "Personal channel removed.";
  "lng_settings_peer_to_peer_about" = "Disabling peer-to-peer will relay all calls through Telegram servers to avoid revealing your IP address, but may decrease audio and video quality.";
  "lng_settings_advanced" = "Advanced";
@@ -31,7 +31,7 @@ index c779f5c712..d69dea91b4 100644
  "lng_settings_messages" = "Messages";
  "lng_settings_themes" = "Themes";
 diff --git a/Telegram/SourceFiles/settings/sections/settings_main.cpp b/Telegram/SourceFiles/settings/sections/settings_main.cpp
-index 06196a4b16..8de0da0665 100644
+index 3485bb06ca..4e14dea7bf 100644
 --- a/Telegram/SourceFiles/settings/sections/settings_main.cpp
 +++ b/Telegram/SourceFiles/settings/sections/settings_main.cpp
 @@ -61,6 +61,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
@@ -42,7 +42,7 @@ index 06196a4b16..8de0da0665 100644
  #include "storage/localstorage.h"
  #include "ui/boxes/confirm_box.h"
  #include "ui/boxes/peer_qr_box.h"
-@@ -456,6 +457,13 @@ void BuildSectionButtons(SectionBuilder &builder) {
+@@ -455,6 +456,13 @@ void BuildSectionButtons(SectionBuilder &builder) {
  		.keywords = { u"battery"_q, u"animations"_q, u"power"_q, u"saving"_q },
  	});
  
