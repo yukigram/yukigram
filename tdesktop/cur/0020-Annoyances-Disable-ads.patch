@@ -36,10 +36,10 @@ index 049c70db00..43786c6251 100644
  }
  
 diff --git a/Telegram/SourceFiles/dialogs/dialogs_inner_widget.cpp b/Telegram/SourceFiles/dialogs/dialogs_inner_widget.cpp
-index 6a29da00d3..d15c1fbb06 100644
+index 144f23465a..6ce2d9d2cd 100644
 --- a/Telegram/SourceFiles/dialogs/dialogs_inner_widget.cpp
 +++ b/Telegram/SourceFiles/dialogs/dialogs_inner_widget.cpp
-@@ -5216,6 +5216,7 @@ void InnerWidget::peerSearchReceived(Api::PeerSearchResult result) {
+@@ -5267,6 +5267,7 @@ void InnerWidget::peerSearchReceived(Api::PeerSearchResult result) {
  		if (inlist(peer) || _sponsoredRemoved.contains(peer)) {
  			continue;
  		}

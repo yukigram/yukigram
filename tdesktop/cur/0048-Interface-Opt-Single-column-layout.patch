@@ -5,7 +5,7 @@ Subject: [PATCH] (Interface)(Opt) Single-column layout
 
 
 diff --git a/Telegram/SourceFiles/mainwidget.cpp b/Telegram/SourceFiles/mainwidget.cpp
-index 93235ce1e6..f3190866ee 100644
+index 675efc8b3c..f1d1eeb606 100644
 --- a/Telegram/SourceFiles/mainwidget.cpp
 +++ b/Telegram/SourceFiles/mainwidget.cpp
 @@ -45,6 +45,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
@@ -16,7 +16,7 @@ index 93235ce1e6..f3190866ee 100644
  #include "dialogs/dialogs_widget.h"
  #include "export/view/export_view_panel_controller.h"
  #include "export/view/export_view_top_bar.h"
-@@ -369,6 +370,7 @@ MainWidget::MainWidget(
+@@ -380,6 +381,7 @@ MainWidget::MainWidget(
  		});
  	};
  	rpl::merge(
@@ -24,7 +24,7 @@ index 93235ce1e6..f3190866ee 100644
  		_controller->columns().dialogsWithChatWidthRatioChanges(
  		) | filter(true) | rpl::to_empty,
  		_controller->columns().dialogsNoChatWidthRatioChanges(
-@@ -3380,7 +3382,7 @@ void MainWidget::updateWindowAdaptiveLayout() {
+@@ -3407,7 +3409,7 @@ void MainWidget::updateWindowAdaptiveLayout() {
  
  	// Check if we are in a single-column layout in a wide enough window
  	// for the normal layout. If so, switch to the normal layout.
@@ -46,7 +46,7 @@ index 42d9daddec..9193e7ac6c 100644
  #include "core/core_settings.h"
  #include "data/data_media_types.h"
 diff --git a/Telegram/SourceFiles/window/window_session_controller.cpp b/Telegram/SourceFiles/window/window_session_controller.cpp
-index 3acdb31fcb..794e57c3c4 100644
+index 096d0fb352..fbe878d97f 100644
 --- a/Telegram/SourceFiles/window/window_session_controller.cpp
 +++ b/Telegram/SourceFiles/window/window_session_controller.cpp
 @@ -43,6 +43,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
@@ -57,7 +57,7 @@ index 3acdb31fcb..794e57c3c4 100644
  #include "calls/group/calls_group_call.h"
  #include "calls/group/calls_group_common.h"
  #include "calls/group/calls_group_invite_controller.h"
-@@ -2869,6 +2870,7 @@ auto SessionController::computeColumnLayout() const -> ColumnLayout {
+@@ -2909,6 +2910,7 @@ auto SessionController::computeColumnLayout() const -> ColumnLayout {
  	auto dialogsWidth = 0, chatWidth = 0, thirdWidth = 0;
  
  	auto useOneColumnLayout = [&] {

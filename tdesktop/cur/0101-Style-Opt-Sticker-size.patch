@@ -5,10 +5,10 @@ Subject: [PATCH] (Style)(Opt) Sticker size
 
 
 diff --git a/Telegram/SourceFiles/history/view/media/history_view_sticker.cpp b/Telegram/SourceFiles/history/view/media/history_view_sticker.cpp
-index a0f01e5323..428e6d8c2e 100644
+index 568dc6c351..00f27fbd72 100644
 --- a/Telegram/SourceFiles/history/view/media/history_view_sticker.cpp
 +++ b/Telegram/SourceFiles/history/view/media/history_view_sticker.cpp
-@@ -51,6 +51,7 @@ constexpr auto kMessageEffectMultiplier = 2;
+@@ -52,6 +52,7 @@ constexpr auto kMessageEffectMultiplier = 2;
  base::options::option<int> OptionStickerSize({
  	.id = "sticker-size",
  	.name = "Sticker size",
@@ -17,7 +17,7 @@ index a0f01e5323..428e6d8c2e 100644
  
  [[nodiscard]] QImage CacheDiceImage(
 diff --git a/Telegram/SourceFiles/ui/chat/chat.style b/Telegram/SourceFiles/ui/chat/chat.style
-index 52e61da6c9..7c89a7789b 100644
+index e5d81c41bf..842f4843ca 100644
 --- a/Telegram/SourceFiles/ui/chat/chat.style
 +++ b/Telegram/SourceFiles/ui/chat/chat.style
 @@ -167,7 +167,7 @@ mediaInPaletteSelected: TextPalette(defaultTextPalette) {

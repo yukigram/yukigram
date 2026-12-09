@@ -5,7 +5,7 @@ Subject: [PATCH] (Interface)(Opt) Compact chat list
 
 
 diff --git a/Telegram/SourceFiles/dialogs/dialogs.style b/Telegram/SourceFiles/dialogs/dialogs.style
-index ec86f665c8..0bb59c9c42 100644
+index 40feb69563..1c78cd285c 100644
 --- a/Telegram/SourceFiles/dialogs/dialogs.style
 +++ b/Telegram/SourceFiles/dialogs/dialogs.style
 @@ -101,6 +101,11 @@ defaultDialogRow: DialogRow {
@@ -43,7 +43,7 @@ index 2a47f889e2..602e35316a 100644
  		return false;
  	}
 diff --git a/Telegram/SourceFiles/dialogs/dialogs_inner_widget.cpp b/Telegram/SourceFiles/dialogs/dialogs_inner_widget.cpp
-index d15c1fbb06..09e10db739 100644
+index 6ce2d9d2cd..c99d403b4d 100644
 --- a/Telegram/SourceFiles/dialogs/dialogs_inner_widget.cpp
 +++ b/Telegram/SourceFiles/dialogs/dialogs_inner_widget.cpp
 @@ -26,6 +26,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
@@ -54,15 +54,15 @@ index d15c1fbb06..09e10db739 100644
  #include "data/components/sponsored_messages.h"
  #include "data/stickers/data_custom_emoji.h"
  #include "data/stickers/data_stickers.h"
-@@ -453,6 +454,7 @@ InnerWidget::InnerWidget(
- 	}, lifetime());
- 
+@@ -455,6 +456,7 @@ InnerWidget::InnerWidget(
+ 	const auto newsWindow = (_controller->windowId().type
+ 		== Window::SeparateType::News);
  	rpl::merge(
 +		Yukigram::Settings::CompactChatList->changes() | rpl::to_empty,
  		session().data().chatsFilters().changed(),
  		session().data().chatsFilters().tagsEnabledChanges() | rpl::to_empty
  	) | rpl::on_next([=] {
-@@ -1214,7 +1216,9 @@ void InnerWidget::paintEvent(QPaintEvent *e) {
+@@ -1237,7 +1239,9 @@ void InnerWidget::paintEvent(QPaintEvent *e) {
  			}
  		}
  
@@ -72,7 +72,7 @@ index d15c1fbb06..09e10db739 100644
  
  		const auto videoUserpic = validateVideoUserpic(row);
  		const auto cacheRatio = style::DevicePixelRatio();
-@@ -2288,7 +2292,7 @@ void InnerWidget::performDrag() {
+@@ -2340,7 +2344,7 @@ void InnerWidget::performDrag() {
  			('@' + u).toUtf8());
  	}
  
@@ -81,7 +81,7 @@ index d15c1fbb06..09e10db739 100644
  	auto pixmap = QPixmap(Size(st.height * style::DevicePixelRatio()));
  	pixmap.setDevicePixelRatio(style::DevicePixelRatio());
  	pixmap.fill(Qt::transparent);
-@@ -6569,7 +6573,7 @@ void InnerWidget::repaintDialogRowCornerStatus(not_null<History*> history) {
+@@ -6620,7 +6624,7 @@ void InnerWidget::repaintDialogRowCornerStatus(not_null<History*> history) {
  		: st::dialogsCallBadgeSize;
  	const auto stroke = st::dialogsOnlineBadgeStroke;
  	const auto skip = user
@@ -91,7 +91,7 @@ index d15c1fbb06..09e10db739 100644
  	const auto updateRect = QRect(
  		_st->photoSize - skip.x() - size,
 diff --git a/Telegram/SourceFiles/dialogs/dialogs_row.cpp b/Telegram/SourceFiles/dialogs/dialogs_row.cpp
-index f98faa666f..a5d73d3d2d 100644
+index 100468a3b3..9486cee8be 100644
 --- a/Telegram/SourceFiles/dialogs/dialogs_row.cpp
 +++ b/Telegram/SourceFiles/dialogs/dialogs_row.cpp
 @@ -19,6 +19,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
@@ -140,7 +140,7 @@ index f98faa666f..a5d73d3d2d 100644
  		|| (activeMatters && _cornerBadgeUserpic->active != active)
  		|| _cornerBadgeUserpic->hidden != (hidden ? 1 : 0)
 diff --git a/Telegram/SourceFiles/dialogs/ui/dialogs_layout.cpp b/Telegram/SourceFiles/dialogs/ui/dialogs_layout.cpp
-index 7e8e333b3a..7d3090cb09 100644
+index 23f3f1471e..7eedb42143 100644
 --- a/Telegram/SourceFiles/dialogs/ui/dialogs_layout.cpp
 +++ b/Telegram/SourceFiles/dialogs/ui/dialogs_layout.cpp
 @@ -20,6 +20,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
@@ -162,7 +162,7 @@ index 7e8e333b3a..7d3090cb09 100644
  			top,
 @@ -455,6 +456,7 @@ template <typename PaintItemCallback>
  void PaintRow(
- 		Painter &p,
+ 		QPainter &p,
  		not_null<const BasicRow*> row,
 +		bool isFullRow,
  		QRect geometry,
@@ -201,7 +201,7 @@ index 7e8e333b3a..7d3090cb09 100644
  	auto texttop = context.st->textTop;
  	if (const auto folder = entry->asFolder()) {
  		const auto availableWidth = PaintWideCounter(
-@@ -850,6 +865,10 @@ void PaintRow(
+@@ -851,6 +866,10 @@ void PaintRow(
  				context.width);
  		}
  	}
@@ -212,7 +212,7 @@ index 7e8e333b3a..7d3090cb09 100644
  	const auto sendStateIcon = [&]() -> const style::icon* {
  		if (!thread) {
  			return nullptr;
-@@ -1293,6 +1312,7 @@ void RowPainter::Paint(
+@@ -1295,6 +1314,7 @@ void RowPainter::Paint(
  	PaintRow(
  		p,
  		row,
@@ -220,7 +220,7 @@ index 7e8e333b3a..7d3090cb09 100644
  		QRect(0, 0, context.width, row->height()),
  		entry,
  		videoUserpic,
-@@ -1405,6 +1425,7 @@ void RowPainter::Paint(
+@@ -1407,6 +1427,7 @@ void RowPainter::Paint(
  	PaintRow(
  		p,
  		row,

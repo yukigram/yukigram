@@ -7,7 +7,7 @@ This patch is adapted from Kotatogram.
 Original author: RadRussianRus <radrussianrus@gmail.com>
 
 diff --git a/Telegram/SourceFiles/history/view/history_view_message.cpp b/Telegram/SourceFiles/history/view/history_view_message.cpp
-index 5d2f34de0a..816ac04b99 100644
+index fbb5000191..e6b37d4b33 100644
 --- a/Telegram/SourceFiles/history/view/history_view_message.cpp
 +++ b/Telegram/SourceFiles/history/view/history_view_message.cpp
 @@ -65,6 +65,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
@@ -53,17 +53,17 @@ index 5d2f34de0a..816ac04b99 100644
  struct SecondRightAction {
  	std::unique_ptr<Ui::RippleAnimation> ripple;
  	ClickHandlerPtr link;
-@@ -1637,6 +1666,9 @@ QSize Message::performCountOptimalSize() {
- 				if (Has<RightBadge>()) {
- 					namew += st::msgPadding.right() + rightBadgeWidth();
- 				}
-+				if (const auto icon = ChatTypeIcon(item)) {
-+					namew += icon->width() + st::dialogsChatTypeSkip;
-+				}
- 				accumulate_max(maxWidth, namew);
- 				accumulate_max(nonTextMax, namew);
- 			} else if (via && !displayForwardedFrom()) {
-@@ -2587,6 +2619,19 @@ void Message::paintFromName(
+@@ -1270,6 +1299,9 @@ int Message::fromNameMaxWidth() const {
+ 	if (Has<RightBadge>()) {
+ 		namew += st::msgPadding.right() + rightBadgeWidth();
+ 	}
++	if (const auto icon = ChatTypeIcon(item)) {
++		namew += icon->width() + st::dialogsChatTypeSkip;
++	}
+ 	return namew;
+ }
+ 
+@@ -2597,6 +2629,19 @@ void Message::paintFromName(
  		context,
  		colorIndex(),
  		colorCollectible());
@@ -83,7 +83,7 @@ index 5d2f34de0a..816ac04b99 100644
  	const auto nameText = [&] {
  		if (from) {
  			validateFromNameText(from);
-@@ -4318,6 +4363,8 @@ bool Message::getStateFromName(
+@@ -4358,6 +4403,8 @@ bool Message::getStateFromName(
  			availableWidth -= st::msgPadding.right() + badgeWidth;
  		}
  		const auto item = data();
@@ -92,7 +92,7 @@ index 5d2f34de0a..816ac04b99 100644
  		const auto from = displayFrom();
  		const auto verificationSkip = FromNameVerificationSkip(
  			FromNameVerificationId(from),
-@@ -4368,7 +4415,7 @@ bool Message::getStateFromName(
+@@ -4408,7 +4455,7 @@ bool Message::getStateFromName(
  		}
  		if (point.x() >= trect.left()
  			&& point.x() < availableLeft + availableWidth
@@ -102,10 +102,10 @@ index 5d2f34de0a..816ac04b99 100644
  			recordLinkRipplePoint(point, trect.topLeft());
  			_fromLinkRipplePointSet = 1;
 diff --git a/Telegram/SourceFiles/ui/chat/chat.style b/Telegram/SourceFiles/ui/chat/chat.style
-index f915937010..602d86f1a0 100644
+index 2ec9ef4dfb..9180a9b053 100644
 --- a/Telegram/SourceFiles/ui/chat/chat.style
 +++ b/Telegram/SourceFiles/ui/chat/chat.style
-@@ -583,6 +583,17 @@ historyAudioRadialLine: 2px;
+@@ -584,6 +584,17 @@ historyAudioRadialLine: 2px;
  historyAudioDownloadShift: 28px;
  
  

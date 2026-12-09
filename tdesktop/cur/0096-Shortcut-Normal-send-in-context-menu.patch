@@ -5,10 +5,10 @@ Subject: [PATCH] (Shortcut) Normal send in context menu
 
 
 diff --git a/Telegram/SourceFiles/menu/menu_send.cpp b/Telegram/SourceFiles/menu/menu_send.cpp
-index db4af3b7d1..ba6e1e2547 100644
+index e8994ee777..d94f5cc0ea 100644
 --- a/Telegram/SourceFiles/menu/menu_send.cpp
 +++ b/Telegram/SourceFiles/menu/menu_send.cpp
-@@ -764,6 +764,7 @@ FillMenuResult FillSendMenu(
+@@ -809,6 +809,7 @@ FillMenuResult FillSendMenu(
  		? *iconsOverride
  		: st::defaultComposeIcons;
  

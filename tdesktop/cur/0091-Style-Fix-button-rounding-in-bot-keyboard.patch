@@ -5,7 +5,7 @@ Subject: [PATCH] (Style) Fix button rounding in bot keyboard
 
 
 diff --git a/Telegram/SourceFiles/chat_helpers/bot_keyboard.cpp b/Telegram/SourceFiles/chat_helpers/bot_keyboard.cpp
-index 5a709a5178..65dedbc669 100644
+index 742555051b..cc7e950f2f 100644
 --- a/Telegram/SourceFiles/chat_helpers/bot_keyboard.cpp
 +++ b/Telegram/SourceFiles/chat_helpers/bot_keyboard.cpp
 @@ -27,10 +27,10 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL

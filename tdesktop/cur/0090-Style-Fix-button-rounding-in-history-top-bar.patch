@@ -5,10 +5,10 @@ Subject: [PATCH] (Style) Fix button rounding in history top bar
 
 
 diff --git a/Telegram/SourceFiles/history/view/history_view_top_bar_widget.cpp b/Telegram/SourceFiles/history/view/history_view_top_bar_widget.cpp
-index 3a46f756bb..ee84b0a955 100644
+index 3021a9f032..125932f918 100644
 --- a/Telegram/SourceFiles/history/view/history_view_top_bar_widget.cpp
 +++ b/Telegram/SourceFiles/history/view/history_view_top_bar_widget.cpp
-@@ -1226,6 +1226,7 @@ void TopBarWidget::updateControlsGeometry() {
+@@ -1239,6 +1239,7 @@ void TopBarWidget::updateControlsGeometry() {
  		};
  		auto first = (Ui::RoundButton*)(nullptr);
  		auto last = (Ui::RoundButton*)(nullptr);
@@ -16,7 +16,7 @@ index 3a46f756bb..ee84b0a955 100644
  		for (const auto button : buttons) {
  			if (!button->isHidden()) {
  				if (!first) {
-@@ -1234,6 +1235,7 @@ void TopBarWidget::updateControlsGeometry() {
+@@ -1247,6 +1248,7 @@ void TopBarWidget::updateControlsGeometry() {
  				last = button;
  			}
  		}

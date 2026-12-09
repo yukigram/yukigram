@@ -5,10 +5,10 @@ Subject: [PATCH] (Yukigram) Artwork
 
 
 diff --git a/Telegram/CMakeLists.txt b/Telegram/CMakeLists.txt
-index a3e746da6f..3ed1af557d 100644
+index f94f60a0d5..99cded2272 100644
 --- a/Telegram/CMakeLists.txt
 +++ b/Telegram/CMakeLists.txt
-@@ -3425,20 +3425,7 @@ if (LINUX AND DESKTOP_APP_USE_PACKAGED)
+@@ -3503,20 +3503,7 @@ if (LINUX AND DESKTOP_APP_USE_PACKAGED)
      configure_file("../lib/xdg/io.github.yukigram.metainfo.xml" "${CMAKE_CURRENT_BINARY_DIR}/${YUKIGRAM_APP_ID}.metainfo.xml" @ONLY)
      generate_appstream_changelog(Telegram "${CMAKE_SOURCE_DIR}/changelog.txt" "${CMAKE_CURRENT_BINARY_DIR}/${YUKIGRAM_APP_ID}.metainfo.xml")
      install(TARGETS Telegram RUNTIME DESTINATION "${CMAKE_INSTALL_BINDIR}" BUNDLE DESTINATION "${CMAKE_INSTALL_BINDIR}")
@@ -57,7 +57,7 @@ index c13d09fcc3..437cb93dfa 100644
      <file alias="art/round_placeholder.jpg">../../art/round_placeholder.jpg</file>
      <file alias="art/cocoon.webp">../../art/cocoon.webp</file>
 diff --git a/Telegram/SourceFiles/platform/linux/specific_linux.cpp b/Telegram/SourceFiles/platform/linux/specific_linux.cpp
-index 5d2b038012..cb3044f28f 100644
+index 9c365c3047..fd422076e0 100644
 --- a/Telegram/SourceFiles/platform/linux/specific_linux.cpp
 +++ b/Telegram/SourceFiles/platform/linux/specific_linux.cpp
 @@ -505,7 +505,7 @@ void InstallLauncher() {
@@ -70,7 +70,7 @@ index 5d2b038012..cb3044f28f 100644
  	}
  
 diff --git a/Telegram/SourceFiles/window/main_window.cpp b/Telegram/SourceFiles/window/main_window.cpp
-index 194197b427..82989692f5 100644
+index 069b4f56ea..2d5e8dc373 100644
 --- a/Telegram/SourceFiles/window/main_window.cpp
 +++ b/Telegram/SourceFiles/window/main_window.cpp
 @@ -147,7 +147,7 @@ const char kOptionNewWindowsSizeAsFirst[] = "new-windows-size-as-first";

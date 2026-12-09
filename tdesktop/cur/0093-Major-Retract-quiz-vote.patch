@@ -5,10 +5,10 @@ Subject: [PATCH] (Major) Retract quiz vote
 
 
 diff --git a/Telegram/SourceFiles/history/view/history_view_context_menu.cpp b/Telegram/SourceFiles/history/view/history_view_context_menu.cpp
-index b540215897..784a08a11c 100644
+index c6c7568748..9b23a96496 100644
 --- a/Telegram/SourceFiles/history/view/history_view_context_menu.cpp
 +++ b/Telegram/SourceFiles/history/view/history_view_context_menu.cpp
-@@ -2152,7 +2152,6 @@ void FillPollOptionPage(
+@@ -2241,7 +2241,6 @@ void FillPollOptionPage(
  		return;
  	}
  	if (!poll->closed()
@@ -17,7 +17,7 @@ index b540215897..784a08a11c 100644
  		&& !poll->revotingDisabled()) {
  		menu->addAction(
 diff --git a/Telegram/SourceFiles/history/view/media/menu/history_view_poll_menu.cpp b/Telegram/SourceFiles/history/view/media/menu/history_view_poll_menu.cpp
-index 84a946c880..1afd15ec72 100644
+index b3fea4ec71..b5f8e6717b 100644
 --- a/Telegram/SourceFiles/history/view/media/menu/history_view_poll_menu.cpp
 +++ b/Telegram/SourceFiles/history/view/media/menu/history_view_poll_menu.cpp
 @@ -193,8 +193,7 @@ void FillPollAnswerMenu(

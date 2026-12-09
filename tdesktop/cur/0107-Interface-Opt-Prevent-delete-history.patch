@@ -5,7 +5,7 @@ Subject: [PATCH] (Interface)(Opt) Prevent delete history
 
 
 diff --git a/Telegram/SourceFiles/boxes/moderate_messages_box.cpp b/Telegram/SourceFiles/boxes/moderate_messages_box.cpp
-index 52c843222c..01188afb00 100644
+index 21c125ed30..c2018eb32f 100644
 --- a/Telegram/SourceFiles/boxes/moderate_messages_box.cpp
 +++ b/Telegram/SourceFiles/boxes/moderate_messages_box.cpp
 @@ -36,6 +36,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
@@ -16,14 +16,14 @@ index 52c843222c..01188afb00 100644
  #include "lottie/lottie_icon.h"
  #include "main/main_session.h"
  #include "main/main_session_settings.h"
-@@ -57,6 +58,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
- #include "ui/widgets/participants_check_view.h"
- #include "ui/widgets/popup_menu.h"
- #include "ui/wrap/slide_wrap.h"
+@@ -47,6 +48,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
+ #include "ui/layers/generic_box.h"
+ #include "ui/text/text_lottie_custom_emoji.h"
+ #include "ui/text/text_utilities.h"
 +#include "yukigram/settings/prevent_delete.h"
- #include "ui/painter.h"
- #include "ui/painter.h"
- #include "ui/rect.h"
+ #include "ui/widgets/menu/menu_action.h"
+ #include "ui/widgets/menu/menu_add_action_callback.h"
+ #include "ui/widgets/menu/menu_add_action_callback_factory.h"
 @@ -1616,6 +1618,11 @@ void DeleteChatBox(
  		not_null<Ui::GenericBox*> box,
  		not_null<PeerData*> peer,
@@ -92,7 +92,7 @@ index 3bdf1bfef3..829527f9b3 100644
  	const auto chat = peer->asChat();
  	const auto channel = peer->asChannel();
 diff --git a/Telegram/SourceFiles/window/window_peer_menu.cpp b/Telegram/SourceFiles/window/window_peer_menu.cpp
-index 766a4da32c..316e4b6b93 100644
+index e8753f25a2..0ca521e105 100644
 --- a/Telegram/SourceFiles/window/window_peer_menu.cpp
 +++ b/Telegram/SourceFiles/window/window_peer_menu.cpp
 @@ -16,6 +16,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL

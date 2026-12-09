@@ -7,7 +7,7 @@ This patch is adapted from Kotatogram.
 Original author: RadRussianRus <radrussianrus@gmail.com>
 
 diff --git a/Telegram/SourceFiles/history/history_widget.cpp b/Telegram/SourceFiles/history/history_widget.cpp
-index 1720f074fa..57008d9359 100644
+index 00b1ef4ca7..44bf714015 100644
 --- a/Telegram/SourceFiles/history/history_widget.cpp
 +++ b/Telegram/SourceFiles/history/history_widget.cpp
 @@ -26,6 +26,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
@@ -18,7 +18,7 @@ index 1720f074fa..57008d9359 100644
  #include "boxes/peers/edit_peer_permissions_box.h" // ShowAboutGigagroup.
  #include "boxes/peers/edit_peer_requests_box.h"
  #include "boxes/compose_ai_box.h"
-@@ -9635,6 +9636,7 @@ void HistoryWidget::keyPressEvent(QKeyEvent *e) {
+@@ -9673,6 +9674,7 @@ void HistoryWidget::keyPressEvent(QKeyEvent *e) {
  		scrollByKey();
  	} else if (e->key() == Qt::Key_Up && !commonModifiers) {
  		if (!_field->empty()
@@ -27,10 +27,10 @@ index 1720f074fa..57008d9359 100644
  			|| _editMsgId
  			|| _replyTo) {
 diff --git a/Telegram/SourceFiles/history/view/controls/history_view_compose_controls.cpp b/Telegram/SourceFiles/history/view/controls/history_view_compose_controls.cpp
-index b7d994a35b..11eec3f8cd 100644
+index 7fb10797e3..fd4e9c91d1 100644
 --- a/Telegram/SourceFiles/history/view/controls/history_view_compose_controls.cpp
 +++ b/Telegram/SourceFiles/history/view/controls/history_view_compose_controls.cpp
-@@ -112,6 +112,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
+@@ -114,6 +114,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
  #include "storage/storage_account.h"
  #include "support/support_common.h"
  #include "support/support_helper.h"
@@ -38,7 +38,7 @@ index b7d994a35b..11eec3f8cd 100644
  #include "ui/boxes/confirm_box.h"
  #include "ui/chat/choose_send_as.h"
  #include "ui/controls/compose_ai_button_factory.h"
-@@ -3185,7 +3186,7 @@ void ComposeControls::initKeyHandler() {
+@@ -3300,7 +3301,7 @@ void ComposeControls::initKeyHandler() {
  			}
  			return;
  		}
@@ -48,10 +48,10 @@ index b7d994a35b..11eec3f8cd 100644
  				&& _field->empty()
  				&& !replyingToMessage().replying()) {
 diff --git a/Telegram/SourceFiles/history/view/history_view_list_widget.cpp b/Telegram/SourceFiles/history/view/history_view_list_widget.cpp
-index 49344fef9e..fd413ed642 100644
+index 0881755607..cde3b4046a 100644
 --- a/Telegram/SourceFiles/history/view/history_view_list_widget.cpp
 +++ b/Telegram/SourceFiles/history/view/history_view_list_widget.cpp
-@@ -41,6 +41,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
+@@ -42,6 +42,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
  #include "data/data_session.h"
  #include "data/data_user.h"
  #include "dialogs/ui/dialogs_video_userpic.h"
@@ -59,7 +59,7 @@ index 49344fef9e..fd413ed642 100644
  #include "history/view/media/history_view_gram_transfer.h"
  #include "history/view/media/history_view_media.h"
  #include "history/view/media/history_view_sticker.h"
-@@ -6534,6 +6535,7 @@ void ListWidget::editMessageRequestNotify(FullMsgId item) const {
+@@ -6646,6 +6647,7 @@ void ListWidget::editMessageRequestNotify(FullMsgId item) const {
  }
  
  bool ListWidget::lastMessageEditRequestNotify() const {

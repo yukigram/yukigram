@@ -5,7 +5,7 @@ Subject: [PATCH] (Message)(Opt) Disable animoji
 
 
 diff --git a/Telegram/SourceFiles/history/view/history_view_element.cpp b/Telegram/SourceFiles/history/view/history_view_element.cpp
-index b082c65c9e..99ea0c2fa2 100644
+index 4af762c31f..8fae72dbe9 100644
 --- a/Telegram/SourceFiles/history/view/history_view_element.cpp
 +++ b/Telegram/SourceFiles/history/view/history_view_element.cpp
 @@ -61,6 +61,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
@@ -16,7 +16,7 @@ index b082c65c9e..99ea0c2fa2 100644
  #include "ui/chat/chat_style.h"
  #include "ui/chat/torn_edge.h"
  #include "ui/effects/glare.h"
-@@ -1780,7 +1781,7 @@ void Element::refreshMedia(Element *replacing) {
+@@ -1779,7 +1780,7 @@ void Element::refreshMedia(Element *replacing) {
  		const auto emoji = isolatedEmoji();
  		const auto emojiStickers = &history()->session().emojiStickersPack();
  		const auto skipPremiumEffect = false;

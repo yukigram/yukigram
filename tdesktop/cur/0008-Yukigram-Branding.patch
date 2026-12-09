@@ -5,7 +5,7 @@ Subject: [PATCH] (Yukigram) Branding
 
 
 diff --git a/Telegram/SourceFiles/boxes/about_box.cpp b/Telegram/SourceFiles/boxes/about_box.cpp
-index ed81cb3189..5cad748706 100644
+index 5d97cf59a2..18865cbd11 100644
 --- a/Telegram/SourceFiles/boxes/about_box.cpp
 +++ b/Telegram/SourceFiles/boxes/about_box.cpp
 @@ -14,6 +14,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
@@ -43,7 +43,7 @@ index ed81cb3189..5cad748706 100644
  }
  
  } // namespace
-@@ -332,4 +330,3 @@ void ArchiveHintBox(
+@@ -334,4 +332,3 @@ void ArchiveHintBox(
  		box->addButton(std::move(button));
  	}
  }

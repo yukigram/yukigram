@@ -5,7 +5,7 @@ Subject: [PATCH] (Reactions)(Opt) Hide Star reaction on no message stars
 
 
 diff --git a/Telegram/SourceFiles/history/view/reactions/history_view_reactions.cpp b/Telegram/SourceFiles/history/view/reactions/history_view_reactions.cpp
-index 9b85fc0e5c..7c6ce9e683 100644
+index 6bbd8eea1a..800df2edbf 100644
 --- a/Telegram/SourceFiles/history/view/reactions/history_view_reactions.cpp
 +++ b/Telegram/SourceFiles/history/view/reactions/history_view_reactions.cpp
 @@ -29,6 +29,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL

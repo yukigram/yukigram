@@ -40,7 +40,7 @@ index 0000000000..d9d0a2842a
 +extern const char kOptionNoShoutButtons[];
 +}
 diff --git a/Telegram/lib_ui/ui/widgets/buttons.cpp b/Telegram/lib_ui/ui/widgets/buttons.cpp
-index bac6449cc8..40911171b1 100644
+index efd315138f..4ba59b8c24 100644
 --- a/Telegram/lib_ui/ui/widgets/buttons.cpp
 +++ b/Telegram/lib_ui/ui/widgets/buttons.cpp
 @@ -410,8 +410,11 @@ void RoundButton::setCornerRadii(

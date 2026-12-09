@@ -6,11 +6,11 @@ Subject: [PATCH] (Yukigram) Settings page
 Co-Authored-By: Lunya <241520024+lunya-miaou@users.noreply.github.com>
 
 diff --git a/Telegram/CMakeLists.txt b/Telegram/CMakeLists.txt
-index 3ed1af557d..d0962814e4 100644
+index 99cded2272..bb2f3edaa1 100644
 --- a/Telegram/CMakeLists.txt
 +++ b/Telegram/CMakeLists.txt
-@@ -2194,6 +2194,8 @@ PRIVATE
-     settings/sections/settings_shortcuts.h
+@@ -2270,6 +2270,8 @@ PRIVATE
+     settings/sections/settings_stickers.h
      settings/sections/settings_websites.cpp
      settings/sections/settings_websites.h
 +    settings/sections/settings_yukigram.cpp
@@ -19,17 +19,17 @@ index 3ed1af557d..d0962814e4 100644
      speech/speech_catalog.h
      speech/speech_model_rules.cpp
 diff --git a/Telegram/Resources/langs/lang.strings b/Telegram/Resources/langs/lang.strings
-index f9c7dc273f..8e72c464c3 100644
+index 8250f2c027..45f6544b38 100644
 --- a/Telegram/Resources/langs/lang.strings
 +++ b/Telegram/Resources/langs/lang.strings
-@@ -896,6 +896,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
+@@ -900,6 +900,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
  "lng_settings_channel_removed" = "Personal channel removed.";
  "lng_settings_peer_to_peer_about" = "Disabling peer-to-peer will relay all calls through Telegram servers to avoid revealing your IP address, but may decrease audio and video quality.";
  "lng_settings_advanced" = "Advanced";
 +"lng_settings_yukigram" = "Yukigram settings";
  "lng_settings_stickers_emoji" = "Stickers and emoji";
- "lng_settings_messages" = "Messages";
- "lng_settings_themes" = "Themes";
+ "lng_settings_packs_selected#one" = "{count} pack selected";
+ "lng_settings_packs_selected#other" = "{count} packs selected";
 diff --git a/Telegram/SourceFiles/settings/sections/settings_main.cpp b/Telegram/SourceFiles/settings/sections/settings_main.cpp
 index 3485bb06ca..4e14dea7bf 100644
 --- a/Telegram/SourceFiles/settings/sections/settings_main.cpp

@@ -20,7 +20,7 @@ index 0000000000..07bc0f276e
 +    " stroke="#fff" fill="#0000" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
 +</svg>
 diff --git a/Telegram/SourceFiles/history/view/history_view_top_bar_widget.cpp b/Telegram/SourceFiles/history/view/history_view_top_bar_widget.cpp
-index 015521228e..3a46f756bb 100644
+index eb47960e79..3021a9f032 100644
 --- a/Telegram/SourceFiles/history/view/history_view_top_bar_widget.cpp
 +++ b/Telegram/SourceFiles/history/view/history_view_top_bar_widget.cpp
 @@ -13,8 +13,10 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
@@ -55,7 +55,7 @@ index 015521228e..3a46f756bb 100644
  	_infoToggle->setClickedCallback([=] { toggleInfoSection(); });
  	_back->setAcceptBoth();
  	_back->addClickHandler([=](Qt::MouseButton) {
-@@ -1319,6 +1328,10 @@ void TopBarWidget::updateControlsGeometry() {
+@@ -1332,6 +1341,10 @@ void TopBarWidget::updateControlsGeometry() {
  		_infoToggle->moveToRight(_rightTaken, otherButtonsTop);
  		_rightTaken += _infoToggle->width();
  	}
@@ -66,7 +66,7 @@ index 015521228e..3a46f756bb 100644
  	_recentActions->moveToRight(_rightTaken, otherButtonsTop);
  	if (!_recentActions->isHidden()) {
  		_rightTaken += _recentActions->width() + st::topBarSkip;
-@@ -1466,6 +1479,30 @@ void TopBarWidget::updateControlsVisibility() {
+@@ -1479,6 +1492,30 @@ void TopBarWidget::updateControlsVisibility() {
  		return false;
  	}();
  	_recentActions->setVisible(isAdmin);
@@ -98,10 +98,10 @@ index 015521228e..3a46f756bb 100644
  		if (const auto peer = _activeChat.key.peer()) {
  			if (const auto user = peer->asUser()) {
 diff --git a/Telegram/SourceFiles/history/view/history_view_top_bar_widget.h b/Telegram/SourceFiles/history/view/history_view_top_bar_widget.h
-index 970b9214cb..90bbd5f714 100644
+index 7e078fd814..ccd4f66e88 100644
 --- a/Telegram/SourceFiles/history/view/history_view_top_bar_widget.h
 +++ b/Telegram/SourceFiles/history/view/history_view_top_bar_widget.h
-@@ -256,6 +256,7 @@ private:
+@@ -258,6 +258,7 @@ private:
  	object_ptr<Ui::IconButton> _groupCall;
  	object_ptr<Ui::IconButton> _search;
  	object_ptr<Ui::IconButton> _recentActions;

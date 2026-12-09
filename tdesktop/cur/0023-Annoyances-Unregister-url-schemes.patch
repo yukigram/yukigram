@@ -9,7 +9,7 @@ file handles them just fine.
 Type "registertg" in settings to clean leftover files.
 
 diff --git a/Telegram/SourceFiles/core/application.cpp b/Telegram/SourceFiles/core/application.cpp
-index d0b1484a71..90a4fcc133 100644
+index 5c48aca3ab..926c04916e 100644
 --- a/Telegram/SourceFiles/core/application.cpp
 +++ b/Telegram/SourceFiles/core/application.cpp
 @@ -2245,7 +2245,7 @@ void Application::RegisterUrlScheme() {

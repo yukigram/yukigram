@@ -5,10 +5,10 @@ Subject: [PATCH] (Yukigram) AppId
 
 
 diff --git a/Telegram/CMakeLists.txt b/Telegram/CMakeLists.txt
-index f780611158..a3e746da6f 100644
+index aa9b50d189..f94f60a0d5 100644
 --- a/Telegram/CMakeLists.txt
 +++ b/Telegram/CMakeLists.txt
-@@ -2885,6 +2885,21 @@ PRIVATE
+@@ -2963,6 +2963,21 @@ PRIVATE
  file(GLOB_RECURSE yuki_src CONFIGURE_DEPENDS "${src_loc}/yukigram/*.cpp" "${src_loc}/yukigram/*.h")
  target_sources(Telegram PRIVATE ${yuki_src})
  
@@ -30,7 +30,7 @@ index f780611158..a3e746da6f 100644
  if (APPLE)
      nice_target_sources(Telegram ${src_loc}
      PRIVATE
-@@ -3116,7 +3131,7 @@ else()
+@@ -3194,7 +3209,7 @@ else()
          set(bundle_identifier "com.tdesktop.Telegram")
      endif()
      set(bundle_entitlements "Telegram.entitlements")
@@ -39,7 +39,7 @@ index f780611158..a3e746da6f 100644
  endif()
  
  if (CMAKE_GENERATOR STREQUAL Xcode)
-@@ -3173,7 +3188,7 @@ get_property(is_multi_config GLOBAL PROPERTY GENERATOR_IS_MULTI_CONFIG)
+@@ -3251,7 +3266,7 @@ get_property(is_multi_config GLOBAL PROPERTY GENERATOR_IS_MULTI_CONFIG)
  if (APPLE
      OR is_multi_config
      OR NOT CMAKE_EXECUTABLE_SUFFIX STREQUAL ""
@@ -48,7 +48,7 @@ index f780611158..a3e746da6f 100644
      set(output_folder ${CMAKE_BINARY_DIR})
  else()
      set(output_folder ${CMAKE_BINARY_DIR}/bin)
-@@ -3397,30 +3412,37 @@ elseif (build_winstore)
+@@ -3475,30 +3490,37 @@ elseif (build_winstore)
      )
  endif()
  
@@ -132,7 +132,7 @@ index 0000000000..9efde8c043
 +  </qresource>
 +</RCC>
 diff --git a/Telegram/SourceFiles/core/launcher.cpp b/Telegram/SourceFiles/core/launcher.cpp
-index 368395062d..6a6a972372 100644
+index c58f229d06..0cdcf3dd48 100644
 --- a/Telegram/SourceFiles/core/launcher.cpp
 +++ b/Telegram/SourceFiles/core/launcher.cpp
 @@ -19,6 +19,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
@@ -143,7 +143,7 @@ index 368395062d..6a6a972372 100644
  
  #include <QtCore/QLoggingCategory>
  #include <QtCore/QStandardPaths>
-@@ -340,7 +341,7 @@ void Launcher::init() {
+@@ -341,7 +342,7 @@ void Launcher::init() {
  	prepareSettings();
  	initQtMessageLogging();
  
@@ -153,7 +153,7 @@ index 368395062d..6a6a972372 100644
  #if QT_VERSION < QT_VERSION_CHECK(6, 0, 0)
  	// fallback session management is useless for tdesktop since it doesn't have
 diff --git a/Telegram/SourceFiles/platform/linux/specific_linux.cpp b/Telegram/SourceFiles/platform/linux/specific_linux.cpp
-index f706f8695b..5d2b038012 100644
+index 3b4e045ba7..9c365c3047 100644
 --- a/Telegram/SourceFiles/platform/linux/specific_linux.cpp
 +++ b/Telegram/SourceFiles/platform/linux/specific_linux.cpp
 @@ -23,6 +23,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
@@ -200,7 +200,7 @@ index f706f8695b..5d2b038012 100644
  			targetPath,
  			md5Hash));
  	}
-@@ -785,11 +786,11 @@ void start() {
+@@ -787,11 +788,11 @@ void start() {
  		}
  
  		if (!Core::UpdaterDisabled()) {

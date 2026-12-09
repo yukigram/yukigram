@@ -5,7 +5,7 @@ Subject: [PATCH] (Chat) Statistics button in menu
 
 
 diff --git a/Telegram/SourceFiles/window/window_peer_menu.cpp b/Telegram/SourceFiles/window/window_peer_menu.cpp
-index 5b2a0be8f5..7df4540113 100644
+index f316bcafc5..285cc9d1cb 100644
 --- a/Telegram/SourceFiles/window/window_peer_menu.cpp
 +++ b/Telegram/SourceFiles/window/window_peer_menu.cpp
 @@ -2001,6 +2001,7 @@ void Filler::fillHistoryActions() {

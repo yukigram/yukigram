@@ -7,7 +7,7 @@ This patch is adapted from Kotatogram.
 Original author: RadRussianRus <radrussianrus@gmail.com>
 
 diff --git a/Telegram/SourceFiles/boxes/filters/edit_filter_chats_preview.cpp b/Telegram/SourceFiles/boxes/filters/edit_filter_chats_preview.cpp
-index eb8725b827..7b6210bfd0 100644
+index 7cad6a259d..6bde7b1579 100644
 --- a/Telegram/SourceFiles/boxes/filters/edit_filter_chats_preview.cpp
 +++ b/Telegram/SourceFiles/boxes/filters/edit_filter_chats_preview.cpp
 @@ -9,8 +9,12 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
@@ -32,7 +32,7 @@ index eb8725b827..7b6210bfd0 100644
  	for (const auto &[flag, button] : _removeFlag) {
  		PaintFilterChatsTypeIcon(
  			p,
-@@ -122,6 +128,7 @@ void FilterChatsPreview::paintEvent(QPaintEvent *e) {
+@@ -123,6 +129,7 @@ void FilterChatsPreview::paintEvent(QPaintEvent *e) {
  			FilterChatsTypeName(flag));
  		top += st.height;
  	}
@@ -40,7 +40,7 @@ index eb8725b827..7b6210bfd0 100644
  	for (auto &[history, userpic, name, button] : _removePeer) {
  		const auto peer = history->peer;
  		const auto savedMessages = peer->isSelf();
-@@ -169,6 +176,56 @@ void FilterChatsPreview::paintEvent(QPaintEvent *e) {
+@@ -171,6 +178,56 @@ void FilterChatsPreview::paintEvent(QPaintEvent *e) {
  				top + iconTop,
  				width(),
  				st.photoSize);
@@ -97,7 +97,7 @@ index eb8725b827..7b6210bfd0 100644
  			p.setPen(st::contactsNameFg);
  			if (name.isEmpty()) {
  				name.setText(
-@@ -176,12 +233,17 @@ void FilterChatsPreview::paintEvent(QPaintEvent *e) {
+@@ -178,12 +235,17 @@ void FilterChatsPreview::paintEvent(QPaintEvent *e) {
  					history->peer->name(),
  					Ui::NameTextOptions());
  			}
@@ -114,7 +114,7 @@ index eb8725b827..7b6210bfd0 100644
 +
 +				p.setPen(st::windowSubTextFg);
 +				p.setFont(st::windowFilterChatDescStyle.font);
-+				p.drawTextLeft(nameLeft, top + chatDescTop, width(), statuses.join(", "));
++				Ui::DrawTextLeft(p, nameLeft, top + chatDescTop, width(), statuses.join(", "));
 +
 +				statuses.clear();
 +			}

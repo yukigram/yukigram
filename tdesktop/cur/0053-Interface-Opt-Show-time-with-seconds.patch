@@ -75,7 +75,7 @@ index e89caaddf6..c62299ca2e 100644
  }
  
 diff --git a/Telegram/SourceFiles/history/history_item.cpp b/Telegram/SourceFiles/history/history_item.cpp
-index 7a404becde..640c26312d 100644
+index 33007a3561..a8ec8a23a8 100644
 --- a/Telegram/SourceFiles/history/history_item.cpp
 +++ b/Telegram/SourceFiles/history/history_item.cpp
 @@ -1555,7 +1555,7 @@ void HistoryItem::setCommentsItemId(FullMsgId id) {
@@ -87,7 +87,7 @@ index 7a404becde..640c26312d 100644
  	}
  	return QString();
  }
-@@ -9012,7 +9012,7 @@ PreparedServiceText HistoryItem::prepareCallScheduledText(
+@@ -9023,7 +9023,7 @@ PreparedServiceText HistoryItem::prepareCallScheduledText(
  	};
  	const auto time = QLocale().toString(
  		scheduled.time(),
@@ -110,10 +110,10 @@ index b031904979..42330bd0fd 100644
  	const auto size = time.size()
  		+ author.size()
 diff --git a/Telegram/SourceFiles/history/view/history_view_bottom_info.cpp b/Telegram/SourceFiles/history/view/history_view_bottom_info.cpp
-index dfdeeb551c..ed0afed073 100644
+index 59c7740c15..2836044ae8 100644
 --- a/Telegram/SourceFiles/history/view/history_view_bottom_info.cpp
 +++ b/Telegram/SourceFiles/history/view/history_view_bottom_info.cpp
-@@ -511,7 +511,7 @@ void BottomInfo::layoutDateText() {
+@@ -537,7 +537,7 @@ void BottomInfo::layoutDateText() {
  		: edited + ((_data.flags
  			& (Data::Flag::ForwardedDate | Data::Flag::FullDate))
  		? Ui::FormatDateTimeSavedFrom(_data.date)
@@ -123,7 +123,7 @@ index dfdeeb551c..ed0afed073 100644
  	const auto afterAuthorWidth = st::msgDateFont->width(afterAuthor);
  	const auto authorWidth = st::msgDateFont->width(author);
 diff --git a/Telegram/SourceFiles/history/view/media/history_view_call.cpp b/Telegram/SourceFiles/history/view/media/history_view_call.cpp
-index cd55a7bd93..0960984c2f 100644
+index d430644c7e..b1d21a4120 100644
 --- a/Telegram/SourceFiles/history/view/media/history_view_call.cpp
 +++ b/Telegram/SourceFiles/history/view/media/history_view_call.cpp
 @@ -52,7 +52,7 @@ Call::Call(
@@ -136,10 +136,10 @@ index cd55a7bd93..0960984c2f 100644
  		_status = tr::lng_call_duration_info(
  			tr::now,
 diff --git a/Telegram/SourceFiles/info/polls/info_polls_results_inner_widget.cpp b/Telegram/SourceFiles/info/polls/info_polls_results_inner_widget.cpp
-index b694872cc5..bf79479fee 100644
+index aa73edd652..15053dd3d5 100644
 --- a/Telegram/SourceFiles/info/polls/info_polls_results_inner_widget.cpp
 +++ b/Telegram/SourceFiles/info/polls/info_polls_results_inner_widget.cpp
-@@ -134,7 +134,7 @@ void VoterRow::computeTexts() {
+@@ -135,7 +135,7 @@ void VoterRow::computeTexts() {
  	const auto voteDate = parsed.date();
  	_timeText = QLocale().toString(
  		parsed.time(),
@@ -221,7 +221,7 @@ index 5afbe693cd..7b6bd7dec2 100644
  [[nodiscard]] rpl::producer<> Updated();
  [[nodiscard]] QString GetNonDefaultValue(const QByteArray &key);
 diff --git a/Telegram/SourceFiles/ui/controls/who_reacted_context_action.cpp b/Telegram/SourceFiles/ui/controls/who_reacted_context_action.cpp
-index 1717e3afbf..4e8e49abe0 100644
+index 81f24ba214..88b5aa8d2b 100644
 --- a/Telegram/SourceFiles/ui/controls/who_reacted_context_action.cpp
 +++ b/Telegram/SourceFiles/ui/controls/who_reacted_context_action.cpp
 @@ -655,7 +655,7 @@ void WhenAction::resolveMinWidth() {

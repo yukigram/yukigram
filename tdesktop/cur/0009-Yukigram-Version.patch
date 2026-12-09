@@ -5,7 +5,7 @@ Subject: [PATCH] (Yukigram) Version
 
 
 diff --git a/Telegram/SourceFiles/boxes/about_box.cpp b/Telegram/SourceFiles/boxes/about_box.cpp
-index 5cad748706..1b8c57e464 100644
+index 18865cbd11..64810ffbaa 100644
 --- a/Telegram/SourceFiles/boxes/about_box.cpp
 +++ b/Telegram/SourceFiles/boxes/about_box.cpp
 @@ -64,7 +64,8 @@ rpl::producer<TextWithEntities> Text3() {

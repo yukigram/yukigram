@@ -707,7 +707,7 @@ index 5948deaa96..0b96bac579 100644
  
      std::shared_ptr<SignalingConnection> _signalingConnection;
 diff --git a/Telegram/ThirdParty/tgcalls/tgcalls/v2/InstanceV2ReferenceImpl.cpp b/Telegram/ThirdParty/tgcalls/tgcalls/v2/InstanceV2ReferenceImpl.cpp
-index 8887c08b06..9822081890 100644
+index 8f2e664098..2bce62e439 100644
 --- a/Telegram/ThirdParty/tgcalls/tgcalls/v2/InstanceV2ReferenceImpl.cpp
 +++ b/Telegram/ThirdParty/tgcalls/tgcalls/v2/InstanceV2ReferenceImpl.cpp
 @@ -1,6 +1,7 @@

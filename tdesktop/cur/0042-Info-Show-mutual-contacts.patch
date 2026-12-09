@@ -5,17 +5,17 @@ Subject: [PATCH] (Info) Show mutual contacts
 
 
 diff --git a/Telegram/SourceFiles/boxes/contacts_box.cpp b/Telegram/SourceFiles/boxes/contacts_box.cpp
-index f7aa140598..da9843eb5b 100644
+index 763ee04ea8..39278e2285 100644
 --- a/Telegram/SourceFiles/boxes/contacts_box.cpp
 +++ b/Telegram/SourceFiles/boxes/contacts_box.cpp
-@@ -45,9 +45,15 @@ public:
+@@ -46,9 +46,15 @@ public:
  		int y,
  		int outerWidth) override;
  
 +	QSize rightActionSize() const override;
 +	QMargins rightActionMargins() const override;
 +	bool rightActionDisabled() const override;
-+	void rightActionPaint(Painter &p, int x, int y, int outerWidth, bool selected, bool actionSelected) override;
++	void rightActionPaint(QPainter &p, int x, int y, int outerWidth, bool selected, bool actionSelected) override;
 +
  private:
  	const Fn<bool()> _selecting;
@@ -24,7 +24,7 @@ index f7aa140598..da9843eb5b 100644
  
  };
  
-@@ -57,7 +63,8 @@ SelectableContactRow::SelectableContactRow(
+@@ -58,7 +64,8 @@ SelectableContactRow::SelectableContactRow(
  	Fn<void(not_null<PeerListRow*>)> repaint)
  : PeerListRow(user)
  , _selecting(std::move(selecting))
@@ -34,7 +34,7 @@ index f7aa140598..da9843eb5b 100644
  	_check.setDisplayInactive(true);
  }
  
-@@ -82,6 +89,30 @@ void SelectableContactRow::paintUserpicOverlay(
+@@ -83,6 +90,30 @@ void SelectableContactRow::paintUserpicOverlay(
  	_check.paint(p, x + shift, y + shift, outerWidth);
  }
  
@@ -56,7 +56,7 @@ index f7aa140598..da9843eb5b 100644
 +	return true;
 +}
 +
-+void SelectableContactRow::rightActionPaint(Painter &p, int x, int y, int outerWidth, bool selected, bool actionSelected) {
++void SelectableContactRow::rightActionPaint(QPainter &p, int x, int y, int outerWidth, bool selected, bool actionSelected) {
 +	if (_isMutual) {
 +		st::menuIconGroups.paint(p, x, y, outerWidth);
 +	}

@@ -5,27 +5,34 @@ Subject: [PATCH] (Yukigram) Settings deep links
 
 
 diff --git a/Telegram/SourceFiles/core/deep_links/deep_links_settings.cpp b/Telegram/SourceFiles/core/deep_links/deep_links_settings.cpp
-index 6750b8405e..3243dc84d1 100644
+index eaa59fbf12..1fbcb40387 100644
 --- a/Telegram/SourceFiles/core/deep_links/deep_links_settings.cpp
 +++ b/Telegram/SourceFiles/core/deep_links/deep_links_settings.cpp
-@@ -35,6 +35,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
- #include "info/settings/info_settings_widget.h"
+@@ -34,6 +34,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
  #include "info/stories/info_stories_widget.h"
+ #include "info/info_memento.h"
  #include "lang/lang_keys.h"
 +#include "yukigram/lang.h"
- #include "ui/boxes/peer_qr_box.h"
- #include "ui/layers/generic_box.h"
  #include "main/main_domain.h"
-@@ -72,6 +73,8 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
- #include "settings/sections/settings_privacy_security.h"
+ #include "main/main_session.h"
+ #include "mainwindow.h"
+@@ -62,6 +63,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
  #include "settings/sections/settings_shortcuts.h"
+ #include "settings/sections/settings_stickers.h"
  #include "settings/sections/settings_websites.h"
 +#include "settings/sections/settings_yukigram.h"
+ #include "settings/settings_experimental.h"
+ #include "settings/settings_power_saving.h"
+ #include "settings/settings_privacy_controllers.h"
+@@ -74,6 +76,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
+ #include "ui/text/text_utilities.h"
+ #include "ui/widgets/buttons.h"
+ #include "ui/power_saving.h"
 +#include "yukigram/options_database.h"
- #include "boxes/connection_box.h"
- #include "mainwindow.h"
  #include "window/window_controller.h"
-@@ -2088,6 +2091,43 @@ void RegisterSettingsHandlers(Router &router) {
+ #include "window/window_session_controller.h"
+ 
+@@ -2117,6 +2120,43 @@ void RegisterSettingsHandlers(Router &router) {
  		},
  	});
  

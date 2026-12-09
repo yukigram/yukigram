@@ -7,18 +7,18 @@ This patch is adapted from 64Gram.
 Original author: c0re100 <corehusky@gmail.com>
 
 diff --git a/Telegram/SourceFiles/history/view/history_view_bottom_info.cpp b/Telegram/SourceFiles/history/view/history_view_bottom_info.cpp
-index ed0afed073..fc875486d0 100644
+index 2836044ae8..c2e7107b33 100644
 --- a/Telegram/SourceFiles/history/view/history_view_bottom_info.cpp
 +++ b/Telegram/SourceFiles/history/view/history_view_bottom_info.cpp
-@@ -33,6 +33,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
+@@ -32,6 +32,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
+ #include "ui/text/text_options.h"
  #include "ui/text/text_utilities.h"
- #include "ui/painter.h"
  #include "window/window_session_controller.h"
 +#include "yukigram/settings/show_message_id.h"
  
  #include "styles/style_chat.h"
  #include "styles/style_credits.h"
-@@ -511,7 +512,8 @@ void BottomInfo::layoutDateText() {
+@@ -537,7 +538,8 @@ void BottomInfo::layoutDateText() {
  		: edited + ((_data.flags
  			& (Data::Flag::ForwardedDate | Data::Flag::FullDate))
  		? Ui::FormatDateTimeSavedFrom(_data.date)
@@ -28,7 +28,7 @@ index ed0afed073..fc875486d0 100644
  	const auto afterAuthor = prefix + date;
  	const auto afterAuthorWidth = st::msgDateFont->width(afterAuthor);
  	const auto authorWidth = st::msgDateFont->width(author);
-@@ -756,6 +758,9 @@ BottomInfo::Data BottomInfoDataFromMessage(not_null<Message*> message) {
+@@ -782,6 +784,9 @@ BottomInfo::Data BottomInfoDataFromMessage(not_null<Message*> message) {
  			result.flags |= Flag::Silent;
  		}
  	}
@@ -39,10 +39,10 @@ index ed0afed073..fc875486d0 100644
  		return result;
  	}
 diff --git a/Telegram/SourceFiles/history/view/history_view_bottom_info.h b/Telegram/SourceFiles/history/view/history_view_bottom_info.h
-index 24c41aef9b..7383de839b 100644
+index 453f7a0ec2..db6aec4a6b 100644
 --- a/Telegram/SourceFiles/history/view/history_view_bottom_info.h
 +++ b/Telegram/SourceFiles/history/view/history_view_bottom_info.h
-@@ -56,6 +56,7 @@ public:
+@@ -58,6 +58,7 @@ public:
  		QDateTime date;
  		QDateTime editedDate;
  		QString author;
@@ -51,7 +51,7 @@ index 24c41aef9b..7383de839b 100644
  		int64 tonStake = 0;
  		int stars = 0;
 diff --git a/Telegram/SourceFiles/history/view/history_view_element.cpp b/Telegram/SourceFiles/history/view/history_view_element.cpp
-index bf35a0b23c..398302a34c 100644
+index f9e1d3a9e6..f8ac21e562 100644
 --- a/Telegram/SourceFiles/history/view/history_view_element.cpp
 +++ b/Telegram/SourceFiles/history/view/history_view_element.cpp
 @@ -58,6 +58,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
@@ -70,7 +70,7 @@ index bf35a0b23c..398302a34c 100644
  #include "window/themes/window_theme.h" // IsNightMode.
  #include "window/section_widget.h"
  #include "window/window_session_controller.h"
-@@ -779,6 +781,10 @@ QString DateTooltipText(not_null<Element*> view) {
+@@ -785,6 +787,10 @@ QString DateTooltipText(not_null<Element*> view) {
  	if (const auto stars = item->out() ? item->starsPaid() : 0) {
  		dateText += '\n' + tr::lng_you_paid_stars(tr::now, lt_count, stars);
  	}

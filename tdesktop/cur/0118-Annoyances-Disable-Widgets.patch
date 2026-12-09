@@ -25,7 +25,7 @@ index 460345231d..f3bf67977c 100644
  		return std::nullopt;
  	}
 diff --git a/Telegram/SourceFiles/history/history_item.cpp b/Telegram/SourceFiles/history/history_item.cpp
-index 640c26312d..a1c2fe776d 100644
+index a8ec8a23a8..c8e194a35a 100644
 --- a/Telegram/SourceFiles/history/history_item.cpp
 +++ b/Telegram/SourceFiles/history/history_item.cpp
 @@ -561,6 +561,7 @@ std::unique_ptr<Data::Media> HistoryItem::CreateMedia(

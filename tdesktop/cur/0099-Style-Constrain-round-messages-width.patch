@@ -5,7 +5,7 @@ Subject: [PATCH] (Style) Constrain round messages width
 
 
 diff --git a/Telegram/SourceFiles/history/view/media/history_view_gif.cpp b/Telegram/SourceFiles/history/view/media/history_view_gif.cpp
-index 13c619e72f..d37e60489f 100644
+index cf215be6ba..0a76a44c1b 100644
 --- a/Telegram/SourceFiles/history/view/media/history_view_gif.cpp
 +++ b/Telegram/SourceFiles/history/view/media/history_view_gif.cpp
 @@ -467,6 +467,7 @@ QSize Gif::countCurrentSize(int newWidth) {

@@ -5,14 +5,14 @@ Subject: [PATCH] (Annoyances) Disable AI compose button by default
 
 
 diff --git a/Telegram/SourceFiles/ui/controls/compose_ai_button_factory.cpp b/Telegram/SourceFiles/ui/controls/compose_ai_button_factory.cpp
-index a4051002f0..c83283c423 100644
+index 9aa167a705..91960a11db 100644
 --- a/Telegram/SourceFiles/ui/controls/compose_ai_button_factory.cpp
 +++ b/Telegram/SourceFiles/ui/controls/compose_ai_button_factory.cpp
-@@ -31,6 +31,7 @@ base::options::toggle HideAiButtonOption({
+@@ -32,6 +32,7 @@ base::options::toggle HideAiButtonOption({
  	.id = kOptionHideAiButton,
  	.name = "Hide AI button",
  	.description = "Hide the AI Tools button in message compose fields.",
 +	.defaultValue = true,
  });
  
- bool HasEnoughLinesForAi(
+ bool CanComposeWithAi(

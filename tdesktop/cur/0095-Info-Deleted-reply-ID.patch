@@ -5,7 +5,7 @@ Subject: [PATCH] (Info) Deleted reply ID
 
 
 diff --git a/Telegram/SourceFiles/history/view/history_view_reply.cpp b/Telegram/SourceFiles/history/view/history_view_reply.cpp
-index 4c55e16781..b1f7c3f637 100644
+index 28b62ba42a..fbc82597e4 100644
 --- a/Telegram/SourceFiles/history/view/history_view_reply.cpp
 +++ b/Telegram/SourceFiles/history/view/history_view_reply.cpp
 @@ -26,6 +26,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
@@ -16,7 +16,7 @@ index 4c55e16781..b1f7c3f637 100644
  #include "main/main_session.h"
  #include "ui/chat/chat_style.h"
  #include "ui/effects/ripple_animation.h"
-@@ -718,8 +719,8 @@ void Reply::updateName(
+@@ -717,8 +718,8 @@ void Reply::updateName(
  		_stateText = ((fields.messageId || fields.storyId) && !unavailable)
  			? tr::lng_profile_loading(tr::now)
  			: fields.storyId
