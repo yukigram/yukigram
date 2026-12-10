@@ -3,7 +3,7 @@
   # SPDX-SnippetCopyrightText: Contributors to the Sprinkles project
   # SPDX-License-Identifier: MIT OR Apache-2.0
   fix = f: let x = f x; in x;
-  fixWithOverride = o: f: final: let prev = f final; in prev // o final prev;
+  fixWithOverride = m: o: f: final: let prev = f final; in m prev (o final prev);
   toOverride = x:
     if builtins.isFunction x
     then
@@ -14,13 +14,17 @@
         then x final prev
         else xWithPrev
     else final: prev: x;
-  fixOverridableWith = e: f:
+  fixOverridableWith = e: f: let
+    override' = m: o: fixOverridableWith e (fixWithOverride m (toOverride o) f);
+  in
     (fix f)
     // e
     // {
-      override = o: fixOverridableWith e (fixWithOverride (toOverride o) f);
+      override = override' (x: o: x // o);
+      # https://git.afnix.fr/sprinkles/sprinkles/pulls/14#issuecomment-8171
+      follows = override' (x: o: x // builtins.mapAttrs (k: v: x.${k} // v) o);
     };
-  fixOverridable = fixOverridableWith {};
+  new = fixOverridableWith {type = "sprinkle";};
   # SPDX-SnippetEnd
   makeOverridable = func: defargs:
     (func defargs)
@@ -28,7 +32,7 @@
       override = args: makeOverridable func (defargs // args);
     };
 in
-  fixOverridable (self: {
+  new (self: {
     sources = import ./npins {};
 
     inputs = {

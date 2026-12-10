@@ -146,7 +146,7 @@ Custom nixpak options are required to launch Yukigram nixpak under X11.
 let
   d = import <yukigram> {}; # without flakes
   d = inputs.yukigram.d.${system}; # with flakes
-  yukigram = d.override (prev: {
+  yukigram = d.follows (prev: {
     # customize nixpak
     nixpak.yukigram = prev.nixpak.yukigram.override {
       appId = "io.github.yukigram.backed";
@@ -156,23 +156,21 @@ let
     };
 
     # or bring your own patches (disables binary caches)
-    packages = prev.packages // {
-      nonisolated = prev.packages.nonisolated.overrideAttrs (prev: {
-        unwrapped = prev.unwrapped.overrideAttrs (prev: {
-          patches = prev.patches ++ [./my-cool.patch];
-        });
+    packages.nonisolated = prev.packages.nonisolated.overrideAttrs (prev: {
+      unwrapped = prev.unwrapped.overrideAttrs (prev: {
+        patches = prev.patches ++ [./my-cool.patch];
       });
-    };
-
-    # or bring your own nixpkgs (may disable binary caches)
+    });
+  });
+  # simple overrides can be written directly with an attrset
+  yukigram = d.follows {
+    # bring your own nixpkgs (may disable binary caches)
     sources.nixpkgs = <nixpkgs>;
-
     # or use a custom instance of nixpkgs (may disable binary caches)
     inputs.pkgs = import <nixpkgs> {};
-
     # or make nonisolated package the default one
     packages.default = prev.packages.nonisolated;
-  });
+  };
 in yukigram.packages.default;
 ```
 
