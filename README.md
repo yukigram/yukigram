@@ -152,16 +152,16 @@ let
       appId = "io.github.yukigram.backed";
       customNixpakConfig = {
         bubblewrap.sockets.x11 = true;
-      }
-    }
+      };
+    };
 
     # or bring your own patches (disables binary caches)
     packages = prev.packages // {
       nonisolated = prev.packages.nonisolated.overrideAttrs (prev: {
         unwrapped = prev.unwrapped.overrideAttrs (prev: {
           patches = prev.patches ++ [./my-cool.patch];
-        };
-      };
+        });
+      });
     };
 
     # or bring your own nixpkgs (may disable binary caches)
