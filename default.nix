@@ -3,7 +3,7 @@
   # SPDX-SnippetCopyrightText: Contributors to the Sprinkles project
   # SPDX-License-Identifier: MIT OR Apache-2.0
   fix = f: let x = f x; in x;
-  fixWithOverride = o: f: (final: let prev = f final; in prev // o final prev);
+  fixWithOverride = o: f: final: let prev = f final; in prev // o final prev;
   toOverride = x:
     if builtins.isFunction x
     then
@@ -20,7 +20,7 @@
     // {
       override = o: fixOverridableWith e (fixWithOverride (toOverride o) f);
     };
-  fixOverridable = f: fixOverridableWith {} f;
+  fixOverridable = fixOverridableWith {};
   # SPDX-SnippetEnd
   makeOverridable = func: defargs:
     (func defargs)
