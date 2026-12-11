@@ -18,10 +18,10 @@ index 0000000000..a57e7ca362
 +  }
 +}
 diff --git a/Telegram/CMakeLists.txt b/Telegram/CMakeLists.txt
-index 23a1a10ca8..aa9b50d189 100644
+index 6b8af6b82c..9f50f452e2 100644
 --- a/Telegram/CMakeLists.txt
 +++ b/Telegram/CMakeLists.txt
-@@ -2960,6 +2960,9 @@ PRIVATE
+@@ -2949,6 +2949,9 @@ PRIVATE
      tray.h
  )
  
@@ -80,7 +80,7 @@ index 0000000000..441c32a088
 +./run-in-docker.sh env DESTDIR="${DESTDIR:-.}" /usr/src/tdesktop/Telegram/build/docker/centos_env/install.sh "$@"
 diff --git a/run-in-docker.sh b/run-in-docker.sh
 new file mode 100755
-index 0000000000..11a395b9a9
+index 0000000000..2533d367a0
 --- /dev/null
 +++ b/run-in-docker.sh
 @@ -0,0 +1,16 @@
@@ -98,8 +98,8 @@ index 0000000000..11a395b9a9
 +    -u $USERFLAGS \
 +    -v "$PWD:/usr/src/tdesktop" \
 +    -e CONFIG=${CONFIG:-Release} \
-+    ghcr.io/telegramdesktop/tdesktop/centos_env@sha256:e5d454ea7e1ed05de63d0a46f5953ee0c44a5c82eca4d4094fd3565f1be83751 \
++    ghcr.io/telegramdesktop/tdesktop/centos_env@sha256:4fbe8b0fb225d35529d4289c02ff3819c80dded75f8b64daa30aa66575864076 \
 +    "$@"
 
-base-commit: 1044202c31df95c49a2773fddca6ddb8797b0048
-prerequisite-patch-id: b8bf1e2ff4504e240c21a58a6dcbf0870e60e95a
+base-commit: 2ace1e894515be4cf8c9e9c69347346404effe42
+prerequisite-patch-id: ca4138396131a24ffacc16b5dbd09517c0725e02

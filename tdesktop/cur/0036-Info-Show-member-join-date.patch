@@ -7,10 +7,10 @@ This patch is adapted from 64Gram.
 Original author: c0re100 <corehusky@gmail.com>
 
 diff --git a/Telegram/SourceFiles/boxes/peers/edit_participants_box.cpp b/Telegram/SourceFiles/boxes/peers/edit_participants_box.cpp
-index 6fb61a9562..9f21966044 100644
+index 33cd62b149..22ccec5767 100644
 --- a/Telegram/SourceFiles/boxes/peers/edit_participants_box.cpp
 +++ b/Telegram/SourceFiles/boxes/peers/edit_participants_box.cpp
-@@ -890,7 +890,7 @@ PeerData *ParticipantsAdditionalData::applyParticipant(
+@@ -886,7 +886,7 @@ PeerData *ParticipantsAdditionalData::applyParticipant(
  				&& overrideRole != Role::Members) {
  				return logBad();
  			}
@@ -19,7 +19,7 @@ index 6fb61a9562..9f21966044 100644
  		}
  		case Api::ChatParticipant::Type::Restricted:
  		case Api::ChatParticipant::Type::Banned:
-@@ -918,7 +918,7 @@ PeerData *ParticipantsAdditionalData::applyParticipant(
+@@ -914,7 +914,7 @@ PeerData *ParticipantsAdditionalData::applyParticipant(
  
  UserData *ParticipantsAdditionalData::applyCreator(
  		const Api::ChatParticipant &data) {
@@ -28,7 +28,7 @@ index 6fb61a9562..9f21966044 100644
  		_creator = user;
  		_adminRights[user] = data.rights();
  		if (user->isSelf()) {
-@@ -971,8 +971,8 @@ UserData *ParticipantsAdditionalData::applyAdmin(
+@@ -967,8 +967,8 @@ UserData *ParticipantsAdditionalData::applyAdmin(
  	return user;
  }
  
@@ -39,7 +39,7 @@ index 6fb61a9562..9f21966044 100644
  	if (!user) {
  		return nullptr;
  	} else if (_peer->isChat()) {
-@@ -981,6 +981,12 @@ UserData *ParticipantsAdditionalData::applyRegular(UserId userId) {
+@@ -977,6 +977,12 @@ UserData *ParticipantsAdditionalData::applyRegular(UserId userId) {
  		return user;
  	}
  
@@ -52,7 +52,7 @@ index 6fb61a9562..9f21966044 100644
  	_infoNotLoaded.erase(user);
  	_adminRights.erase(user);
  	_adminCanEdit.erase(user);
-@@ -2032,6 +2038,25 @@ base::unique_qptr<Ui::PopupMenu> ParticipantsBoxController::rowContextMenu(
+@@ -2028,6 +2034,25 @@ base::unique_qptr<Ui::PopupMenu> ParticipantsBoxController::rowContextMenu(
  			result->addAction(std::move(button));
  		};
  
@@ -78,7 +78,7 @@ index 6fb61a9562..9f21966044 100644
  		if (const auto by = _additional.restrictedBy(participant)) {
  			if (const auto since = _additional.restrictedSince(participant)) {
  				addInfoAction(
-@@ -2046,6 +2071,8 @@ base::unique_qptr<Ui::PopupMenu> ParticipantsBoxController::rowContextMenu(
+@@ -2042,6 +2067,8 @@ base::unique_qptr<Ui::PopupMenu> ParticipantsBoxController::rowContextMenu(
  				if (const auto since = _additional.adminPromotedSince(user)) {
  					addInfoAction(by, tr::lng_rights_about_by, since);
  				}

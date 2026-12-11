@@ -103,7 +103,6 @@ path = [
     "tdesktop/cur/*-Audio-Opt-Opus-bitrate-for-voice-messages.patch",
     "tdesktop/cur/*-Audio-Opt-Call-bitrate-band.patch",
     "tdesktop/cur/*-Audio-Opt-Live-BWE-meter.patch",
-    "tdesktop/cur/*-Audio-Opt-Voice-message-muted-start-and-fade.patch",
     "tdesktop/cur/*-Annoyances-Disable-Widgets.patch",
     "tdesktop/cur/*-Annoyances-Disable-reportReadMetrics.patch",
 ]

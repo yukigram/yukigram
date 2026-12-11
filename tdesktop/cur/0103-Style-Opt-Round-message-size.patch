@@ -5,18 +5,18 @@ Subject: [PATCH] (Style)(Opt) Round message size
 
 
 diff --git a/Telegram/SourceFiles/history/view/media/history_view_gif.cpp b/Telegram/SourceFiles/history/view/media/history_view_gif.cpp
-index b62d4c8a71..b2be72dce6 100644
+index 133e1651e7..15cef8e8e6 100644
 --- a/Telegram/SourceFiles/history/view/media/history_view_gif.cpp
 +++ b/Telegram/SourceFiles/history/view/media/history_view_gif.cpp
-@@ -38,6 +38,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
+@@ -37,6 +37,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
+ #include "lang/lang_keys.h"
  #include "main/main_session.h"
  #include "main/main_session_settings.h"
- #include "mainwindow.h"
 +#include "yukigram/settings/round_size.h"
  #include "media/audio/media_audio.h"
  #include "media/clip/media_clip_reader.h"
  #include "media/player/media_player_instance.h"
-@@ -345,7 +346,7 @@ QSize Gif::countThumbSize(int &inOutWidthMax) const {
+@@ -341,7 +342,7 @@ QSize Gif::countThumbSize(int &inOutWidthMax) const {
  		} else if (_data->isVideoFile()) {
  			return st::maxMediaSize;
  		} else if (_data->isVideoMessage()) {

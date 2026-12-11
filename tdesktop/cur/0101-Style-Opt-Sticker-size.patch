@@ -5,10 +5,10 @@ Subject: [PATCH] (Style)(Opt) Sticker size
 
 
 diff --git a/Telegram/SourceFiles/history/view/media/history_view_sticker.cpp b/Telegram/SourceFiles/history/view/media/history_view_sticker.cpp
-index 568dc6c351..00f27fbd72 100644
+index 0b9cdcdf21..2f94f71c11 100644
 --- a/Telegram/SourceFiles/history/view/media/history_view_sticker.cpp
 +++ b/Telegram/SourceFiles/history/view/media/history_view_sticker.cpp
-@@ -52,6 +52,7 @@ constexpr auto kMessageEffectMultiplier = 2;
+@@ -51,6 +51,7 @@ constexpr auto kMessageEffectMultiplier = 2;
  base::options::option<int> OptionStickerSize({
  	.id = "sticker-size",
  	.name = "Sticker size",

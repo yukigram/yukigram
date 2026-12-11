@@ -5,7 +5,7 @@ Subject: [PATCH] (Interface)(Opt) Prevent delete history
 
 
 diff --git a/Telegram/SourceFiles/boxes/moderate_messages_box.cpp b/Telegram/SourceFiles/boxes/moderate_messages_box.cpp
-index 21c125ed30..c2018eb32f 100644
+index 872b51caae..7faa8fccf3 100644
 --- a/Telegram/SourceFiles/boxes/moderate_messages_box.cpp
 +++ b/Telegram/SourceFiles/boxes/moderate_messages_box.cpp
 @@ -36,6 +36,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
@@ -16,7 +16,7 @@ index 21c125ed30..c2018eb32f 100644
  #include "lottie/lottie_icon.h"
  #include "main/main_session.h"
  #include "main/main_session_settings.h"
-@@ -47,6 +48,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
+@@ -46,6 +47,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
  #include "ui/layers/generic_box.h"
  #include "ui/text/text_lottie_custom_emoji.h"
  #include "ui/text/text_utilities.h"
@@ -24,7 +24,7 @@ index 21c125ed30..c2018eb32f 100644
  #include "ui/widgets/menu/menu_action.h"
  #include "ui/widgets/menu/menu_add_action_callback.h"
  #include "ui/widgets/menu/menu_add_action_callback_factory.h"
-@@ -1616,6 +1618,11 @@ void DeleteChatBox(
+@@ -1614,6 +1616,11 @@ void DeleteChatBox(
  		not_null<Ui::GenericBox*> box,
  		not_null<PeerData*> peer,
  		Fn<void(Fn<void()> leave)> leaveAsCreator) {
@@ -36,7 +36,7 @@ index 21c125ed30..c2018eb32f 100644
  	const auto container = box->verticalLayout();
  
  	const auto userpicPeer = peer->userpicPaintingPeer();
-@@ -1771,6 +1778,11 @@ void DeleteChatBox(
+@@ -1769,6 +1776,11 @@ void DeleteChatBox(
  void DeleteSublistBox(
  		not_null<Ui::GenericBox*> box,
  		not_null<Data::SavedSublist*> sublist) {
@@ -49,18 +49,18 @@ index 21c125ed30..c2018eb32f 100644
  
  	const auto weak = base::make_weak(sublist.get());
 diff --git a/Telegram/SourceFiles/boxes/peers/edit_peer_info_box.cpp b/Telegram/SourceFiles/boxes/peers/edit_peer_info_box.cpp
-index 3bdf1bfef3..829527f9b3 100644
+index e576f5ea10..de2347767a 100644
 --- a/Telegram/SourceFiles/boxes/peers/edit_peer_info_box.cpp
 +++ b/Telegram/SourceFiles/boxes/peers/edit_peer_info_box.cpp
-@@ -66,6 +66,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
+@@ -64,6 +64,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
+ #include "info/profile/info_profile_values.h"
  #include "info/info_memento.h"
  #include "lang/lang_hardcoded.h"
- #include "lang/lang_keys.h"
 +#include "yukigram/lang.h"
  #include "main/main_app_config.h"
  #include "main/main_session.h"
  #include "mtproto/sender.h"
-@@ -83,6 +84,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
+@@ -80,6 +81,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
  #include "ui/widgets/labels.h"
  #include "ui/wrap/padding_wrap.h"
  #include "ui/wrap/slide_wrap.h"
@@ -68,7 +68,7 @@ index 3bdf1bfef3..829527f9b3 100644
  #include "ui/wrap/vertical_blocks.h"
  #include "ui/wrap/vertical_layout.h"
  #include "ui/new_badges.h"
-@@ -3043,6 +3045,11 @@ void Controller::savePhoto() {
+@@ -3039,6 +3041,11 @@ void Controller::savePhoto() {
  }
  
  void Controller::deleteWithConfirmation() {
@@ -80,7 +80,7 @@ index 3bdf1bfef3..829527f9b3 100644
  	const auto text = (_isGroup
  		? tr::lng_sure_delete_group
  		: tr::lng_sure_delete_channel)(tr::now);
-@@ -3061,6 +3068,10 @@ void Controller::deleteWithConfirmation() {
+@@ -3057,6 +3064,10 @@ void Controller::deleteWithConfirmation() {
  void Controller::deletePeer() {
  	Expects(_peer->isChat() || _peer->isChannel());
  
@@ -92,7 +92,7 @@ index 3bdf1bfef3..829527f9b3 100644
  	const auto chat = peer->asChat();
  	const auto channel = peer->asChannel();
 diff --git a/Telegram/SourceFiles/window/window_peer_menu.cpp b/Telegram/SourceFiles/window/window_peer_menu.cpp
-index e8753f25a2..0ca521e105 100644
+index a3af1e4573..6c84de5a65 100644
 --- a/Telegram/SourceFiles/window/window_peer_menu.cpp
 +++ b/Telegram/SourceFiles/window/window_peer_menu.cpp
 @@ -16,6 +16,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
@@ -103,7 +103,7 @@ index e8753f25a2..0ca521e105 100644
  #include "base/qt/qt_key_modifiers.h"
  #include "base/call_delayed.h"
  #include "base/options.h"
-@@ -4328,6 +4329,10 @@ Fn<void()> ClearHistoryHandler(
+@@ -4327,6 +4328,10 @@ Fn<void()> ClearHistoryHandler(
  		not_null<PeerData*> peer) {
  	return [=] {
  		if (!controller->showFrozenError()) {

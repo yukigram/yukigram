@@ -7,10 +7,10 @@ This patch is adapted from 64Gram.
 Original author: c0re100 <corehusky@gmail.com>
 
 diff --git a/Telegram/SourceFiles/boxes/peers/edit_participants_box.cpp b/Telegram/SourceFiles/boxes/peers/edit_participants_box.cpp
-index 9f21966044..246d324aa9 100644
+index 22ccec5767..fdadc4b19c 100644
 --- a/Telegram/SourceFiles/boxes/peers/edit_participants_box.cpp
 +++ b/Telegram/SourceFiles/boxes/peers/edit_participants_box.cpp
-@@ -2090,6 +2090,9 @@ base::unique_qptr<Ui::PopupMenu> ParticipantsBoxController::rowContextMenu(
+@@ -2086,6 +2086,9 @@ base::unique_qptr<Ui::PopupMenu> ParticipantsBoxController::rowContextMenu(
  			(participant->isUser()
  				? &st::menuIconProfile
  				: &st::menuIconInfo));
@@ -21,10 +21,10 @@ index 9f21966044..246d324aa9 100644
  	if (user && SupportsMemberTags(_peer)) {
  		const auto isSelf = user->isSelf();
 diff --git a/Telegram/SourceFiles/history/history_inner_widget.cpp b/Telegram/SourceFiles/history/history_inner_widget.cpp
-index 35e5ddf4ea..4312b8c9d5 100644
+index 61cbafab1e..1ba70d964f 100644
 --- a/Telegram/SourceFiles/history/history_inner_widget.cpp
 +++ b/Telegram/SourceFiles/history/history_inner_widget.cpp
-@@ -3157,6 +3157,17 @@ void HistoryInner::showContextMenu(QContextMenuEvent *e, bool showFromTouch) {
+@@ -3155,6 +3155,17 @@ void HistoryInner::showContextMenu(QContextMenuEvent *e, bool showFromTouch) {
  				std::move(callback),
  				&st::menuIconStats);
  		}
@@ -43,10 +43,10 @@ index 35e5ddf4ea..4312b8c9d5 100644
  	const auto addPhotoActions = [&](not_null<PhotoData*> photo, HistoryItem *item) {
  		const auto media = photo->activeMediaView();
 diff --git a/Telegram/SourceFiles/history/view/history_view_context_menu.cpp b/Telegram/SourceFiles/history/view/history_view_context_menu.cpp
-index f9e661dd3e..c6c7568748 100644
+index 447c9231d0..bec6b4efb3 100644
 --- a/Telegram/SourceFiles/history/view/history_view_context_menu.cpp
 +++ b/Telegram/SourceFiles/history/view/history_view_context_menu.cpp
-@@ -638,6 +638,27 @@ void AddOfferAction(
+@@ -636,6 +636,27 @@ void AddOfferAction(
  	}), &st::menuIconTagSell);
  }
  
@@ -74,7 +74,7 @@ index f9e661dd3e..c6c7568748 100644
  bool AddSendNowSelectedAction(
  		not_null<Ui::PopupMenu*> menu,
  		const ContextMenuRequest &request,
-@@ -1402,6 +1423,7 @@ void AddMessageActions(
+@@ -1400,6 +1421,7 @@ void AddMessageActions(
  	AddPostLinkAction(menu, request, list);
  	AddForwardAction(menu, request, list);
  	AddOfferAction(menu, request, list);
@@ -83,7 +83,7 @@ index f9e661dd3e..c6c7568748 100644
  	AddDeleteAction(menu, request, list);
  	AddDownloadFilesAction(menu, request, list);
 diff --git a/Telegram/SourceFiles/window/window_session_controller.cpp b/Telegram/SourceFiles/window/window_session_controller.cpp
-index fbe878d97f..5938aa8132 100644
+index 011157bf06..1766588803 100644
 --- a/Telegram/SourceFiles/window/window_session_controller.cpp
 +++ b/Telegram/SourceFiles/window/window_session_controller.cpp
 @@ -1717,6 +1717,15 @@ void SessionNavigation::searchMessages(
@@ -103,10 +103,10 @@ index fbe878d97f..5938aa8132 100644
  -> base::weak_ptr<Ui::Toast::Instance> {
  	return uiShow()->showToast(std::move(config));
 diff --git a/Telegram/SourceFiles/window/window_session_controller.h b/Telegram/SourceFiles/window/window_session_controller.h
-index 90dba833fe..cde365a587 100644
+index c9b1efcacf..04adfb18cd 100644
 --- a/Telegram/SourceFiles/window/window_session_controller.h
 +++ b/Telegram/SourceFiles/window/window_session_controller.h
-@@ -315,6 +315,8 @@ public:
+@@ -321,6 +321,8 @@ public:
  		Dialogs::Key inChat,
  		PeerData *searchFrom = nullptr);
  

@@ -26,10 +26,10 @@ index b1b6a49aba..6c59d866f0 100644
  	const auto &serverConfig = _user->session().serverConfig();
  	const auto customParameters = call.vcustom_parameters()
 diff --git a/Telegram/SourceFiles/calls/group/calls_group_call.cpp b/Telegram/SourceFiles/calls/group/calls_group_call.cpp
-index 0f3c31dc98..80dea946fa 100644
+index 0fa877a373..3079e252af 100644
 --- a/Telegram/SourceFiles/calls/group/calls_group_call.cpp
 +++ b/Telegram/SourceFiles/calls/group/calls_group_call.cpp
-@@ -46,6 +46,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
+@@ -44,6 +44,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
  #include "webrtc/webrtc_create_adm.h"
  #include "webrtc/webrtc_environment.h"
  #include "webrtc/webrtc_video_track.h"
@@ -37,7 +37,7 @@ index 0f3c31dc98..80dea946fa 100644
  
  #include <macos/Sources/BroadcastAudio/BroadcastAudioCore.h>
  #include <tgcalls/group/GroupInstanceImpl.h>
-@@ -2959,6 +2960,7 @@ bool GroupCall::tryCreateController() {
+@@ -2957,6 +2958,7 @@ bool GroupCall::tryCreateController() {
  	}
  	const auto &settings = Core::App().settings();
  
@@ -45,7 +45,7 @@ index 0f3c31dc98..80dea946fa 100644
  	const auto weak = base::make_weak(&_instanceGuard);
  	const auto myLevel = std::make_shared<tgcalls::GroupLevelValue>();
  	const auto listenerAudio
-@@ -3022,6 +3024,10 @@ bool GroupCall::tryCreateController() {
+@@ -3020,6 +3022,10 @@ bool GroupCall::tryCreateController() {
  		.createAudioDeviceModule = Webrtc::AudioDeviceModuleCreator(
  			saveSetDeviceIdCallback),
  		.videoCapture = _cameraCapture,
@@ -56,7 +56,7 @@ index 0f3c31dc98..80dea946fa 100644
  		.videoContentType = tgcalls::VideoContentType::Generic,
  		.initialEnableNoiseSuppression
  			= settings.groupCallNoiseSuppression(),
-@@ -3078,6 +3084,7 @@ bool GroupCall::tryCreateScreencast() {
+@@ -3076,6 +3082,7 @@ bool GroupCall::tryCreateScreencast() {
  		return false;
  	}
  
@@ -64,7 +64,7 @@ index 0f3c31dc98..80dea946fa 100644
  	tgcalls::GroupInstanceDescriptor descriptor = {
  		.threads = tgcalls::StaticThreads::getThreads(),
  		.config = tgcalls::GroupConfig{
-@@ -3085,6 +3092,10 @@ bool GroupCall::tryCreateScreencast() {
+@@ -3083,6 +3090,10 @@ bool GroupCall::tryCreateScreencast() {
  		},
  		.createAudioDeviceModule = Webrtc::LoopbackAudioDeviceModuleCreator(),
  		.videoCapture = _screenCapture,
@@ -437,7 +437,7 @@ index 0000000000..d83f5ecd39
 +
 +#endif // TGCALLS_AUDIO_BITRATE_BAND_H
 diff --git a/Telegram/ThirdParty/tgcalls/tgcalls/group/GroupInstanceCustomImpl.cpp b/Telegram/ThirdParty/tgcalls/tgcalls/group/GroupInstanceCustomImpl.cpp
-index 2cdfb43e25..44fbf7992d 100644
+index 29d1c7e82d..f25d087008 100644
 --- a/Telegram/ThirdParty/tgcalls/tgcalls/group/GroupInstanceCustomImpl.cpp
 +++ b/Telegram/ThirdParty/tgcalls/tgcalls/group/GroupInstanceCustomImpl.cpp
 @@ -4,6 +4,7 @@
@@ -561,7 +561,7 @@ index 2cdfb43e25..44fbf7992d 100644
  #ifdef WEBRTC_IOS
      bool _disableAudioInput{false};
 diff --git a/Telegram/ThirdParty/tgcalls/tgcalls/group/GroupInstanceImpl.h b/Telegram/ThirdParty/tgcalls/tgcalls/group/GroupInstanceImpl.h
-index 1b811bf93a..0c4590d795 100644
+index b3b6ef56c6..c1d73f8033 100644
 --- a/Telegram/ThirdParty/tgcalls/tgcalls/group/GroupInstanceImpl.h
 +++ b/Telegram/ThirdParty/tgcalls/tgcalls/group/GroupInstanceImpl.h
 @@ -158,6 +158,7 @@ struct GroupInstanceDescriptor {
@@ -799,7 +799,7 @@ index 8f2e664098..2bce62e439 100644
      std::unique_ptr<PeerConnectionDelegateAdapter> _peerConnectionObserver;
      webrtc::scoped_refptr<webrtc::PeerConnectionInterface> _peerConnection;
 diff --git a/Telegram/cmake/lib_tgcalls.cmake b/Telegram/cmake/lib_tgcalls.cmake
-index 17be10a785..486868edfc 100644
+index 5db4bec54f..97a265e227 100644
 --- a/Telegram/cmake/lib_tgcalls.cmake
 +++ b/Telegram/cmake/lib_tgcalls.cmake
 @@ -20,6 +20,7 @@ PRIVATE

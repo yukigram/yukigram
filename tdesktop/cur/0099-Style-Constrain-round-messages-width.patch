@@ -5,10 +5,10 @@ Subject: [PATCH] (Style) Constrain round messages width
 
 
 diff --git a/Telegram/SourceFiles/history/view/media/history_view_gif.cpp b/Telegram/SourceFiles/history/view/media/history_view_gif.cpp
-index cf215be6ba..0a76a44c1b 100644
+index 235480ea17..f16b824669 100644
 --- a/Telegram/SourceFiles/history/view/media/history_view_gif.cpp
 +++ b/Telegram/SourceFiles/history/view/media/history_view_gif.cpp
-@@ -467,6 +467,7 @@ QSize Gif::countCurrentSize(int newWidth) {
+@@ -463,6 +463,7 @@ QSize Gif::countCurrentSize(int newWidth) {
  		auto forwarded = item->Get<HistoryMessageForwarded>();
  		RefreshEphemeralPlate(_parent, _ephemeral.text);
  		if (via || reply || forwarded || !_ephemeral.text.isEmpty()) {
@@ -16,7 +16,7 @@ index cf215be6ba..0a76a44c1b 100644
  			auto additional = additionalWidth(reply, via, forwarded);
  			newWidth += additional;
  			accumulate_min(newWidth, availableWidth);
-@@ -484,9 +485,14 @@ QSize Gif::countCurrentSize(int newWidth) {
+@@ -480,9 +481,14 @@ QSize Gif::countCurrentSize(int newWidth) {
  			const auto rectw = _ephemeral.onTop
  				? std::min(newWidth - st::msgReplyPadding.left(), additional)
  				: (newWidth - usew - st::msgReplyPadding.left());

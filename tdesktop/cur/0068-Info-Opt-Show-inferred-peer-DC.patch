@@ -5,7 +5,7 @@ Subject: [PATCH] (Info)(Opt) Show inferred peer DC
 
 
 diff --git a/Telegram/SourceFiles/info/profile/info_profile_actions.cpp b/Telegram/SourceFiles/info/profile/info_profile_actions.cpp
-index 62f7272902..ed8ae5a064 100644
+index 671b739cc6..3fa4aabed2 100644
 --- a/Telegram/SourceFiles/info/profile/info_profile_actions.cpp
 +++ b/Telegram/SourceFiles/info/profile/info_profile_actions.cpp
 @@ -48,6 +48,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
@@ -16,7 +16,7 @@ index 62f7272902..ed8ae5a064 100644
  #include "data/data_saved_sublist.h"
  #include "data/data_session.h"
  #include "data/data_user.h"
-@@ -109,7 +110,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
+@@ -108,7 +109,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
  #include "window/window_peer_menu_contact.h"
  #include "window/window_separate_id.h"
  #include "window/window_session_controller.h"
@@ -25,7 +25,7 @@ index 62f7272902..ed8ae5a064 100644
  #include "styles/style_boxes.h"
  #include "styles/style_channel_earn.h" // st::channelEarnCurrencyCommonMargins
  #include "styles/style_chat_helpers.h"
-@@ -1645,6 +1646,22 @@ BlockPart DetailsFiller::makeInfo() {
+@@ -1644,6 +1645,22 @@ BlockPart DetailsFiller::makeInfo() {
  			);
  		}
  	};
@@ -48,7 +48,7 @@ index 62f7272902..ed8ae5a064 100644
  	const auto setupJoinDate = [&] {
  		if (ShowChannelJoinedBelowAbout.value()) {
  			if (const auto channel = _peer->asChannel()) {
-@@ -1768,6 +1785,7 @@ BlockPart DetailsFiller::makeInfo() {
+@@ -1767,6 +1784,7 @@ BlockPart DetailsFiller::makeInfo() {
  		qrButton->setClickedCallback(showQr);
  
  		setupPeerId();
@@ -56,7 +56,7 @@ index 62f7272902..ed8ae5a064 100644
  
  		if (!user->isBot()) {
  			tracker.track(result->add(
-@@ -1889,6 +1907,7 @@ BlockPart DetailsFiller::makeInfo() {
+@@ -1888,6 +1906,7 @@ BlockPart DetailsFiller::makeInfo() {
  		}
  
  		setupPeerId();

@@ -40,10 +40,10 @@ index 0000000000..1bce51908a
 +extern const char kOptionSystemEmoji[];
 +}
 diff --git a/Telegram/lib_ui/ui/emoji_config.cpp b/Telegram/lib_ui/ui/emoji_config.cpp
-index 116a850dea..7be79a0661 100644
+index db90933a94..10cc16e3b8 100644
 --- a/Telegram/lib_ui/ui/emoji_config.cpp
 +++ b/Telegram/lib_ui/ui/emoji_config.cpp
-@@ -74,6 +74,7 @@ private:
+@@ -68,6 +68,7 @@ private:
  
  };
  
@@ -51,7 +51,7 @@ index 116a850dea..7be79a0661 100644
  auto SizeNormal = -1;
  auto SizeLarge = -1;
  auto SpritesCount = -1;
-@@ -795,7 +796,18 @@ const QPixmap &SinglePixmap(EmojiPtr emoji, int fontHeight) {
+@@ -775,7 +776,18 @@ const QPixmap &SinglePixmap(EmojiPtr emoji, int fontHeight) {
  	).first->second;
  }
  
@@ -67,6 +67,6 @@ index 116a850dea..7be79a0661 100644
 +		p.setFont(oldFont);
 +		return;
 +	}
- #ifdef Q_OS_MACOS
- 	const auto s = (style::Scale() == kScaleForTouchBar)
- 		? SizeLarge
+ 	if (size == SizeNormal) {
+ 		InstanceNormal->draw(p, emoji, x, y);
+ 	} else if (size == SizeLarge) {

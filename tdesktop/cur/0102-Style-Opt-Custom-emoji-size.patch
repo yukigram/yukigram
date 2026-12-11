@@ -6,7 +6,7 @@ Subject: [PATCH] (Style)(Opt) Custom emoji size
 WIP
 
 diff --git a/Telegram/SourceFiles/history/view/media/history_view_sticker.cpp b/Telegram/SourceFiles/history/view/media/history_view_sticker.cpp
-index 00f27fbd72..f064f210d0 100644
+index 2f94f71c11..e05495827c 100644
 --- a/Telegram/SourceFiles/history/view/media/history_view_sticker.cpp
 +++ b/Telegram/SourceFiles/history/view/media/history_view_sticker.cpp
 @@ -13,6 +13,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
@@ -17,7 +17,7 @@ index 00f27fbd72..f064f210d0 100644
  #include "data/data_document.h"
  #include "data/data_document_media.h"
  #include "data/data_file_click_handler.h"
-@@ -233,7 +234,7 @@ QSize Sticker::MessageEffectSize() {
+@@ -232,7 +233,7 @@ QSize Sticker::MessageEffectSize() {
  }
  
  QSize Sticker::EmojiSize() {

@@ -59,7 +59,7 @@ index 44bf714015..59cfabc0a0 100644
  		&& ((_peer->isBroadcast() && !_peer->asChannel()->canPostMessages())
  			|| (_peer->isGigagroup() && !Data::CanSendAnything(_peer))
 diff --git a/Telegram/SourceFiles/history/view/controls/history_view_bottom_controls.cpp b/Telegram/SourceFiles/history/view/controls/history_view_bottom_controls.cpp
-index a88d27e3c7..cc816012bb 100644
+index e94a982311..44f7459d5e 100644
 --- a/Telegram/SourceFiles/history/view/controls/history_view_bottom_controls.cpp
 +++ b/Telegram/SourceFiles/history/view/controls/history_view_bottom_controls.cpp
 @@ -24,6 +24,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
@@ -70,7 +70,7 @@ index a88d27e3c7..cc816012bb 100644
  #include "history/history.h"
  #include "history/history_item_helpers.h"
  #include "lang/lang_keys.h"
-@@ -567,6 +568,7 @@ bool BottomControls::isJoinChannel() const {
+@@ -565,6 +566,7 @@ bool BottomControls::isJoinChannel() const {
  		return false;
  	}
  	if (const auto channel = _peer->asChannel()) {
@@ -78,7 +78,7 @@ index a88d27e3c7..cc816012bb 100644
  		const auto canSend = !channel->isForum()
  			? Data::CanSendAnything(channel)
  			: (_topic && Data::CanSendAnything(_topic));
-@@ -586,6 +588,7 @@ bool BottomControls::isJoinGroup() const {
+@@ -584,6 +586,7 @@ bool BottomControls::isJoinGroup() const {
  	const auto canSend = !channel->isForum()
  		? Data::CanSendAnything(channel)
  		: (_topic && Data::CanSendAnything(_topic));
@@ -86,7 +86,7 @@ index a88d27e3c7..cc816012bb 100644
  	return !channel->amIn() && !canSend;
  }
  
-@@ -593,6 +596,7 @@ bool BottomControls::isMuteUnmute() const {
+@@ -591,6 +594,7 @@ bool BottomControls::isMuteUnmute() const {
  	if (_mode != BottomControlsMode::History) {
  		return false;
  	}
@@ -95,10 +95,10 @@ index a88d27e3c7..cc816012bb 100644
  		|| (_peer->isGigagroup() && !Data::CanSendAnything(_peer))
  		|| _peer->isRepliesChat()
 diff --git a/Telegram/SourceFiles/history/view/history_view_chat_section.cpp b/Telegram/SourceFiles/history/view/history_view_chat_section.cpp
-index 5241c6eb77..1ac816a81c 100644
+index c16ca2d308..a2dda1942f 100644
 --- a/Telegram/SourceFiles/history/view/history_view_chat_section.cpp
 +++ b/Telegram/SourceFiles/history/view/history_view_chat_section.cpp
-@@ -101,6 +101,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
+@@ -97,6 +97,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
  #include "main/main_session_settings.h"
  #include "media/player/media_player_instance.h"
  #include "menu/menu_timecode_action.h"
@@ -106,7 +106,7 @@ index 5241c6eb77..1ac816a81c 100644
  #include "settings/business/settings_quick_replies.h"
  #include "storage/localimageloader.h"
  #include "storage/storage_account.h"
-@@ -1632,6 +1633,8 @@ void ChatWidget::setupComposeControls() {
+@@ -1627,6 +1628,8 @@ void ChatWidget::setupComposeControls() {
  				? restriction
  				: topicRestriction
  				? std::move(topicRestriction)

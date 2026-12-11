@@ -40,10 +40,10 @@ index 967f8a5d84..701629ed5f 100644
  
  bool WhoReadExists(not_null<HistoryItem*> item) {
 diff --git a/Telegram/SourceFiles/data/data_peer_values.cpp b/Telegram/SourceFiles/data/data_peer_values.cpp
-index e89caaddf6..c62299ca2e 100644
+index 4191a31d0c..8fc179c123 100644
 --- a/Telegram/SourceFiles/data/data_peer_values.cpp
 +++ b/Telegram/SourceFiles/data/data_peer_values.cpp
-@@ -505,10 +505,10 @@ QString OnlineText(Data::LastseenStatus status, TimeId now) {
+@@ -503,10 +503,10 @@ QString OnlineText(Data::LastseenStatus status, TimeId now) {
  	const auto nowFull = base::unixtime::parse(now);
  	const auto locale = QLocale();
  	if (onlineFull.date() == nowFull.date()) {
@@ -56,7 +56,7 @@ index e89caaddf6..c62299ca2e 100644
  		return tr::lng_status_lastseen_yesterday(tr::now, lt_time, onlineTime);
  	}
  	const auto date = locale.toString(onlineFull.date(), QLocale::ShortFormat);
-@@ -533,14 +533,14 @@ QString OnlineTextFull(not_null<UserData*> user, TimeId now) {
+@@ -531,14 +531,14 @@ QString OnlineTextFull(not_null<UserData*> user, TimeId now) {
  	const auto nowFull = base::unixtime::parse(now);
  	const auto locale = QLocale();
  	if (onlineFull.date() == nowFull.date()) {
@@ -75,7 +75,7 @@ index e89caaddf6..c62299ca2e 100644
  }
  
 diff --git a/Telegram/SourceFiles/history/history_item.cpp b/Telegram/SourceFiles/history/history_item.cpp
-index 33007a3561..a8ec8a23a8 100644
+index e9c96835b9..80575f8ca7 100644
 --- a/Telegram/SourceFiles/history/history_item.cpp
 +++ b/Telegram/SourceFiles/history/history_item.cpp
 @@ -1555,7 +1555,7 @@ void HistoryItem::setCommentsItemId(FullMsgId id) {
@@ -87,7 +87,7 @@ index 33007a3561..a8ec8a23a8 100644
  	}
  	return QString();
  }
-@@ -9023,7 +9023,7 @@ PreparedServiceText HistoryItem::prepareCallScheduledText(
+@@ -9017,7 +9017,7 @@ PreparedServiceText HistoryItem::prepareCallScheduledText(
  	};
  	const auto time = QLocale().toString(
  		scheduled.time(),
@@ -110,10 +110,10 @@ index b031904979..42330bd0fd 100644
  	const auto size = time.size()
  		+ author.size()
 diff --git a/Telegram/SourceFiles/history/view/history_view_bottom_info.cpp b/Telegram/SourceFiles/history/view/history_view_bottom_info.cpp
-index 59c7740c15..2836044ae8 100644
+index 548898b003..7ab7bbae8b 100644
 --- a/Telegram/SourceFiles/history/view/history_view_bottom_info.cpp
 +++ b/Telegram/SourceFiles/history/view/history_view_bottom_info.cpp
-@@ -537,7 +537,7 @@ void BottomInfo::layoutDateText() {
+@@ -536,7 +536,7 @@ void BottomInfo::layoutDateText() {
  		: edited + ((_data.flags
  			& (Data::Flag::ForwardedDate | Data::Flag::FullDate))
  		? Ui::FormatDateTimeSavedFrom(_data.date)
@@ -123,10 +123,10 @@ index 59c7740c15..2836044ae8 100644
  	const auto afterAuthorWidth = st::msgDateFont->width(afterAuthor);
  	const auto authorWidth = st::msgDateFont->width(author);
 diff --git a/Telegram/SourceFiles/history/view/media/history_view_call.cpp b/Telegram/SourceFiles/history/view/media/history_view_call.cpp
-index d430644c7e..b1d21a4120 100644
+index 212ef7cce6..595ecf89fe 100644
 --- a/Telegram/SourceFiles/history/view/media/history_view_call.cpp
 +++ b/Telegram/SourceFiles/history/view/media/history_view_call.cpp
-@@ -52,7 +52,7 @@ Call::Call(
+@@ -50,7 +50,7 @@ Call::Call(
  	_text = Data::MediaCall::Text(item, _state, _conference, _video);
  	_status = QLocale().toString(
  		parent->dateTime().time(),
@@ -136,10 +136,10 @@ index d430644c7e..b1d21a4120 100644
  		_status = tr::lng_call_duration_info(
  			tr::now,
 diff --git a/Telegram/SourceFiles/info/polls/info_polls_results_inner_widget.cpp b/Telegram/SourceFiles/info/polls/info_polls_results_inner_widget.cpp
-index aa73edd652..15053dd3d5 100644
+index 92f95b8f98..0e0fe36963 100644
 --- a/Telegram/SourceFiles/info/polls/info_polls_results_inner_widget.cpp
 +++ b/Telegram/SourceFiles/info/polls/info_polls_results_inner_widget.cpp
-@@ -135,7 +135,7 @@ void VoterRow::computeTexts() {
+@@ -134,7 +134,7 @@ void VoterRow::computeTexts() {
  	const auto voteDate = parsed.date();
  	_timeText = QLocale().toString(
  		parsed.time(),

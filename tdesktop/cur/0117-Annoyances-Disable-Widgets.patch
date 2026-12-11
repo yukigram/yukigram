@@ -25,7 +25,7 @@ index 460345231d..f3bf67977c 100644
  		return std::nullopt;
  	}
 diff --git a/Telegram/SourceFiles/history/history_item.cpp b/Telegram/SourceFiles/history/history_item.cpp
-index a8ec8a23a8..c8e194a35a 100644
+index 80575f8ca7..79a8e29b24 100644
 --- a/Telegram/SourceFiles/history/history_item.cpp
 +++ b/Telegram/SourceFiles/history/history_item.cpp
 @@ -561,6 +561,7 @@ std::unique_ptr<Data::Media> HistoryItem::CreateMedia(
@@ -37,10 +37,10 @@ index a8ec8a23a8..c8e194a35a 100644
  			item,
  			Tgw::ParseWidgetFields(media));
 diff --git a/Telegram/SourceFiles/history/history_item_helpers.cpp b/Telegram/SourceFiles/history/history_item_helpers.cpp
-index 4dfee4111f..fa781105b9 100644
+index cff1b8913f..d5df4d0e60 100644
 --- a/Telegram/SourceFiles/history/history_item_helpers.cpp
 +++ b/Telegram/SourceFiles/history/history_item_helpers.cpp
-@@ -1157,6 +1157,7 @@ MediaCheckResult CheckMessageMedia(const MTPMessageMedia &media) {
+@@ -1156,6 +1156,7 @@ MediaCheckResult CheckMessageMedia(const MTPMessageMedia &media) {
  	}, [](const MTPDmessageMediaVideoStream &) {
  		return Result::Good;
  	}, [](const MTPDmessageMediaWidget &) {

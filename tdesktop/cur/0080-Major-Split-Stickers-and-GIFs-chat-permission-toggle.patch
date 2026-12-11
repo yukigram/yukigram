@@ -5,10 +5,10 @@ Subject: [PATCH] (Major) Split Stickers and GIFs chat permission toggle
 
 
 diff --git a/Telegram/Resources/langs/lang.strings b/Telegram/Resources/langs/lang.strings
-index 45f6544b38..5d83500bc0 100644
+index 7f572cec86..ea6b3c2fe7 100644
 --- a/Telegram/Resources/langs/lang.strings
 +++ b/Telegram/Resources/langs/lang.strings
-@@ -7439,6 +7439,10 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
+@@ -7444,6 +7444,10 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
  "lng_admin_log_banned_send_voice_messages" = "Send voice messages";
  "lng_admin_log_banned_send_video_messages" = "Send video messages";
  "lng_admin_log_banned_send_stickers" = "Send stickers & GIFs";
@@ -20,18 +20,18 @@ index 45f6544b38..5d83500bc0 100644
  "lng_admin_log_banned_send_polls" = "Send polls";
  "lng_admin_log_banned_send_reactions" = "Send reactions";
 diff --git a/Telegram/SourceFiles/boxes/peers/edit_peer_permissions_box.cpp b/Telegram/SourceFiles/boxes/peers/edit_peer_permissions_box.cpp
-index 080b811242..29f8982712 100644
+index 4d59aab550..31fd6ca200 100644
 --- a/Telegram/SourceFiles/boxes/peers/edit_peer_permissions_box.cpp
 +++ b/Telegram/SourceFiles/boxes/peers/edit_peer_permissions_box.cpp
-@@ -21,6 +21,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
- #include "info/profile/info_profile_icon.h"
+@@ -20,6 +20,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
+ #include "history/admin_log/history_admin_log_filter.h"
  #include "info/profile/info_profile_values.h"
  #include "lang/lang_keys.h"
 +#include "yukigram/lang.h"
  #include "main/main_session.h"
  #include "mtproto/mtproto_config.h" // megagroupSizeMax
  #include "settings/settings_common.h"
-@@ -88,10 +89,10 @@ constexpr auto kDefaultChargeStars = 10;
+@@ -87,10 +88,10 @@ constexpr auto kDefaultChargeStars = 10;
  		{ Flag::SendMusic, tr::lng_rights_chat_music(tr::now) },
  		{ Flag::SendVoiceMessages, tr::lng_rights_chat_voice_messages(tr::now) },
  		{ Flag::SendFiles, tr::lng_rights_chat_files(tr::now) },
@@ -46,7 +46,7 @@ index 080b811242..29f8982712 100644
  		{ Flag::EmbedLinks, tr::lng_rights_chat_send_links(tr::now) },
  		{ Flag::SendPolls, tr::lng_rights_chat_send_polls(tr::now) },
  		{ Flag::SendReactions, tr::lng_rights_chat_send_reactions(tr::now) },
-@@ -305,18 +306,6 @@ auto Dependencies(ChatRestrictions)
+@@ -304,18 +305,6 @@ auto Dependencies(ChatRestrictions)
  	using Flag = ChatRestriction;
  
  	return {
@@ -65,7 +65,7 @@ index 080b811242..29f8982712 100644
  		// embed_links -> send_plain
  		{ Flag::EmbedLinks, Flag::SendOther },
  
-@@ -1527,14 +1516,6 @@ ChatAdminRights DisabledByDefaultRestrictions(not_null<PeerData*> peer) {
+@@ -1526,14 +1515,6 @@ ChatAdminRights DisabledByDefaultRestrictions(not_null<PeerData*> peer) {
  ChatRestrictions FixDependentRestrictions(ChatRestrictions restrictions) {
  	const auto &dependencies = Dependencies(restrictions);
  
@@ -113,18 +113,18 @@ index 7d691585c4..00b1ef4ca7 100644
  	if (error) {
  		Data::ShowSendErrorToast(controller(), _peer, error);
 diff --git a/Telegram/SourceFiles/history/view/history_view_chat_section.cpp b/Telegram/SourceFiles/history/view/history_view_chat_section.cpp
-index c6e2b3142a..5241c6eb77 100644
+index 234b934bb1..c16ca2d308 100644
 --- a/Telegram/SourceFiles/history/view/history_view_chat_section.cpp
 +++ b/Telegram/SourceFiles/history/view/history_view_chat_section.cpp
-@@ -40,6 +40,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
+@@ -37,6 +37,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
+ #include "data/data_changes.h"
  #include "data/data_channel.h"
- #include "data/data_chat.h"
  #include "data/data_compose_stash.h"
 +#include "data/data_document.h"
  #include "data/data_drafts.h"
  #include "data/data_forum.h"
  #include "data/data_forum_topic.h"
-@@ -3367,7 +3368,7 @@ bool ChatWidget::sendExistingDocument(
+@@ -3362,7 +3363,7 @@ bool ChatWidget::sendExistingDocument(
  	const auto ephemeralReply = session().ephemeralMessages()
  		.isEphemeralBotReply(messageToSend.action.replyTo.messageId);
  	const auto error = !ephemeralReply
@@ -134,10 +134,10 @@ index c6e2b3142a..5241c6eb77 100644
  	if (error) {
  		Data::ShowSendErrorToast(controller(), _peer, error);
 diff --git a/Telegram/SourceFiles/history/view/history_view_scheduled_section.cpp b/Telegram/SourceFiles/history/view/history_view_scheduled_section.cpp
-index 8bdd304dde..980165d62a 100644
+index 7f633a82a4..e8f7976450 100644
 --- a/Telegram/SourceFiles/history/view/history_view_scheduled_section.cpp
 +++ b/Telegram/SourceFiles/history/view/history_view_scheduled_section.cpp
-@@ -961,7 +961,7 @@ bool ScheduledWidget::sendExistingDocument(
+@@ -958,7 +958,7 @@ bool ScheduledWidget::sendExistingDocument(
  		Api::MessageToSend messageToSend) {
  	const auto error = Data::RestrictionError(
  		_history->peer,

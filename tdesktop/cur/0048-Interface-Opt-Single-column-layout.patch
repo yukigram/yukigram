@@ -5,10 +5,10 @@ Subject: [PATCH] (Interface)(Opt) Single-column layout
 
 
 diff --git a/Telegram/SourceFiles/mainwidget.cpp b/Telegram/SourceFiles/mainwidget.cpp
-index 675efc8b3c..f1d1eeb606 100644
+index 0e98ce0258..ff3c203b06 100644
 --- a/Telegram/SourceFiles/mainwidget.cpp
 +++ b/Telegram/SourceFiles/mainwidget.cpp
-@@ -45,6 +45,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
+@@ -43,6 +43,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
  #include "data/data_session.h"
  #include "data/data_user.h"
  #include "data/data_web_page.h"
@@ -16,7 +16,7 @@ index 675efc8b3c..f1d1eeb606 100644
  #include "dialogs/dialogs_widget.h"
  #include "export/view/export_view_panel_controller.h"
  #include "export/view/export_view_top_bar.h"
-@@ -380,6 +381,7 @@ MainWidget::MainWidget(
+@@ -369,6 +370,7 @@ MainWidget::MainWidget(
  		});
  	};
  	rpl::merge(
@@ -24,7 +24,7 @@ index 675efc8b3c..f1d1eeb606 100644
  		_controller->columns().dialogsWithChatWidthRatioChanges(
  		) | filter(true) | rpl::to_empty,
  		_controller->columns().dialogsNoChatWidthRatioChanges(
-@@ -3407,7 +3409,7 @@ void MainWidget::updateWindowAdaptiveLayout() {
+@@ -3396,7 +3398,7 @@ void MainWidget::updateWindowAdaptiveLayout() {
  
  	// Check if we are in a single-column layout in a wide enough window
  	// for the normal layout. If so, switch to the normal layout.
@@ -34,7 +34,7 @@ index 675efc8b3c..f1d1eeb606 100644
  		//if (session().settings().tabbedSelectorSectionEnabled()
  		//	&& chatWidth >= _history->minimalWidthForTabbedSelectorSection()) {
 diff --git a/Telegram/SourceFiles/window/window_adaptive.cpp b/Telegram/SourceFiles/window/window_adaptive.cpp
-index 42d9daddec..9193e7ac6c 100644
+index 1dd8f593a4..b92b950447 100644
 --- a/Telegram/SourceFiles/window/window_adaptive.cpp
 +++ b/Telegram/SourceFiles/window/window_adaptive.cpp
 @@ -7,6 +7,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
@@ -44,9 +44,9 @@ index 42d9daddec..9193e7ac6c 100644
 +#include "yukigram/settings/force_mobile_layout.h"
  #include "core/application.h"
  #include "core/core_settings.h"
- #include "data/data_media_types.h"
+ 
 diff --git a/Telegram/SourceFiles/window/window_session_controller.cpp b/Telegram/SourceFiles/window/window_session_controller.cpp
-index 096d0fb352..fbe878d97f 100644
+index 60f68a2dfc..011157bf06 100644
 --- a/Telegram/SourceFiles/window/window_session_controller.cpp
 +++ b/Telegram/SourceFiles/window/window_session_controller.cpp
 @@ -43,6 +43,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL

@@ -6,10 +6,10 @@ Subject: [PATCH] (Yukigram) Settings page
 Co-Authored-By: Lunya <241520024+lunya-miaou@users.noreply.github.com>
 
 diff --git a/Telegram/CMakeLists.txt b/Telegram/CMakeLists.txt
-index 99cded2272..bb2f3edaa1 100644
+index 9b5151ef11..49a8f8ab10 100644
 --- a/Telegram/CMakeLists.txt
 +++ b/Telegram/CMakeLists.txt
-@@ -2270,6 +2270,8 @@ PRIVATE
+@@ -2259,6 +2259,8 @@ PRIVATE
      settings/sections/settings_stickers.h
      settings/sections/settings_websites.cpp
      settings/sections/settings_websites.h
@@ -19,7 +19,7 @@ index 99cded2272..bb2f3edaa1 100644
      speech/speech_catalog.h
      speech/speech_model_rules.cpp
 diff --git a/Telegram/Resources/langs/lang.strings b/Telegram/Resources/langs/lang.strings
-index 8250f2c027..45f6544b38 100644
+index b84f14002c..7f572cec86 100644
 --- a/Telegram/Resources/langs/lang.strings
 +++ b/Telegram/Resources/langs/lang.strings
 @@ -900,6 +900,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL

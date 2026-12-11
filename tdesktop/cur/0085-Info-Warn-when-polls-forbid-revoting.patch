@@ -5,10 +5,10 @@ Subject: [PATCH] (Info) Warn when polls forbid revoting
 
 
 diff --git a/Telegram/SourceFiles/history/view/media/history_view_poll.cpp b/Telegram/SourceFiles/history/view/media/history_view_poll.cpp
-index 01fae69106..58f45a74e8 100644
+index bb8807d34a..8a26988469 100644
 --- a/Telegram/SourceFiles/history/view/media/history_view_poll.cpp
 +++ b/Telegram/SourceFiles/history/view/media/history_view_poll.cpp
-@@ -45,11 +45,13 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
+@@ -44,11 +44,13 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
  #include "history/history_item.h"
  #include "history/history_item_components.h"
  #include "lang/lang_keys.h"
@@ -22,7 +22,7 @@ index 01fae69106..58f45a74e8 100644
  #include "ui/chat/chat_style.h"
  #include "ui/chat/chat_style.h"
  #include "ui/chat/chat_theme.h"
-@@ -2573,8 +2575,11 @@ void Poll::updateTexts() {
+@@ -2570,8 +2572,11 @@ void Poll::updateTexts() {
  	if (_flags != _poll->flags() || _headerPart->_subtitle.isEmpty()) {
  		using Flag = PollData::Flag;
  		_flags = _poll->flags();
@@ -36,7 +36,7 @@ index 01fae69106..58f45a74e8 100644
  			((_flags & Flag::Closed)
  				? tr::lng_polls_closed(tr::now)
  				: (_flags & Flag::Quiz)
-@@ -2583,7 +2588,7 @@ void Poll::updateTexts() {
+@@ -2580,7 +2585,7 @@ void Poll::updateTexts() {
  					: tr::lng_polls_anonymous_quiz(tr::now))
  				: ((_flags & Flag::PublicVotes)
  					? tr::lng_polls_public(tr::now)
@@ -45,7 +45,7 @@ index 01fae69106..58f45a74e8 100644
  	}
  	if (_footerPart->_adminBackVoteLabel.isEmpty()) {
  		_footerPart->_adminBackVoteLabel.setMarkedText(
-@@ -3215,17 +3220,39 @@ ClickHandlerPtr Poll::Options::createAnswerClickHandler(
+@@ -3212,17 +3217,39 @@ ClickHandlerPtr Poll::Options::createAnswerClickHandler(
  			}
  		}));
  	} else {

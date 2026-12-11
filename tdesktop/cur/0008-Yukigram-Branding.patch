@@ -49,10 +49,10 @@ index 5d97cf59a2..18865cbd11 100644
  }
 -
 diff --git a/Telegram/SourceFiles/core/update_checker.cpp b/Telegram/SourceFiles/core/update_checker.cpp
-index 1c6c0d7e44..7aa3f03c8c 100644
+index 8ac7abfa7a..7f84ad53d8 100644
 --- a/Telegram/SourceFiles/core/update_checker.cpp
 +++ b/Telegram/SourceFiles/core/update_checker.cpp
-@@ -2347,6 +2347,7 @@ ReadyUpdateInstall prepareReadyUpdate() {
+@@ -2370,6 +2370,7 @@ ReadyUpdateInstall prepareReadyUpdate() {
  void UpdateApplication() {
  	if (UpdaterDisabled()) {
  		const auto url = [&] {
@@ -61,7 +61,7 @@ index 1c6c0d7e44..7aa3f03c8c 100644
  			return "https://www.microsoft.com/en-us/store/p/telegram-desktop/9nztwsqntd0s";
  #elif defined OS_MAC_STORE // OS_WIN_STORE
 diff --git a/Telegram/SourceFiles/history/history_item_helpers.cpp b/Telegram/SourceFiles/history/history_item_helpers.cpp
-index 17613579a0..4dfee4111f 100644
+index d82606f65e..cff1b8913f 100644
 --- a/Telegram/SourceFiles/history/history_item_helpers.cpp
 +++ b/Telegram/SourceFiles/history/history_item_helpers.cpp
 @@ -40,6 +40,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
@@ -72,7 +72,7 @@ index 17613579a0..4dfee4111f 100644
  #include "main/main_account.h"
  #include "main/main_app_config.h"
  #include "main/main_domain.h"
-@@ -1455,10 +1456,7 @@ bool CanHoldItemNotification(not_null<const HistoryItem*> item) {
+@@ -1454,10 +1455,7 @@ bool CanHoldItemNotification(not_null<const HistoryItem*> item) {
  }
  
  [[nodiscard]] TextWithEntities UnsupportedMessageText() {
@@ -85,18 +85,18 @@ index 17613579a0..4dfee4111f 100644
  	result.entities.push_front(
  		EntityInText(EntityType::Italic, 0, result.text.size()));
 diff --git a/Telegram/SourceFiles/intro/intro_start.cpp b/Telegram/SourceFiles/intro/intro_start.cpp
-index 2cd4df3afc..a9c687509d 100644
+index e1602586bb..aaf7d526fc 100644
 --- a/Telegram/SourceFiles/intro/intro_start.cpp
 +++ b/Telegram/SourceFiles/intro/intro_start.cpp
-@@ -10,6 +10,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
- #include "intro/intro_phone.h"
+@@ -9,6 +9,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
+ 
  #include "intro/intro_qr.h"
  #include "lang/lang_keys.h"
 +#include "yukigram/lang.h"
  #include "main/main_account.h"
  #include "main/main_app_config.h"
- #include "ui/widgets/buttons.h"
-@@ -25,7 +26,7 @@ StartWidget::StartWidget(
+ 
+@@ -22,7 +23,7 @@ StartWidget::StartWidget(
  : Step(parent, account, data, true) {
  	setMouseTracking(true);
  	setTitleText(rpl::single(u"Yukigram"_q));

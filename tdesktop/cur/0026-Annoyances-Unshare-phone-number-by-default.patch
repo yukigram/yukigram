@@ -5,10 +5,10 @@ Subject: [PATCH] (Annoyances) Unshare phone number by default
 
 
 diff --git a/Telegram/SourceFiles/boxes/peers/edit_contact_box.cpp b/Telegram/SourceFiles/boxes/peers/edit_contact_box.cpp
-index c02dd84ff8..89d84f1fff 100644
+index e175356211..9790b13141 100644
 --- a/Telegram/SourceFiles/boxes/peers/edit_contact_box.cpp
 +++ b/Telegram/SourceFiles/boxes/peers/edit_contact_box.cpp
-@@ -789,7 +789,7 @@ void Controller::setupSharePhoneNumber() {
+@@ -786,7 +786,7 @@ void Controller::setupSharePhoneNumber() {
  		object_ptr<Ui::Checkbox>(
  			_box,
  			tr::lng_contact_share_phone(tr::now),

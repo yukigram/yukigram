@@ -7,10 +7,10 @@ This patch is adapted from 64Gram.
 Original author: c0re100 <corehusky@gmail.com>
 
 diff --git a/Telegram/SourceFiles/window/window_peer_menu.cpp b/Telegram/SourceFiles/window/window_peer_menu.cpp
-index 285cc9d1cb..c09ef4b20f 100644
+index e69d2e5b03..3322dba500 100644
 --- a/Telegram/SourceFiles/window/window_peer_menu.cpp
 +++ b/Telegram/SourceFiles/window/window_peer_menu.cpp
-@@ -92,6 +92,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
+@@ -91,6 +91,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
  #include "inline_bots/bot_attach_web_view.h" // InlineBots::PeerType.
  #include "iv/editor/iv_editor_session.h"
  #include "lang/lang_keys.h"
@@ -18,7 +18,7 @@ index 285cc9d1cb..c09ef4b20f 100644
  #include "lottie/lottie_icon.h"
  #include "main/main_app_config.h"
  #include "main/main_session.h"
-@@ -337,6 +338,7 @@ private:
+@@ -336,6 +337,7 @@ private:
  	void addBlockUser();
  	void addBanFromChannel();
  	void addViewDiscussion();
@@ -26,7 +26,7 @@ index 285cc9d1cb..c09ef4b20f 100644
  	void addDirectMessages();
  	void addToggleTopicClosed();
  	void addExportChat();
-@@ -1090,6 +1092,20 @@ void Filler::addViewDiscussion() {
+@@ -1089,6 +1091,20 @@ void Filler::addViewDiscussion() {
  	}, &st::menuIconDiscussion);
  }
  
@@ -47,7 +47,7 @@ index 285cc9d1cb..c09ef4b20f 100644
  void Filler::addDirectMessages() {
  	const auto channel = _peer->asBroadcast();
  	if (!channel) {
-@@ -2002,6 +2018,7 @@ void Filler::fillHistoryActions() {
+@@ -2001,6 +2017,7 @@ void Filler::fillHistoryActions() {
  	addViewAsTopics();
  	addManageChat();
  	addViewStatistics();

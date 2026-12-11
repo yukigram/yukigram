@@ -27,10 +27,10 @@ index 00b1ef4ca7..44bf714015 100644
  			|| _editMsgId
  			|| _replyTo) {
 diff --git a/Telegram/SourceFiles/history/view/controls/history_view_compose_controls.cpp b/Telegram/SourceFiles/history/view/controls/history_view_compose_controls.cpp
-index 7fb10797e3..fd4e9c91d1 100644
+index 651f8171f6..659830c0d6 100644
 --- a/Telegram/SourceFiles/history/view/controls/history_view_compose_controls.cpp
 +++ b/Telegram/SourceFiles/history/view/controls/history_view_compose_controls.cpp
-@@ -114,6 +114,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
+@@ -112,6 +112,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
  #include "storage/storage_account.h"
  #include "support/support_common.h"
  #include "support/support_helper.h"
@@ -38,7 +38,7 @@ index 7fb10797e3..fd4e9c91d1 100644
  #include "ui/boxes/confirm_box.h"
  #include "ui/chat/choose_send_as.h"
  #include "ui/controls/compose_ai_button_factory.h"
-@@ -3300,7 +3301,7 @@ void ComposeControls::initKeyHandler() {
+@@ -3297,7 +3298,7 @@ void ComposeControls::initKeyHandler() {
  			}
  			return;
  		}
@@ -48,10 +48,10 @@ index 7fb10797e3..fd4e9c91d1 100644
  				&& _field->empty()
  				&& !replyingToMessage().replying()) {
 diff --git a/Telegram/SourceFiles/history/view/history_view_list_widget.cpp b/Telegram/SourceFiles/history/view/history_view_list_widget.cpp
-index 0881755607..cde3b4046a 100644
+index f1a960bae2..c86e0773e6 100644
 --- a/Telegram/SourceFiles/history/view/history_view_list_widget.cpp
 +++ b/Telegram/SourceFiles/history/view/history_view_list_widget.cpp
-@@ -42,6 +42,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
+@@ -41,6 +41,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
  #include "data/data_session.h"
  #include "data/data_user.h"
  #include "dialogs/ui/dialogs_video_userpic.h"
@@ -59,7 +59,7 @@ index 0881755607..cde3b4046a 100644
  #include "history/view/media/history_view_gram_transfer.h"
  #include "history/view/media/history_view_media.h"
  #include "history/view/media/history_view_sticker.h"
-@@ -6646,6 +6647,7 @@ void ListWidget::editMessageRequestNotify(FullMsgId item) const {
+@@ -6643,6 +6644,7 @@ void ListWidget::editMessageRequestNotify(FullMsgId item) const {
  }
  
  bool ListWidget::lastMessageEditRequestNotify() const {

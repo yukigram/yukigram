@@ -18,10 +18,10 @@ index bc1525c73b..21158db0b1 100644
  	return false;
  }
 diff --git a/Telegram/SourceFiles/history/view/controls/history_view_bottom_controls.cpp b/Telegram/SourceFiles/history/view/controls/history_view_bottom_controls.cpp
-index a3bdc0fb1d..a88d27e3c7 100644
+index f6400a9f83..e94a982311 100644
 --- a/Telegram/SourceFiles/history/view/controls/history_view_bottom_controls.cpp
 +++ b/Telegram/SourceFiles/history/view/controls/history_view_bottom_controls.cpp
-@@ -567,7 +567,10 @@ bool BottomControls::isJoinChannel() const {
+@@ -565,7 +565,10 @@ bool BottomControls::isJoinChannel() const {
  		return false;
  	}
  	if (const auto channel = _peer->asChannel()) {

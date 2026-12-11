@@ -5,10 +5,10 @@ Subject: [PATCH] (Yukigram) AppId
 
 
 diff --git a/Telegram/CMakeLists.txt b/Telegram/CMakeLists.txt
-index aa9b50d189..f94f60a0d5 100644
+index 9f50f452e2..0522da105f 100644
 --- a/Telegram/CMakeLists.txt
 +++ b/Telegram/CMakeLists.txt
-@@ -2963,6 +2963,21 @@ PRIVATE
+@@ -2952,6 +2952,21 @@ PRIVATE
  file(GLOB_RECURSE yuki_src CONFIGURE_DEPENDS "${src_loc}/yukigram/*.cpp" "${src_loc}/yukigram/*.h")
  target_sources(Telegram PRIVATE ${yuki_src})
  
@@ -30,7 +30,7 @@ index aa9b50d189..f94f60a0d5 100644
  if (APPLE)
      nice_target_sources(Telegram ${src_loc}
      PRIVATE
-@@ -3194,7 +3209,7 @@ else()
+@@ -3183,7 +3198,7 @@ else()
          set(bundle_identifier "com.tdesktop.Telegram")
      endif()
      set(bundle_entitlements "Telegram.entitlements")
@@ -39,7 +39,7 @@ index aa9b50d189..f94f60a0d5 100644
  endif()
  
  if (CMAKE_GENERATOR STREQUAL Xcode)
-@@ -3251,7 +3266,7 @@ get_property(is_multi_config GLOBAL PROPERTY GENERATOR_IS_MULTI_CONFIG)
+@@ -3240,7 +3255,7 @@ get_property(is_multi_config GLOBAL PROPERTY GENERATOR_IS_MULTI_CONFIG)
  if (APPLE
      OR is_multi_config
      OR NOT CMAKE_EXECUTABLE_SUFFIX STREQUAL ""
@@ -48,7 +48,7 @@ index aa9b50d189..f94f60a0d5 100644
      set(output_folder ${CMAKE_BINARY_DIR})
  else()
      set(output_folder ${CMAKE_BINARY_DIR}/bin)
-@@ -3475,30 +3490,37 @@ elseif (build_winstore)
+@@ -3464,30 +3479,37 @@ elseif (build_winstore)
      )
  endif()
  
@@ -132,18 +132,18 @@ index 0000000000..9efde8c043
 +  </qresource>
 +</RCC>
 diff --git a/Telegram/SourceFiles/core/launcher.cpp b/Telegram/SourceFiles/core/launcher.cpp
-index c58f229d06..0cdcf3dd48 100644
+index 2371e42010..22a439e56e 100644
 --- a/Telegram/SourceFiles/core/launcher.cpp
 +++ b/Telegram/SourceFiles/core/launcher.cpp
-@@ -19,6 +19,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
+@@ -18,6 +18,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
+ #include "core/sandbox.h"
  #include "core/version.h"
  #include "base/concurrent_timer.h"
- #include "base/options.h"
 +#include "yukigram/appid.h"
  
  #include <QtCore/QLoggingCategory>
  #include <QtCore/QStandardPaths>
-@@ -341,7 +342,7 @@ void Launcher::init() {
+@@ -340,7 +341,7 @@ void Launcher::init() {
  	prepareSettings();
  	initQtMessageLogging();
  

@@ -5,10 +5,10 @@ Subject: [PATCH] (Annoyances) Remove copy restrictions
 
 
 diff --git a/Telegram/SourceFiles/history/history_inner_widget.cpp b/Telegram/SourceFiles/history/history_inner_widget.cpp
-index 7d2ccd4605..8fb60390cd 100644
+index 41d2e2e1ac..8573ccdb1d 100644
 --- a/Telegram/SourceFiles/history/history_inner_widget.cpp
 +++ b/Telegram/SourceFiles/history/history_inner_widget.cpp
-@@ -4016,12 +4016,12 @@ void HistoryInner::showContextMenu(QContextMenuEvent *e, bool showFromTouch) {
+@@ -4014,12 +4014,12 @@ void HistoryInner::showContextMenu(QContextMenuEvent *e, bool showFromTouch) {
  }
  
  bool HistoryInner::hasCopyRestriction(HistoryItem *item) const {
@@ -23,7 +23,7 @@ index 7d2ccd4605..8fb60390cd 100644
  }
  
  bool HistoryInner::showCopyRestriction(HistoryItem *item) {
-@@ -4049,6 +4049,7 @@ bool HistoryInner::showCopyMediaRestriction(not_null<HistoryItem*> item) {
+@@ -4047,6 +4047,7 @@ bool HistoryInner::showCopyMediaRestriction(not_null<HistoryItem*> item) {
  }
  
  bool HistoryInner::hasCopyRestrictionForSelected() const {
@@ -32,10 +32,10 @@ index 7d2ccd4605..8fb60390cd 100644
  		return true;
  	}
 diff --git a/Telegram/SourceFiles/history/view/history_view_list_widget.cpp b/Telegram/SourceFiles/history/view/history_view_list_widget.cpp
-index 9f7c52cf20..3eeb064f53 100644
+index 623573e9b9..32f8d6cc8b 100644
 --- a/Telegram/SourceFiles/history/view/history_view_list_widget.cpp
 +++ b/Telegram/SourceFiles/history/view/history_view_list_widget.cpp
-@@ -2448,13 +2448,11 @@ bool ListWidget::isEmpty() const {
+@@ -2445,13 +2445,11 @@ bool ListWidget::isEmpty() const {
  }
  
  bool ListWidget::hasCopyRestriction(HistoryItem *item) const {
@@ -51,7 +51,7 @@ index 9f7c52cf20..3eeb064f53 100644
  }
  
  bool ListWidget::showCopyRestriction(HistoryItem *item) {
-@@ -2465,7 +2463,7 @@ bool ListWidget::showCopyRestriction(HistoryItem *item) {
+@@ -2462,7 +2460,7 @@ bool ListWidget::showCopyRestriction(HistoryItem *item) {
  
  bool ListWidget::showCopyMediaRestriction(not_null<HistoryItem*> item) {
  	const auto type = _delegate->listCopyMediaRestrictionType(item);
@@ -60,7 +60,7 @@ index 9f7c52cf20..3eeb064f53 100644
  		return false;
  	}
  	_delegate->listUiShow()->showToast((type == CopyRestrictionType::Channel)
-@@ -2477,6 +2475,7 @@ bool ListWidget::showCopyMediaRestriction(not_null<HistoryItem*> item) {
+@@ -2474,6 +2472,7 @@ bool ListWidget::showCopyMediaRestriction(not_null<HistoryItem*> item) {
  }
  
  bool ListWidget::hasCopyRestrictionForSelected() const {
@@ -68,7 +68,7 @@ index 9f7c52cf20..3eeb064f53 100644
  	if (hasCopyRestriction()) {
  		return true;
  	}
-@@ -2512,9 +2511,7 @@ bool ListWidget::showCopyRestrictionForSelected() {
+@@ -2509,9 +2508,7 @@ bool ListWidget::showCopyRestrictionForSelected() {
  }
  
  bool ListWidget::hasSelectRestriction() const {
@@ -79,7 +79,7 @@ index 9f7c52cf20..3eeb064f53 100644
  }
  
  Element *ListWidget::lookupItemByY(int y) const {
-@@ -7542,6 +7539,7 @@ void ConfirmSendNowSelectedItems(not_null<ListWidget*> widget) {
+@@ -7539,6 +7536,7 @@ void ConfirmSendNowSelectedItems(not_null<ListWidget*> widget) {
  CopyRestrictionType CopyRestrictionTypeFor(
  		not_null<PeerData*> peer,
  		HistoryItem *item) {
@@ -87,7 +87,7 @@ index 9f7c52cf20..3eeb064f53 100644
  	return (peer->allowsForwarding() && (!item || !item->forbidsForward()))
  		? CopyRestrictionType::None
  		: peer->isUser()
-@@ -7554,6 +7552,7 @@ CopyRestrictionType CopyRestrictionTypeFor(
+@@ -7551,6 +7549,7 @@ CopyRestrictionType CopyRestrictionTypeFor(
  CopyRestrictionType CopyMediaRestrictionTypeFor(
  		not_null<PeerData*> peer,
  		not_null<HistoryItem*> item) {
@@ -96,10 +96,10 @@ index 9f7c52cf20..3eeb064f53 100644
  		; all != CopyRestrictionType::None) {
  		return all;
 diff --git a/Telegram/SourceFiles/media/view/media_view_overlay_widget.cpp b/Telegram/SourceFiles/media/view/media_view_overlay_widget.cpp
-index 77075ec711..d9b7bacb30 100644
+index d768ae3c06..893e660913 100644
 --- a/Telegram/SourceFiles/media/view/media_view_overlay_widget.cpp
 +++ b/Telegram/SourceFiles/media/view/media_view_overlay_widget.cpp
-@@ -1489,6 +1489,7 @@ QSize OverlayWidget::flipSizeByRotation(QSize size) const {
+@@ -1473,6 +1473,7 @@ QSize OverlayWidget::flipSizeByRotation(QSize size) const {
  }
  
  bool OverlayWidget::hasCopyMediaRestriction(bool skipPremiumCheck) const {

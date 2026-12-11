@@ -5,10 +5,10 @@ Subject: [PATCH] (Audio)(Opt) Live BWE meter
 
 
 diff --git a/Telegram/SourceFiles/calls/calls_panel.cpp b/Telegram/SourceFiles/calls/calls_panel.cpp
-index 75c34b30f2..90808d683e 100644
+index 6f5dcfe2ee..e8c233b29b 100644
 --- a/Telegram/SourceFiles/calls/calls_panel.cpp
 +++ b/Telegram/SourceFiles/calls/calls_panel.cpp
-@@ -68,6 +68,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
+@@ -60,6 +60,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
  #include "window/main_window.h"
  #include "window/window_controller.h"
  #include "window/window_unlock_passcode_box.h"
@@ -16,7 +16,7 @@ index 75c34b30f2..90808d683e 100644
  
  #include "styles/style_calls.h"
  #include "styles/style_chat_helpers.h"
-@@ -1889,7 +1890,8 @@ void Panel::refreshAnswerHangupRedialLabel() {
+@@ -1881,7 +1882,8 @@ void Panel::refreshAnswerHangupRedialLabel() {
  }
  
  void Panel::updateStatusText(State state) {
@@ -26,7 +26,7 @@ index 75c34b30f2..90808d683e 100644
  		if (_rateCall && _endedDuration > 0) {
  			return Ui::FormatDurationText(_endedDuration);
  		}
-@@ -1903,7 +1905,13 @@ void Panel::updateStatusText(State state) {
+@@ -1895,7 +1897,13 @@ void Panel::updateStatusText(State state) {
  				auto durationMs = _call->getDurationMs();
  				auto durationSeconds = durationMs / 1000;
  				startDurationUpdateTimer(durationMs);
@@ -41,7 +41,7 @@ index 75c34b30f2..90808d683e 100644
  			}
  			return tr::lng_call_status_ended(tr::now);
  		} break;
-@@ -1926,6 +1934,11 @@ void Panel::updateStatusText(State state) {
+@@ -1918,6 +1926,11 @@ void Panel::updateStatusText(State state) {
  		Unexpected("State in stateChanged()");
  	};
  	_status->setText(statusText());
@@ -54,10 +54,10 @@ index 75c34b30f2..90808d683e 100644
  }
  
 diff --git a/Telegram/SourceFiles/calls/calls_top_bar.cpp b/Telegram/SourceFiles/calls/calls_top_bar.cpp
-index 585ba1b2b7..3f2defc314 100644
+index 2d94445857..52fb54c0ff 100644
 --- a/Telegram/SourceFiles/calls/calls_top_bar.cpp
 +++ b/Telegram/SourceFiles/calls/calls_top_bar.cpp
-@@ -34,6 +34,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
+@@ -32,6 +32,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
  #include "ui/widgets/labels.h"
  #include "ui/wrap/padding_wrap.h"
  #include "ui/power_saving.h"
@@ -65,7 +65,7 @@ index 585ba1b2b7..3f2defc314 100644
  
  #include "styles/style_basic.h"
  #include "styles/style_calls.h"
-@@ -263,6 +264,9 @@ TopBar::TopBar(
+@@ -261,6 +262,9 @@ TopBar::TopBar(
  , _signalBars(_call
  	? object_ptr<SignalBars>(this, _call.get(), st::callBarSignalBars)
  	: object_ptr<SignalBars>(nullptr))
@@ -75,7 +75,7 @@ index 585ba1b2b7..3f2defc314 100644
  , _fullInfoLabel(this, st::callBarInfoLabel)
  , _shortInfoLabel(this, st::callBarInfoLabel)
  , _hangupLabel(_call
-@@ -741,7 +745,21 @@ void TopBar::updateDurationText() {
+@@ -739,7 +743,21 @@ void TopBar::updateDurationText() {
  	auto durationSeconds = durationMs / 1000;
  	startDurationUpdateTimer(durationMs);
  	_durationLabel->setText(Ui::FormatDurationText(durationSeconds));
@@ -98,7 +98,7 @@ index 585ba1b2b7..3f2defc314 100644
  		updateControlsGeometry();
  	}
  }
-@@ -775,6 +793,11 @@ void TopBar::updateControlsGeometry() {
+@@ -773,6 +791,11 @@ void TopBar::updateControlsGeometry() {
  		_signalBars->moveToLeft(left, (height() - _signalBars->height()) / 2);
  		left += _signalBars->width() + st::callBarSkip;
  	}
@@ -123,19 +123,19 @@ index 963856e12d..b816793807 100644
  	object_ptr<Ui::FlatLabel> _shortInfoLabel;
  	object_ptr<Ui::LabelSimple> _hangupLabel;
 diff --git a/Telegram/SourceFiles/calls/group/calls_group_panel.cpp b/Telegram/SourceFiles/calls/group/calls_group_panel.cpp
-index 425854f04e..367c6fe813 100644
+index 5bd391bcf4..8ab8181eba 100644
 --- a/Telegram/SourceFiles/calls/group/calls_group_panel.cpp
 +++ b/Telegram/SourceFiles/calls/group/calls_group_panel.cpp
-@@ -68,7 +68,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
+@@ -64,7 +64,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
+ #include "webrtc/webrtc_create_adm.h"
  #include "webrtc/webrtc_environment.h"
- #include "webrtc/webrtc_video_track.h"
  #include "window/window_unlock_passcode_box.h"
 -
 +#include "yukigram/settings/bwe_meter.h"
  #include "styles/style_calls.h"
  #include "styles/style_chat_helpers.h"
  #include "styles/style_layers.h"
-@@ -3004,6 +3004,41 @@ void Panel::refreshTitle() {
+@@ -3000,6 +3000,41 @@ void Panel::refreshTitle() {
  			: (widget()->width() - _subtitle->width()) / 2;
  		_subtitle->moveToLeft(left, top);
  	}
@@ -472,7 +472,7 @@ index 0000000000..383dc3f450
 +
 +#endif // TGCALLS_SEND_BANDWIDTH_ESTIMATE_H
 diff --git a/Telegram/ThirdParty/tgcalls/tgcalls/group/GroupInstanceCustomImpl.cpp b/Telegram/ThirdParty/tgcalls/tgcalls/group/GroupInstanceCustomImpl.cpp
-index 44fbf7992d..186a42e3aa 100644
+index f25d087008..723d5249a9 100644
 --- a/Telegram/ThirdParty/tgcalls/tgcalls/group/GroupInstanceCustomImpl.cpp
 +++ b/Telegram/ThirdParty/tgcalls/tgcalls/group/GroupInstanceCustomImpl.cpp
 @@ -5,6 +5,7 @@
@@ -552,7 +552,7 @@ index 0b96bac579..79c7b9b535 100644
          const auto weak = std::weak_ptr<InstanceV2ImplInternal>(shared_from_this());
          _threads->getMediaThread()->PostDelayedTask([weak]() {
 diff --git a/Telegram/cmake/lib_tgcalls.cmake b/Telegram/cmake/lib_tgcalls.cmake
-index 486868edfc..9a6e4a2cf0 100644
+index 97a265e227..e8a1374a60 100644
 --- a/Telegram/cmake/lib_tgcalls.cmake
 +++ b/Telegram/cmake/lib_tgcalls.cmake
 @@ -42,6 +42,7 @@ PRIVATE

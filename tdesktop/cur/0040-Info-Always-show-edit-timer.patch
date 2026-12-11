@@ -35,10 +35,10 @@ index 21158db0b1..46e34baee0 100644
  
  	// Restart timer only if we are sure that we've painted the whole timer.
 diff --git a/Telegram/SourceFiles/history/view/controls/history_view_compose_controls.cpp b/Telegram/SourceFiles/history/view/controls/history_view_compose_controls.cpp
-index 913cb2d31c..7fb10797e3 100644
+index b9619b223e..651f8171f6 100644
 --- a/Telegram/SourceFiles/history/view/controls/history_view_compose_controls.cpp
 +++ b/Telegram/SourceFiles/history/view/controls/history_view_compose_controls.cpp
-@@ -886,10 +886,6 @@ void FieldHeader::paintEditTimeLeft(
+@@ -883,10 +883,6 @@ void FieldHeader::paintEditTimeLeft(
  		* 1000LL) - timeSinceMessage;
  	if (editTimeLeft < 2) {
  		editTimeLeftText = u"0:00"_q;
@@ -49,7 +49,7 @@ index 913cb2d31c..7fb10797e3 100644
  	} else {
  		updateIn = static_cast<int>(editTimeLeft % 1000);
  		if (!updateIn) {
-@@ -898,9 +894,9 @@ void FieldHeader::paintEditTimeLeft(
+@@ -895,9 +891,9 @@ void FieldHeader::paintEditTimeLeft(
  		++updateIn;
  
  		editTimeLeft = (editTimeLeft - 1) / 1000; // seconds

@@ -9,10 +9,10 @@ file handles them just fine.
 Type "registertg" in settings to clean leftover files.
 
 diff --git a/Telegram/SourceFiles/core/application.cpp b/Telegram/SourceFiles/core/application.cpp
-index 5c48aca3ab..926c04916e 100644
+index f7633f4c3d..76dfea1fa6 100644
 --- a/Telegram/SourceFiles/core/application.cpp
 +++ b/Telegram/SourceFiles/core/application.cpp
-@@ -2245,7 +2245,7 @@ void Application::RegisterUrlScheme() {
+@@ -2243,7 +2243,7 @@ void Application::RegisterUrlScheme() {
  		? u"-workdir \"%1\""_q.arg(cWorkingDir())
  		: QString();
  
@@ -21,7 +21,7 @@ index 5c48aca3ab..926c04916e 100644
  		.executable = Platform::ExecutablePathForShortcuts(),
  		.arguments = arguments,
  		.protocol = u"tg"_q,
-@@ -2256,7 +2256,7 @@ void Application::RegisterUrlScheme() {
+@@ -2254,7 +2254,7 @@ void Application::RegisterUrlScheme() {
  		.displayAppDescription = AppName.utf16(),
  	});
  
@@ -31,10 +31,10 @@ index 5c48aca3ab..926c04916e 100644
  		.arguments = arguments,
  		.protocol = u"tonsite"_q,
 diff --git a/Telegram/SourceFiles/settings/settings_codes.cpp b/Telegram/SourceFiles/settings/settings_codes.cpp
-index 8461d3fd0d..467a6b986f 100644
+index 312c04d122..d1b8dcc970 100644
 --- a/Telegram/SourceFiles/settings/settings_codes.cpp
 +++ b/Telegram/SourceFiles/settings/settings_codes.cpp
-@@ -166,7 +166,7 @@ auto GenerateCodes() {
+@@ -163,7 +163,7 @@ auto GenerateCodes() {
  	});
  	codes.emplace(u"registertg"_q, [](SessionController *window) {
  		Core::Application::RegisterUrlScheme();
