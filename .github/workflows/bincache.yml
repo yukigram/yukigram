@@ -326,6 +326,7 @@ jobs:
   release-branch:
     name: Update release branch
     needs: [release]
+    if: github.ref_type == 'tag' && !inputs.prerelease
     runs-on: ubuntu-latest
 
     steps:
