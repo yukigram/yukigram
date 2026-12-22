@@ -32,8 +32,8 @@ sed -i -E -f - .github/workflows/bincache.yml <<EOF
 /# Upstream version/s/=.* #/=$BareVersion #/
 EOF
 sed -i -E -f - package.nix <<EOF
-/rev/s/".*"/"$Version"/
-/hash/s|"sha256-.*"|$Hash|
+/tdesktop-source-rev/s/".*"/"$Version"/
+/tdesktop-source-hash/s|"sha256-.*"|$Hash|
 EOF
 git add .github/workflows/bincache.yml package.nix
 
