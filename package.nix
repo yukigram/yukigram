@@ -14,8 +14,8 @@ telegram-desktop.overrideAttrs (final: prev: {
     pname = "yukigram-unwrapped";
     version = "7.4.7.1+wip";
     src = prev.src.overrideAttrs {
-      rev = "v7.5.3"; # tdesktop-source-rev
-      hash = "sha256-/Kc6dHcjPkqWPBQZXca78bcSANC2BXY+Jcw3/pM4H9M="; # tdesktop-source-hash
+      rev = "v7.5.4"; # tdesktop-source-rev
+      hash = "sha256-vOXTihFfhmasCY24KZi+3meZ2Y278gE2X8MeW0LdU/I="; # tdesktop-source-hash
     };
     cmakeFlags =
       prev.cmakeFlags
