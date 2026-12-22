@@ -5,10 +5,10 @@ Subject: [PATCH] (Shortcut) Hide similar channels on join message by default
 
 
 diff --git a/Telegram/SourceFiles/apiwrap.cpp b/Telegram/SourceFiles/apiwrap.cpp
-index 351caba7d1..ac6ec18d57 100644
+index cabaf757e1..892427f545 100644
 --- a/Telegram/SourceFiles/apiwrap.cpp
 +++ b/Telegram/SourceFiles/apiwrap.cpp
-@@ -2058,9 +2058,7 @@ void ApiWrap::joinChannel(
+@@ -2123,9 +2123,7 @@ void ApiWrap::joinChannel(
  		_channelAmInRequests.emplace(channel, requestId);
  
  		if (!news) {

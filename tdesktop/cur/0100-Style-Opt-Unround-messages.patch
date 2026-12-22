@@ -5,7 +5,7 @@ Subject: [PATCH] (Style)(Opt) Unround messages
 
 
 diff --git a/Telegram/SourceFiles/history/view/media/history_view_gif.cpp b/Telegram/SourceFiles/history/view/media/history_view_gif.cpp
-index f16b824669..133e1651e7 100644
+index 1ae5e1d2d5..58328dc514 100644
 --- a/Telegram/SourceFiles/history/view/media/history_view_gif.cpp
 +++ b/Telegram/SourceFiles/history/view/media/history_view_gif.cpp
 @@ -47,6 +47,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
@@ -39,7 +39,7 @@ index f16b824669..133e1651e7 100644
  		}
  		p.setOpacity(1.);
  	}
-@@ -1263,9 +1270,13 @@ void Gif::validateThumbCache(
+@@ -1269,9 +1276,13 @@ void Gif::validateThumbCache(
  		return;
  	}
  	auto cache = prepareThumbCache(scaled);
@@ -52,7 +52,7 @@ index f16b824669..133e1651e7 100644
 +}
  	_thumbCacheRounding = rounding;
  	_thumbCacheBlurred = blurred;
- }
+ 	_thumbCacheEmpty = empty;
 diff --git a/Telegram/SourceFiles/media/player/media_player_float.cpp b/Telegram/SourceFiles/media/player/media_player_float.cpp
 index 29e7f3ac5a..084d0b3868 100644
 --- a/Telegram/SourceFiles/media/player/media_player_float.cpp

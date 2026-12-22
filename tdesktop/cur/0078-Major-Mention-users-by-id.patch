@@ -7,10 +7,10 @@ This patch is adapted from 64Gram.
 Original author: c0re100 <corehusky@gmail.com>
 
 diff --git a/Telegram/SourceFiles/chat_helpers/message_field.cpp b/Telegram/SourceFiles/chat_helpers/message_field.cpp
-index 0f0c5e63d8..5c23230ac1 100644
+index 7f8f390832..c357a9faf2 100644
 --- a/Telegram/SourceFiles/chat_helpers/message_field.cpp
 +++ b/Telegram/SourceFiles/chat_helpers/message_field.cpp
-@@ -218,7 +218,30 @@ void EditLinkBox(
+@@ -242,7 +242,30 @@ void EditLinkBox(
  
  	const auto submit = [=] {
  		const auto linkText = text->getTextWithTags();

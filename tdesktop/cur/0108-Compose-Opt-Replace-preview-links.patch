@@ -5,35 +5,34 @@ Subject: [PATCH] (Compose)(Opt) Replace preview links
 
 
 diff --git a/Telegram/SourceFiles/apiwrap.cpp b/Telegram/SourceFiles/apiwrap.cpp
-index ac6ec18d57..1e10c7eb10 100644
+index 892427f545..ad849bcd2d 100644
 --- a/Telegram/SourceFiles/apiwrap.cpp
 +++ b/Telegram/SourceFiles/apiwrap.cpp
-@@ -5092,7 +5092,7 @@ void ApiWrap::sendMessage(
- 			|| (exactWebPage && !isLast);
+@@ -5217,6 +5217,7 @@ void ApiWrap::sendMessage(
  		const auto manualWebPage = exactWebPage
  			&& !ignoreWebPage
--			&& (message.webPage.manual || (isLast && !isFirst));
-+			&& (message.webPage.manual || message.webPage.linkReplaced || (isLast && !isFirst));
+ 			&& (message.webPage.manual
++				|| message.webPage.linkReplaced
+ 				|| (message.webPage.cloudLink == CloudLink::Selected)
+ 				|| (isLast && !isFirst));
  		MTPMessageMedia media = MTP_messageMediaEmpty();
- 		if (ignoreWebPage) {
- 			sendFlags |= MTPmessages_SendMessage::Flag::f_no_webpage;
 diff --git a/Telegram/SourceFiles/data/data_drafts.h b/Telegram/SourceFiles/data/data_drafts.h
-index 8f5c6158ff..91e56963e4 100644
+index 5be43900ea..17844a8270 100644
 --- a/Telegram/SourceFiles/data/data_drafts.h
 +++ b/Telegram/SourceFiles/data/data_drafts.h
-@@ -50,6 +50,7 @@ struct WebPageDraft {
- 	bool invert : 1 = false;
+@@ -57,6 +57,7 @@ struct WebPageDraft {
  	bool manual : 1 = false;
  	bool removed : 1 = false;
+ 	CloudLink cloudLink = CloudLink::None;
 +	bool linkReplaced : 1 = false;
  
  	friend inline bool operator==(const WebPageDraft&, const WebPageDraft&)
  		= default;
 diff --git a/Telegram/SourceFiles/history/view/controls/history_view_draft_options.cpp b/Telegram/SourceFiles/history/view/controls/history_view_draft_options.cpp
-index 5d5e139f90..4b76cb333f 100644
+index 4297e83ea9..802d514fc8 100644
 --- a/Telegram/SourceFiles/history/view/controls/history_view_draft_options.cpp
 +++ b/Telegram/SourceFiles/history/view/controls/history_view_draft_options.cpp
-@@ -43,6 +43,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
+@@ -44,6 +44,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
  #include "ui/widgets/discrete_sliders.h"
  #include "ui/ui_utility.h"
  #include "ui/vertical_list.h"
@@ -41,7 +40,7 @@ index 5d5e139f90..4b76cb333f 100644
  #include "window/themes/window_theme.h"
  #include "window/section_widget.h"
  #include "window/window_peer_menu.h"
-@@ -994,8 +995,8 @@ void DraftOptionsBox(
+@@ -995,8 +996,8 @@ void DraftOptionsBox(
  		Ui::SettingsSlider *tabs = nullptr;
  		PreviewWrap *wrap = nullptr;
  
@@ -52,7 +51,7 @@ index 5d5e139f90..4b76cb333f 100644
  		rpl::lifetime resolveLifetime;
  
  		Fn<void()> rebuild;
-@@ -1356,7 +1357,7 @@ void DraftOptionsBox(
+@@ -1357,7 +1358,7 @@ void DraftOptionsBox(
  	};
  
  	const auto &resolver = args.resolver;
@@ -61,7 +60,7 @@ index 5d5e139f90..4b76cb333f 100644
  		const auto now = base::unixtime::now();
  		if (!page || (page->pendingTill > 0 && page->pendingTill < now)) {
  			show->showToast(tr::lng_preview_cant(tr::now));
-@@ -1365,26 +1366,27 @@ void DraftOptionsBox(
+@@ -1366,26 +1367,27 @@ void DraftOptionsBox(
  			base::timer_once(
  				(delay + 1) * crl::time(1000)
  			) | rpl::on_next([=] {
@@ -92,7 +91,7 @@ index 5d5e139f90..4b76cb333f 100644
  		resolver->request(link, force);
  
  		state->resolveLifetime = resolver->resolved(
-@@ -1393,17 +1395,19 @@ void DraftOptionsBox(
+@@ -1394,17 +1396,19 @@ void DraftOptionsBox(
  				state->resolveLifetime.destroy();
  				state->performSwitch(
  					link,
@@ -117,7 +116,7 @@ index 5d5e139f90..4b76cb333f 100644
  	};
  
 diff --git a/Telegram/SourceFiles/history/view/controls/history_view_webpage_processor.cpp b/Telegram/SourceFiles/history/view/controls/history_view_webpage_processor.cpp
-index bf7f4e6928..251674a0df 100644
+index 1b42ef6b2b..a51fe722b1 100644
 --- a/Telegram/SourceFiles/history/view/controls/history_view_webpage_processor.cpp
 +++ b/Telegram/SourceFiles/history/view/controls/history_view_webpage_processor.cpp
 @@ -13,6 +13,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
@@ -128,10 +127,10 @@ index bf7f4e6928..251674a0df 100644
  #include "lang/lang_keys.h"
  #include "main/main_session.h"
  
-@@ -376,13 +377,18 @@ void WebpageProcessor::checkPreview() {
- 
+@@ -464,13 +465,18 @@ void WebpageProcessor::checkPreview() {
  	auto page = (WebPageData*)nullptr;
  	auto chosen = QString();
+ 	auto first = 0;
 -	for (const auto &link : _links) {
 +	auto fixed = false;
 +	for (const auto &input_link : _links) {
@@ -148,7 +147,7 @@ index bf7f4e6928..251674a0df 100644
  			page = *value;
  			break;
  		}
-@@ -402,6 +408,7 @@ void WebpageProcessor::checkPreview() {
+@@ -514,6 +520,7 @@ void WebpageProcessor::checkPreview() {
  		_data = nullptr;
  		_draft = {};
  	}

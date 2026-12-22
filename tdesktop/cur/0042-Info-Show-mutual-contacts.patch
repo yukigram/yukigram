@@ -5,7 +5,7 @@ Subject: [PATCH] (Info) Show mutual contacts
 
 
 diff --git a/Telegram/SourceFiles/boxes/contacts_box.cpp b/Telegram/SourceFiles/boxes/contacts_box.cpp
-index 763ee04ea8..39278e2285 100644
+index bc84acc156..d2a39f53bb 100644
 --- a/Telegram/SourceFiles/boxes/contacts_box.cpp
 +++ b/Telegram/SourceFiles/boxes/contacts_box.cpp
 @@ -46,9 +46,15 @@ public:

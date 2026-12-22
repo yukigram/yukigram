@@ -5,10 +5,10 @@ Subject: [PATCH] (Major) Retract quiz vote
 
 
 diff --git a/Telegram/SourceFiles/history/view/history_view_context_menu.cpp b/Telegram/SourceFiles/history/view/history_view_context_menu.cpp
-index bec6b4efb3..8afb3cc1ce 100644
+index 5260cc6138..964ff90d1d 100644
 --- a/Telegram/SourceFiles/history/view/history_view_context_menu.cpp
 +++ b/Telegram/SourceFiles/history/view/history_view_context_menu.cpp
-@@ -2239,7 +2239,6 @@ void FillPollOptionPage(
+@@ -2230,7 +2230,6 @@ void FillPollOptionPage(
  		return;
  	}
  	if (!poll->closed()

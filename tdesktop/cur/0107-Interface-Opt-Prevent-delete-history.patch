@@ -92,7 +92,7 @@ index e576f5ea10..de2347767a 100644
  	const auto chat = peer->asChat();
  	const auto channel = peer->asChannel();
 diff --git a/Telegram/SourceFiles/window/window_peer_menu.cpp b/Telegram/SourceFiles/window/window_peer_menu.cpp
-index a3af1e4573..6c84de5a65 100644
+index 02bda64363..74abf7eb67 100644
 --- a/Telegram/SourceFiles/window/window_peer_menu.cpp
 +++ b/Telegram/SourceFiles/window/window_peer_menu.cpp
 @@ -16,6 +16,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
@@ -103,7 +103,7 @@ index a3af1e4573..6c84de5a65 100644
  #include "base/qt/qt_key_modifiers.h"
  #include "base/call_delayed.h"
  #include "base/options.h"
-@@ -4327,6 +4328,10 @@ Fn<void()> ClearHistoryHandler(
+@@ -4344,6 +4345,10 @@ Fn<void()> ClearHistoryHandler(
  		not_null<PeerData*> peer) {
  	return [=] {
  		if (!controller->showFrozenError()) {

@@ -17,7 +17,7 @@ index 0b9cdcdf21..2f94f71c11 100644
  
  [[nodiscard]] QImage CacheDiceImage(
 diff --git a/Telegram/SourceFiles/ui/chat/chat.style b/Telegram/SourceFiles/ui/chat/chat.style
-index e5d81c41bf..842f4843ca 100644
+index 868c9b34c9..3afceca5a3 100644
 --- a/Telegram/SourceFiles/ui/chat/chat.style
 +++ b/Telegram/SourceFiles/ui/chat/chat.style
 @@ -167,7 +167,7 @@ mediaInPaletteSelected: TextPalette(defaultTextPalette) {

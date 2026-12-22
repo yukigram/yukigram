@@ -5,7 +5,7 @@ Subject: [PATCH] (Minor) Peer info apply join button
 
 
 diff --git a/Telegram/SourceFiles/info/profile/info_profile_top_bar.cpp b/Telegram/SourceFiles/info/profile/info_profile_top_bar.cpp
-index c3cf9e9379..e4d14f2e5f 100644
+index 1a3d7671b3..68e6a17c88 100644
 --- a/Telegram/SourceFiles/info/profile/info_profile_top_bar.cpp
 +++ b/Telegram/SourceFiles/info/profile/info_profile_top_bar.cpp
 @@ -66,6 +66,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
@@ -16,7 +16,7 @@ index c3cf9e9379..e4d14f2e5f 100644
  #include "lottie/lottie_animation.h"
  #include "lottie/lottie_multi_player.h"
  #include "main/main_session.h"
-@@ -1194,6 +1195,7 @@ void TopBar::setupActions(not_null<Window::SessionController*> controller) {
+@@ -1199,6 +1200,7 @@ void TopBar::setupActions(not_null<Window::SessionController*> controller) {
  			: tr::lng_profile_action_short_join(tr::now);
  		const auto join = Ui::CreateChild<TopBarActionButton>(
  			this,

@@ -5,10 +5,10 @@ Subject: [PATCH] (Chat)(Opt) Hide bottom button bar
 
 
 diff --git a/Telegram/SourceFiles/history/history_widget.cpp b/Telegram/SourceFiles/history/history_widget.cpp
-index 44bf714015..59cfabc0a0 100644
+index b242f9dfdb..2fa51498d3 100644
 --- a/Telegram/SourceFiles/history/history_widget.cpp
 +++ b/Telegram/SourceFiles/history/history_widget.cpp
-@@ -138,6 +138,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
+@@ -139,6 +139,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
  #include "history/view/history_view_subsection_tabs.h"
  #include "history/view/history_view_top_bar_widget.h"
  #include "history/view/history_view_translate_bar.h"
@@ -16,7 +16,7 @@ index 44bf714015..59cfabc0a0 100644
  #include "history/history.h"
  #include "history/history_drag_area.h"
  #include "history/history_inner_widget.h"
-@@ -608,6 +609,12 @@ HistoryWidget::HistoryWidget(
+@@ -617,6 +618,12 @@ HistoryWidget::HistoryWidget(
  		updateControlsGeometry();
  	}, lifetime());
  
@@ -29,7 +29,7 @@ index 44bf714015..59cfabc0a0 100644
  	_fieldChatStyle = InitMessageField(controller, _field, [=](
  			not_null<DocumentData*> document) {
  		if (_peer && Data::AllowEmojiWithoutPremium(_peer, document)) {
-@@ -7139,6 +7146,7 @@ bool HistoryWidget::isBotStart() const {
+@@ -7356,6 +7363,7 @@ bool HistoryWidget::isBotStart() const {
  	const auto user = _peer ? _peer->asUser() : nullptr;
  	if (!user
  		|| !user->isBot()
@@ -37,7 +37,7 @@ index 44bf714015..59cfabc0a0 100644
  		|| !_canSendMessages) {
  		return false;
  	} else if (!user->botInfo->startToken.isEmpty()) {
-@@ -7154,10 +7162,12 @@ bool HistoryWidget::isReportMessages() const {
+@@ -7371,10 +7379,12 @@ bool HistoryWidget::isReportMessages() const {
  }
  
  bool HistoryWidget::isBlocked() const {
@@ -50,7 +50,7 @@ index 44bf714015..59cfabc0a0 100644
  	if (const auto channel = _peer ? _peer->asChannel() : nullptr) {
  		return !channel->amIn() && !channel->isMonoforum() && !_canSendMessages;
  	}
-@@ -7169,6 +7179,7 @@ bool HistoryWidget::isChoosingTheme() const {
+@@ -7386,6 +7396,7 @@ bool HistoryWidget::isChoosingTheme() const {
  }
  
  bool HistoryWidget::isMuteUnmute() const {
@@ -95,7 +95,7 @@ index e94a982311..44f7459d5e 100644
  		|| (_peer->isGigagroup() && !Data::CanSendAnything(_peer))
  		|| _peer->isRepliesChat()
 diff --git a/Telegram/SourceFiles/history/view/history_view_chat_section.cpp b/Telegram/SourceFiles/history/view/history_view_chat_section.cpp
-index c16ca2d308..a2dda1942f 100644
+index 205dc2f100..43a44d2380 100644
 --- a/Telegram/SourceFiles/history/view/history_view_chat_section.cpp
 +++ b/Telegram/SourceFiles/history/view/history_view_chat_section.cpp
 @@ -97,6 +97,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
@@ -106,7 +106,7 @@ index c16ca2d308..a2dda1942f 100644
  #include "settings/business/settings_quick_replies.h"
  #include "storage/localimageloader.h"
  #include "storage/storage_account.h"
-@@ -1627,6 +1628,8 @@ void ChatWidget::setupComposeControls() {
+@@ -1639,6 +1640,8 @@ void ChatWidget::setupComposeControls() {
  				? restriction
  				: topicRestriction
  				? std::move(topicRestriction)

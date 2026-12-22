@@ -100,7 +100,7 @@ index 9c54e7ddfc..07a00463bf 100644
  
  [[maybe_unused]] constexpr auto kShowFolder = {
 diff --git a/Telegram/SourceFiles/history/history_inner_widget.cpp b/Telegram/SourceFiles/history/history_inner_widget.cpp
-index 8573ccdb1d..61a084a4d9 100644
+index 720188c0d7..43498f6e6e 100644
 --- a/Telegram/SourceFiles/history/history_inner_widget.cpp
 +++ b/Telegram/SourceFiles/history/history_inner_widget.cpp
 @@ -36,6 +36,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
@@ -120,7 +120,7 @@ index 8573ccdb1d..61a084a4d9 100644
  	HistoryView::Reactions::SetupManagerList(
  		_reactionsManager.get(),
  		_reactionsItem.value());
-@@ -6665,6 +6668,38 @@ bool CanSendReply(not_null<const HistoryItem*> item) {
+@@ -6668,6 +6671,38 @@ bool CanSendReply(not_null<const HistoryItem*> item) {
  	return true;
  }
  
@@ -160,10 +160,10 @@ index 8573ccdb1d..61a084a4d9 100644
  
  auto HistoryInner::accessibleElements() const
 diff --git a/Telegram/SourceFiles/history/history_inner_widget.h b/Telegram/SourceFiles/history/history_inner_widget.h
-index 299664fda2..e8cd10b904 100644
+index 6a4ad94cd7..f11908ad8d 100644
 --- a/Telegram/SourceFiles/history/history_inner_widget.h
 +++ b/Telegram/SourceFiles/history/history_inner_widget.h
-@@ -560,6 +560,7 @@ private:
+@@ -564,6 +564,7 @@ private:
  	void blockSenderAsGroup(FullMsgId itemId);
  	void copySelectedText(bool withImageText = false);
  	void editCaptionUploadLayer(not_null<HistoryItem*> item);
@@ -172,10 +172,10 @@ index 299664fda2..e8cd10b904 100644
  	[[nodiscard]] auto reactionButtonParameters(
  		not_null<const Element*> view,
 diff --git a/Telegram/SourceFiles/history/history_widget.cpp b/Telegram/SourceFiles/history/history_widget.cpp
-index 89327a1138..bc1525c73b 100644
+index 65cc6aa3db..5e2d66befe 100644
 --- a/Telegram/SourceFiles/history/history_widget.cpp
 +++ b/Telegram/SourceFiles/history/history_widget.cpp
-@@ -11375,7 +11375,7 @@ bool HistoryWidget::updateCanSendMessage() {
+@@ -11698,7 +11698,7 @@ bool HistoryWidget::updateCanSendMessage() {
  	return true;
  }
  
@@ -184,7 +184,7 @@ index 89327a1138..bc1525c73b 100644
  	if (!_list) {
  		return;
  	}
-@@ -11387,7 +11387,7 @@ void HistoryWidget::forwardSelected() {
+@@ -11710,7 +11710,7 @@ void HistoryWidget::forwardSelected() {
  			if (const auto strong = weak.get()) {
  				strong->clearSelected();
  			}
@@ -194,7 +194,7 @@ index 89327a1138..bc1525c73b 100644
  
  void HistoryWidget::confirmDeleteSelected() {
 diff --git a/Telegram/SourceFiles/history/history_widget.h b/Telegram/SourceFiles/history/history_widget.h
-index 5b5b263b28..561b2a9665 100644
+index c88f1b6d15..a5f6aa08c5 100644
 --- a/Telegram/SourceFiles/history/history_widget.h
 +++ b/Telegram/SourceFiles/history/history_widget.h
 @@ -320,7 +320,7 @@ public:
@@ -207,10 +207,10 @@ index 5b5b263b28..561b2a9665 100644
  	void clearSelected();
  
 diff --git a/Telegram/SourceFiles/history/view/history_view_chat_section.cpp b/Telegram/SourceFiles/history/view/history_view_chat_section.cpp
-index 50cfc54bb8..234b934bb1 100644
+index c099a7a161..91d5e38e03 100644
 --- a/Telegram/SourceFiles/history/view/history_view_chat_section.cpp
 +++ b/Telegram/SourceFiles/history/view/history_view_chat_section.cpp
-@@ -6472,8 +6472,8 @@ void ChatWidget::confirmDeleteSelected() {
+@@ -6654,8 +6654,8 @@ void ChatWidget::confirmDeleteSelected() {
  	ConfirmDeleteSelectedItems(_inner);
  }
  
@@ -221,7 +221,7 @@ index 50cfc54bb8..234b934bb1 100644
  }
  
  void ChatWidget::clearSelected() {
-@@ -6528,6 +6528,18 @@ void ChatWidget::setupShortcuts() {
+@@ -6710,6 +6710,18 @@ void ChatWidget::setupShortcuts() {
  			&& (Core::App().activeWindow() == &controller()->window());
  	}) | rpl::on_next([=](not_null<Shortcuts::Request*> request) {
  		using Command = Shortcuts::Command;
@@ -241,10 +241,10 @@ index 50cfc54bb8..234b934bb1 100644
  			searchRequested();
  			return true;
 diff --git a/Telegram/SourceFiles/history/view/history_view_chat_section.h b/Telegram/SourceFiles/history/view/history_view_chat_section.h
-index 7fa13b1b35..c063d6b0b0 100644
+index 26e82e5c0a..bb93140fba 100644
 --- a/Telegram/SourceFiles/history/view/history_view_chat_section.h
 +++ b/Telegram/SourceFiles/history/view/history_view_chat_section.h
-@@ -378,7 +378,7 @@ private:
+@@ -383,7 +383,7 @@ private:
  	void updatePinnedVisibility();
  
  	void confirmDeleteSelected();
@@ -254,10 +254,10 @@ index 7fa13b1b35..c063d6b0b0 100644
  	void setPinnedVisibility(bool shown);
  
 diff --git a/Telegram/SourceFiles/history/view/history_view_list_widget.cpp b/Telegram/SourceFiles/history/view/history_view_list_widget.cpp
-index 32f8d6cc8b..57356ddce3 100644
+index 58a997b324..19c87cb411 100644
 --- a/Telegram/SourceFiles/history/view/history_view_list_widget.cpp
 +++ b/Telegram/SourceFiles/history/view/history_view_list_widget.cpp
-@@ -7479,7 +7479,7 @@ void ConfirmDeleteSelectedItems(not_null<ListWidget*> widget) {
+@@ -7506,7 +7506,7 @@ void ConfirmDeleteSelectedItems(not_null<ListWidget*> widget) {
  	}
  }
  
@@ -266,7 +266,7 @@ index 32f8d6cc8b..57356ddce3 100644
  	const auto items = widget->getSelectedItems();
  	if (items.empty()) {
  		return;
-@@ -7495,7 +7495,7 @@ void ConfirmForwardSelectedItems(not_null<ListWidget*> widget) {
+@@ -7522,7 +7522,7 @@ void ConfirmForwardSelectedItems(not_null<ListWidget*> widget) {
  		if (const auto strong = weak.get()) {
  			strong->cancelSelection();
  		}
@@ -276,10 +276,10 @@ index 32f8d6cc8b..57356ddce3 100644
  
  void ConfirmSendNowSelectedItems(not_null<ListWidget*> widget) {
 diff --git a/Telegram/SourceFiles/history/view/history_view_list_widget.h b/Telegram/SourceFiles/history/view/history_view_list_widget.h
-index 92b2f3ffcb..f88cce8321 100644
+index cab84072d5..f197204425 100644
 --- a/Telegram/SourceFiles/history/view/history_view_list_widget.h
 +++ b/Telegram/SourceFiles/history/view/history_view_list_widget.h
-@@ -1230,7 +1230,7 @@ private:
+@@ -1234,7 +1234,7 @@ private:
  };
  
  void ConfirmDeleteSelectedItems(not_null<ListWidget*> widget);
@@ -336,10 +336,10 @@ index de56a22d44..a69ca2388a 100644
  	void recountChatWidth();
  
 diff --git a/Telegram/SourceFiles/window/window_peer_menu.cpp b/Telegram/SourceFiles/window/window_peer_menu.cpp
-index 12de74065b..7520bc58e6 100644
+index 1e697c8061..5d30899d20 100644
 --- a/Telegram/SourceFiles/window/window_peer_menu.cpp
 +++ b/Telegram/SourceFiles/window/window_peer_menu.cpp
-@@ -3095,7 +3095,8 @@ base::weak_qptr<Ui::BoxContent> ShowChooseRecipientBox(
+@@ -3112,7 +3112,8 @@ base::weak_qptr<Ui::BoxContent> ShowChooseRecipientBox(
  base::weak_qptr<Ui::BoxContent> ShowForwardMessagesBox(
  		std::shared_ptr<ChatHelpers::Show> show,
  		Data::ForwardDraft &&draft,
@@ -349,7 +349,7 @@ index 12de74065b..7520bc58e6 100644
  	const auto session = &show->session();
  	const auto owner = &session->data();
  	const auto itemsList = owner->idsToItems(draft.ids);
-@@ -3108,6 +3109,11 @@ base::weak_qptr<Ui::BoxContent> ShowForwardMessagesBox(
+@@ -3125,6 +3126,11 @@ base::weak_qptr<Ui::BoxContent> ShowForwardMessagesBox(
  	const auto showForwardOptions = !hasOnlyForcedForwardedInfo
  		&& (!hasRichPage
  			|| HistoryView::Controls::CanHideForwardAuthor(session, itemsList));
@@ -361,7 +361,7 @@ index 12de74065b..7520bc58e6 100644
  	draft.options = HistoryView::Controls::NormalizeForwardOptions(
  		session,
  		itemsList,
-@@ -3452,6 +3458,20 @@ base::weak_qptr<Ui::BoxContent> ShowForwardMessagesBox(
+@@ -3469,6 +3475,20 @@ base::weak_qptr<Ui::BoxContent> ShowForwardMessagesBox(
  		box->peerListContent()->restoreState(std::move(state));
  	};
  
@@ -382,7 +382,7 @@ index 12de74065b..7520bc58e6 100644
  	const auto state = [&] {
  		auto controller = std::make_unique<Controller>(
  			session,
-@@ -3503,13 +3523,15 @@ base::weak_qptr<Ui::BoxContent> ShowForwardMessagesBox(
+@@ -3520,13 +3540,15 @@ base::weak_qptr<Ui::BoxContent> ShowForwardMessagesBox(
  				== Data::ForwardOptions::NoNamesAndCaptions),
  		});
  		show->showBox(std::move(box));
@@ -399,7 +399,7 @@ index 12de74065b..7520bc58e6 100644
  			const auto peer = thread->peer();
  			if (peer->isSelf()
  				&& !draft.ids.empty()
-@@ -3705,6 +3727,7 @@ base::weak_qptr<Ui::BoxContent> ShowForwardMessagesBox(
+@@ -3722,6 +3744,7 @@ base::weak_qptr<Ui::BoxContent> ShowForwardMessagesBox(
  				state->box->forwardOptions(),
  				[=](Ui::ForwardOptions o) {
  					state->box->setForwardOptions(o);
@@ -407,7 +407,7 @@ index 12de74065b..7520bc58e6 100644
  				},
  				state->menu->lifetime());
  
-@@ -3816,21 +3839,25 @@ base::weak_qptr<Ui::BoxContent> ShowForwardMessagesBox(
+@@ -3833,21 +3856,25 @@ base::weak_qptr<Ui::BoxContent> ShowForwardMessagesBox(
  base::weak_qptr<Ui::BoxContent> ShowForwardMessagesBox(
  		not_null<Window::SessionNavigation*> navigation,
  		Data::ForwardDraft &&draft,
@@ -438,10 +438,10 @@ index 12de74065b..7520bc58e6 100644
  
  base::weak_qptr<Ui::BoxContent> ShowShareGameBox(
 diff --git a/Telegram/SourceFiles/window/window_peer_menu.h b/Telegram/SourceFiles/window/window_peer_menu.h
-index ea5d88e1cf..ddab72b1eb 100644
+index 5c30a5a8b4..59fea6aa51 100644
 --- a/Telegram/SourceFiles/window/window_peer_menu.h
 +++ b/Telegram/SourceFiles/window/window_peer_menu.h
-@@ -208,15 +208,18 @@ base::weak_qptr<Ui::BoxContent> ShowChooseRecipientBox(
+@@ -209,15 +209,18 @@ base::weak_qptr<Ui::BoxContent> ShowChooseRecipientBox(
  base::weak_qptr<Ui::BoxContent> ShowForwardMessagesBox(
  	std::shared_ptr<ChatHelpers::Show> show,
  	Data::ForwardDraft &&draft,

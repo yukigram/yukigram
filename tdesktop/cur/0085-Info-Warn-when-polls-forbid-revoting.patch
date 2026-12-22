@@ -5,7 +5,7 @@ Subject: [PATCH] (Info) Warn when polls forbid revoting
 
 
 diff --git a/Telegram/SourceFiles/history/view/media/history_view_poll.cpp b/Telegram/SourceFiles/history/view/media/history_view_poll.cpp
-index bb8807d34a..8a26988469 100644
+index 26ed89a4da..e9eef04573 100644
 --- a/Telegram/SourceFiles/history/view/media/history_view_poll.cpp
 +++ b/Telegram/SourceFiles/history/view/media/history_view_poll.cpp
 @@ -44,11 +44,13 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL

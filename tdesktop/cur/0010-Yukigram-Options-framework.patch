@@ -5,7 +5,7 @@ Subject: [PATCH] (Yukigram) Options framework
 
 
 diff --git a/Telegram/SourceFiles/core/launcher.cpp b/Telegram/SourceFiles/core/launcher.cpp
-index 22a439e56e..a812b9e573 100644
+index 393c9d9eb1..dec08afbfd 100644
 --- a/Telegram/SourceFiles/core/launcher.cpp
 +++ b/Telegram/SourceFiles/core/launcher.cpp
 @@ -19,6 +19,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
@@ -16,7 +16,7 @@ index 22a439e56e..a812b9e573 100644
  
  #include <QtCore/QLoggingCategory>
  #include <QtCore/QStandardPaths>
-@@ -397,6 +398,7 @@ int Launcher::exec() {
+@@ -400,6 +401,7 @@ int Launcher::exec() {
  	// Must be started before Platform is started.
  	Logs::start();
  	base::options::init(cWorkingDir() + "tdata/experimental_options.json");
@@ -24,7 +24,7 @@ index 22a439e56e..a812b9e573 100644
  
  	// Must be called after options are inited.
  	initHighDpi();
-@@ -676,6 +678,7 @@ void Launcher::processArguments() {
+@@ -680,6 +682,7 @@ void Launcher::processArguments() {
  int Launcher::executeApplication() {
  	FilteredCommandLineArguments arguments(_argc, _argv);
  	Sandbox sandbox(arguments.count(), arguments.values());

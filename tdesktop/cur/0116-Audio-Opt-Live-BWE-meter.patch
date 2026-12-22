@@ -54,10 +54,10 @@ index 6f5dcfe2ee..e8c233b29b 100644
  }
  
 diff --git a/Telegram/SourceFiles/calls/calls_top_bar.cpp b/Telegram/SourceFiles/calls/calls_top_bar.cpp
-index 2d94445857..52fb54c0ff 100644
+index bf80bc15b7..6503672ae8 100644
 --- a/Telegram/SourceFiles/calls/calls_top_bar.cpp
 +++ b/Telegram/SourceFiles/calls/calls_top_bar.cpp
-@@ -32,6 +32,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
+@@ -33,6 +33,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
  #include "ui/widgets/labels.h"
  #include "ui/wrap/padding_wrap.h"
  #include "ui/power_saving.h"
@@ -65,7 +65,7 @@ index 2d94445857..52fb54c0ff 100644
  
  #include "styles/style_basic.h"
  #include "styles/style_calls.h"
-@@ -261,6 +262,9 @@ TopBar::TopBar(
+@@ -260,6 +261,9 @@ TopBar::TopBar(
  , _signalBars(_call
  	? object_ptr<SignalBars>(this, _call.get(), st::callBarSignalBars)
  	: object_ptr<SignalBars>(nullptr))
@@ -75,7 +75,7 @@ index 2d94445857..52fb54c0ff 100644
  , _fullInfoLabel(this, st::callBarInfoLabel)
  , _shortInfoLabel(this, st::callBarInfoLabel)
  , _hangupLabel(_call
-@@ -739,7 +743,21 @@ void TopBar::updateDurationText() {
+@@ -744,7 +748,21 @@ void TopBar::updateDurationText() {
  	auto durationSeconds = durationMs / 1000;
  	startDurationUpdateTimer(durationMs);
  	_durationLabel->setText(Ui::FormatDurationText(durationSeconds));
@@ -98,7 +98,7 @@ index 2d94445857..52fb54c0ff 100644
  		updateControlsGeometry();
  	}
  }
-@@ -773,6 +791,11 @@ void TopBar::updateControlsGeometry() {
+@@ -778,6 +796,11 @@ void TopBar::updateControlsGeometry() {
  		_signalBars->moveToLeft(left, (height() - _signalBars->height()) / 2);
  		left += _signalBars->width() + st::callBarSkip;
  	}

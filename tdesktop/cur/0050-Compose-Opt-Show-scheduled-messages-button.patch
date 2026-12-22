@@ -5,10 +5,10 @@ Subject: [PATCH] (Compose)(Opt) Show scheduled messages button
 
 
 diff --git a/Telegram/SourceFiles/history/history_widget.cpp b/Telegram/SourceFiles/history/history_widget.cpp
-index 46e34baee0..d9372c4303 100644
+index d590b0801d..59fa94060a 100644
 --- a/Telegram/SourceFiles/history/history_widget.cpp
 +++ b/Telegram/SourceFiles/history/history_widget.cpp
-@@ -57,6 +57,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
+@@ -58,6 +58,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
  #include "core/mime_type.h"
  #include "core/shortcuts.h"
  #include "core/ui_integration.h"
@@ -16,7 +16,7 @@ index 46e34baee0..d9372c4303 100644
  #include "data/business/data_shortcut_messages.h"
  #include "data/components/credits.h"
  #include "data/components/ephemeral_messages.h"
-@@ -4250,9 +4251,9 @@ void HistoryWidget::setupScheduledToggle() {
+@@ -4353,9 +4354,9 @@ void HistoryWidget::setupScheduledToggle() {
  }
  
  void HistoryWidget::refreshScheduledToggle() {

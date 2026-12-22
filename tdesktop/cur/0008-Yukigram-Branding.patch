@@ -49,10 +49,10 @@ index 5d97cf59a2..18865cbd11 100644
  }
 -
 diff --git a/Telegram/SourceFiles/core/update_checker.cpp b/Telegram/SourceFiles/core/update_checker.cpp
-index 8ac7abfa7a..7f84ad53d8 100644
+index 00c11a7399..ac9f8675f1 100644
 --- a/Telegram/SourceFiles/core/update_checker.cpp
 +++ b/Telegram/SourceFiles/core/update_checker.cpp
-@@ -2370,6 +2370,7 @@ ReadyUpdateInstall prepareReadyUpdate() {
+@@ -2378,6 +2378,7 @@ ReadyUpdateInstall prepareReadyUpdate() {
  void UpdateApplication() {
  	if (UpdaterDisabled()) {
  		const auto url = [&] {
@@ -61,10 +61,10 @@ index 8ac7abfa7a..7f84ad53d8 100644
  			return "https://www.microsoft.com/en-us/store/p/telegram-desktop/9nztwsqntd0s";
  #elif defined OS_MAC_STORE // OS_WIN_STORE
 diff --git a/Telegram/SourceFiles/history/history_item_helpers.cpp b/Telegram/SourceFiles/history/history_item_helpers.cpp
-index d82606f65e..cff1b8913f 100644
+index 620a3d0074..c321eb27a6 100644
 --- a/Telegram/SourceFiles/history/history_item_helpers.cpp
 +++ b/Telegram/SourceFiles/history/history_item_helpers.cpp
-@@ -40,6 +40,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
+@@ -42,6 +42,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
  #include "history/history_item_components.h"
  #include "iv/iv_rich_page.h"
  #include "lang/lang_keys.h"
@@ -72,7 +72,7 @@ index d82606f65e..cff1b8913f 100644
  #include "main/main_account.h"
  #include "main/main_app_config.h"
  #include "main/main_domain.h"
-@@ -1454,10 +1455,7 @@ bool CanHoldItemNotification(not_null<const HistoryItem*> item) {
+@@ -1627,10 +1628,7 @@ bool CanHoldItemNotification(not_null<const HistoryItem*> item) {
  }
  
  [[nodiscard]] TextWithEntities UnsupportedMessageText() {

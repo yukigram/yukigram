@@ -5,10 +5,10 @@ Subject: [PATCH] (Shortcut) Open group from peer info
 
 
 diff --git a/Telegram/SourceFiles/info/profile/info_profile_top_bar.cpp b/Telegram/SourceFiles/info/profile/info_profile_top_bar.cpp
-index 822ddedf4d..c3cf9e9379 100644
+index 9633ac5939..1a3d7671b3 100644
 --- a/Telegram/SourceFiles/info/profile/info_profile_top_bar.cpp
 +++ b/Telegram/SourceFiles/info/profile/info_profile_top_bar.cpp
-@@ -1163,7 +1163,12 @@ void TopBar::setupActions(not_null<Window::SessionController*> controller) {
+@@ -1168,7 +1168,12 @@ void TopBar::setupActions(not_null<Window::SessionController*> controller) {
  		addMore();
  		finalizeActions(buttons);
  	});
@@ -22,7 +22,7 @@ index 822ddedf4d..c3cf9e9379 100644
  		const auto message = Ui::CreateChild<TopBarActionButton>(
  			this,
  			tr::lng_profile_action_short_message(tr::now),
-@@ -1176,6 +1181,9 @@ void TopBar::setupActions(not_null<Window::SessionController*> controller) {
+@@ -1181,6 +1186,9 @@ void TopBar::setupActions(not_null<Window::SessionController*> controller) {
  		message->setAccessibleName(tr::lng_profile_action_short_message(tr::now));
  		buttons.push_back(message);
  		_actions->add(message);
@@ -32,7 +32,7 @@ index 822ddedf4d..c3cf9e9379 100644
  	}
  	const auto notInChats = !sublist && !topic && channel && !channel->amIn();
  	const auto news = notInChats && Api::UsesNewsSubscription(channel);
-@@ -1463,6 +1471,14 @@ void TopBar::setupActions(not_null<Window::SessionController*> controller) {
+@@ -1468,6 +1476,14 @@ void TopBar::setupActions(not_null<Window::SessionController*> controller) {
  	if (chechMax()) {
  		return;
  	}

@@ -75,7 +75,7 @@ index 4191a31d0c..8fc179c123 100644
  }
  
 diff --git a/Telegram/SourceFiles/history/history_item.cpp b/Telegram/SourceFiles/history/history_item.cpp
-index e9c96835b9..80575f8ca7 100644
+index 300c518bbe..fe0c615b08 100644
 --- a/Telegram/SourceFiles/history/history_item.cpp
 +++ b/Telegram/SourceFiles/history/history_item.cpp
 @@ -1555,7 +1555,7 @@ void HistoryItem::setCommentsItemId(FullMsgId id) {
@@ -87,7 +87,7 @@ index e9c96835b9..80575f8ca7 100644
  	}
  	return QString();
  }
-@@ -9017,7 +9017,7 @@ PreparedServiceText HistoryItem::prepareCallScheduledText(
+@@ -9022,7 +9022,7 @@ PreparedServiceText HistoryItem::prepareCallScheduledText(
  	};
  	const auto time = QLocale().toString(
  		scheduled.time(),
@@ -97,10 +97,10 @@ index e9c96835b9..80575f8ca7 100644
  		prepareWithDate(tr::lng_group_call_starts_date(
  			tr::now,
 diff --git a/Telegram/SourceFiles/history/history_item_text.cpp b/Telegram/SourceFiles/history/history_item_text.cpp
-index b031904979..42330bd0fd 100644
+index c90862dcee..bbb9e69044 100644
 --- a/Telegram/SourceFiles/history/history_item_text.cpp
 +++ b/Telegram/SourceFiles/history/history_item_text.cpp
-@@ -498,7 +498,7 @@ HistorySelectedTextParts HistorySelectedItemPlainWrappedText(
+@@ -538,7 +538,7 @@ HistorySelectedTextParts HistorySelectedItemPlainWrappedText(
  		HistorySelectedTextParts &&body) {
  	auto result = TextForMimeData();
  	const auto time = u"[%1] "_q.arg(

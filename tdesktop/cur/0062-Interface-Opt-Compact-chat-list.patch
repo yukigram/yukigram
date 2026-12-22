@@ -43,7 +43,7 @@ index 2a47f889e2..602e35316a 100644
  		return false;
  	}
 diff --git a/Telegram/SourceFiles/dialogs/dialogs_inner_widget.cpp b/Telegram/SourceFiles/dialogs/dialogs_inner_widget.cpp
-index f7c9282d07..8118428892 100644
+index 6636c35f5b..833b0f5e1b 100644
 --- a/Telegram/SourceFiles/dialogs/dialogs_inner_widget.cpp
 +++ b/Telegram/SourceFiles/dialogs/dialogs_inner_widget.cpp
 @@ -23,6 +23,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
@@ -54,7 +54,7 @@ index f7c9282d07..8118428892 100644
  #include "data/components/sponsored_messages.h"
  #include "data/stickers/data_custom_emoji.h"
  #include "data/stickers/data_stickers.h"
-@@ -449,6 +450,7 @@ InnerWidget::InnerWidget(
+@@ -504,6 +505,7 @@ InnerWidget::InnerWidget(
  	const auto newsWindow = (_controller->windowId().type
  		== Window::SeparateType::News);
  	rpl::merge(
@@ -62,7 +62,7 @@ index f7c9282d07..8118428892 100644
  		session().data().chatsFilters().changed(),
  		session().data().chatsFilters().tagsEnabledChanges() | rpl::to_empty
  	) | rpl::on_next([=] {
-@@ -1231,7 +1233,9 @@ void InnerWidget::paintEvent(QPaintEvent *e) {
+@@ -1286,7 +1288,9 @@ void InnerWidget::paintEvent(QPaintEvent *e) {
  			}
  		}
  
@@ -72,8 +72,8 @@ index f7c9282d07..8118428892 100644
  
  		const auto videoUserpic = validateVideoUserpic(row);
  		const auto cacheRatio = style::DevicePixelRatio();
-@@ -2334,7 +2338,7 @@ void InnerWidget::performDrag() {
- 			('@' + u).toUtf8());
+@@ -2421,7 +2425,7 @@ void InnerWidget::performDrag() {
+ 		}
  	}
  
 -	const auto &st = st::defaultDialogRow;
@@ -81,7 +81,7 @@ index f7c9282d07..8118428892 100644
  	auto pixmap = QPixmap(Size(st.height * style::DevicePixelRatio()));
  	pixmap.setDevicePixelRatio(style::DevicePixelRatio());
  	pixmap.fill(Qt::transparent);
-@@ -6614,7 +6618,7 @@ void InnerWidget::repaintDialogRowCornerStatus(not_null<History*> history) {
+@@ -6826,7 +6830,7 @@ void InnerWidget::repaintDialogRowCornerStatus(not_null<History*> history) {
  		: st::dialogsCallBadgeSize;
  	const auto stroke = st::dialogsOnlineBadgeStroke;
  	const auto skip = user
@@ -140,7 +140,7 @@ index 40cfd23103..12ea14110e 100644
  		|| (activeMatters && _cornerBadgeUserpic->active != active)
  		|| _cornerBadgeUserpic->hidden != (hidden ? 1 : 0)
 diff --git a/Telegram/SourceFiles/dialogs/ui/dialogs_layout.cpp b/Telegram/SourceFiles/dialogs/ui/dialogs_layout.cpp
-index c18011d166..6cfc8a0316 100644
+index 0a46597c4c..83b5aed4ae 100644
 --- a/Telegram/SourceFiles/dialogs/ui/dialogs_layout.cpp
 +++ b/Telegram/SourceFiles/dialogs/ui/dialogs_layout.cpp
 @@ -19,6 +19,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
@@ -212,7 +212,7 @@ index c18011d166..6cfc8a0316 100644
  	const auto sendStateIcon = [&]() -> const style::icon* {
  		if (!thread) {
  			return nullptr;
-@@ -1292,6 +1311,7 @@ void RowPainter::Paint(
+@@ -1297,6 +1316,7 @@ void RowPainter::Paint(
  	PaintRow(
  		p,
  		row,
@@ -220,7 +220,7 @@ index c18011d166..6cfc8a0316 100644
  		QRect(0, 0, context.width, row->height()),
  		entry,
  		videoUserpic,
-@@ -1404,6 +1424,7 @@ void RowPainter::Paint(
+@@ -1409,6 +1429,7 @@ void RowPainter::Paint(
  	PaintRow(
  		p,
  		row,

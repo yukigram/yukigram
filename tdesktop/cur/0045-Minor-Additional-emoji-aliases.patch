@@ -5,7 +5,7 @@ Subject: [PATCH] (Minor) Additional emoji aliases
 
 
 diff --git a/Telegram/lib_ui/emoji_suggestions/emoji_autocomplete.json b/Telegram/lib_ui/emoji_suggestions/emoji_autocomplete.json
-index 40efc5f713..b44d468f4f 100644
+index 99a8c1ef19..332e02465e 100644
 --- a/Telegram/lib_ui/emoji_suggestions/emoji_autocomplete.json
 +++ b/Telegram/lib_ui/emoji_suggestions/emoji_autocomplete.json
 @@ -2649,7 +2649,7 @@

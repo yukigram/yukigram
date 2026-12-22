@@ -5,7 +5,7 @@ Subject: [PATCH] (Shortcut) Normal send in context menu
 
 
 diff --git a/Telegram/SourceFiles/menu/menu_send.cpp b/Telegram/SourceFiles/menu/menu_send.cpp
-index 5a19d33567..75c9d406d4 100644
+index 4b3040fcf7..dc9bb39d0d 100644
 --- a/Telegram/SourceFiles/menu/menu_send.cpp
 +++ b/Telegram/SourceFiles/menu/menu_send.cpp
 @@ -807,6 +807,7 @@ FillMenuResult FillSendMenu(

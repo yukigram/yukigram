@@ -5,11 +5,11 @@ Subject: [PATCH] (Interface)(Opt) Custom monospace font
 
 
 diff --git a/Telegram/SourceFiles/core/launcher.cpp b/Telegram/SourceFiles/core/launcher.cpp
-index a812b9e573..e418fd309a 100644
+index dec08afbfd..fccc801933 100644
 --- a/Telegram/SourceFiles/core/launcher.cpp
 +++ b/Telegram/SourceFiles/core/launcher.cpp
-@@ -29,6 +29,10 @@ extern "C" {
- #include <libavutil/log.h>
+@@ -30,6 +30,10 @@ extern "C" {
+ #include <libavutil/mem.h>
  } // extern "C"
  
 +namespace style {
@@ -19,7 +19,7 @@ index a812b9e573..e418fd309a 100644
  namespace Core {
  namespace {
  
-@@ -399,6 +403,7 @@ int Launcher::exec() {
+@@ -402,6 +406,7 @@ int Launcher::exec() {
  	Logs::start();
  	base::options::init(cWorkingDir() + "tdata/experimental_options.json");
  	Yukigram::Options::init();

@@ -35,10 +35,10 @@ index 47a5aca979..fd6da5bd6d 100644
  			tr::lng_create_channel_title(),
  			{ &st::menuIconChannel }
 diff --git a/Telegram/SourceFiles/window/window_session_controller.cpp b/Telegram/SourceFiles/window/window_session_controller.cpp
-index 1766588803..785afc8ef0 100644
+index e31b23cc69..e45114905a 100644
 --- a/Telegram/SourceFiles/window/window_session_controller.cpp
 +++ b/Telegram/SourceFiles/window/window_session_controller.cpp
-@@ -3668,6 +3668,10 @@ void SessionController::showNewGroup() {
+@@ -3697,6 +3697,10 @@ void SessionController::showNewGroup() {
  	_window->show(Box<GroupInfoBox>(this, GroupInfoBox::Type::Group));
  }
  
@@ -50,10 +50,10 @@ index 1766588803..785afc8ef0 100644
  	_window->show(Box<GroupInfoBox>(this, GroupInfoBox::Type::Channel));
  }
 diff --git a/Telegram/SourceFiles/window/window_session_controller.h b/Telegram/SourceFiles/window/window_session_controller.h
-index 04adfb18cd..c183fa35c8 100644
+index c24d5ff542..6d99c09731 100644
 --- a/Telegram/SourceFiles/window/window_session_controller.h
 +++ b/Telegram/SourceFiles/window/window_session_controller.h
-@@ -610,6 +610,7 @@ public:
+@@ -614,6 +614,7 @@ public:
  
  	void showAddContact();
  	void showNewGroup();

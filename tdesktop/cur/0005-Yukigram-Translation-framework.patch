@@ -22,10 +22,10 @@ index 0000000000..9d9591e164
 +indent_style = space
 +indent_size = 4
 diff --git a/Telegram/SourceFiles/core/application.cpp b/Telegram/SourceFiles/core/application.cpp
-index 2e50cf044a..f7633f4c3d 100644
+index b74858522f..c2e2190718 100644
 --- a/Telegram/SourceFiles/core/application.cpp
 +++ b/Telegram/SourceFiles/core/application.cpp
-@@ -57,6 +57,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
+@@ -58,6 +58,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
  #include "lang/lang_cloud_manager.h"
  #include "lang/lang_hardcoded.h"
  #include "lang/lang_instance.h"
@@ -33,7 +33,7 @@ index 2e50cf044a..f7633f4c3d 100644
  #include "inline_bots/bot_attach_web_view.h"
  #include "mainwidget.h"
  #include "tray.h"
-@@ -328,6 +329,7 @@ void Application::run() {
+@@ -335,6 +336,7 @@ void Application::run() {
  	}
  
  	ValidateScale();

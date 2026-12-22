@@ -79,7 +79,7 @@ index 0000000000..4a84202013
 +extern const char kOptionOldStyleSpoilers[];
 +}
 diff --git a/Telegram/lib_ui/ui/effects/spoiler_mess.cpp b/Telegram/lib_ui/ui/effects/spoiler_mess.cpp
-index 61edbb2345..6a06670438 100644
+index 1537adc6a8..c875777916 100644
 --- a/Telegram/lib_ui/ui/effects/spoiler_mess.cpp
 +++ b/Telegram/lib_ui/ui/effects/spoiler_mess.cpp
 @@ -10,6 +10,7 @@
@@ -90,7 +90,7 @@ index 61edbb2345..6a06670438 100644
  #include "base/random.h"
  #include "base/flags.h"
  
-@@ -485,14 +486,33 @@ SpoilerMessCached GenerateSpoilerMess(
+@@ -500,14 +501,33 @@ SpoilerMessCached GenerateSpoilerMess(
  		size);
  }
  
@@ -125,7 +125,7 @@ index 61edbb2345..6a06670438 100644
  	const auto source = frame.source;
  	const auto ratio = style::DevicePixelRatio();
 diff --git a/Telegram/lib_ui/ui/text/text_renderer.cpp b/Telegram/lib_ui/ui/text/text_renderer.cpp
-index 418e373b9d..ee3e238938 100644
+index f8d9bb9fcd..727add62ee 100644
 --- a/Telegram/lib_ui/ui/text/text_renderer.cpp
 +++ b/Telegram/lib_ui/ui/text/text_renderer.cpp
 @@ -14,6 +14,10 @@
@@ -139,7 +139,7 @@ index 418e373b9d..ee3e238938 100644
  namespace Ui::Text {
  namespace {
  
-@@ -1986,7 +1990,7 @@ void Renderer::paintSpoilerRects(
+@@ -2144,7 +2148,7 @@ void Renderer::paintSpoilerRects(
  	if (_spoilerCache) {
  		const auto frame = _spoilerCache->lookup(color->c)->frame(index);
  		for (const auto &rect : rects) {

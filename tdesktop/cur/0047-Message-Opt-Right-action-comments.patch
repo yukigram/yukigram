@@ -5,7 +5,7 @@ Subject: [PATCH] (Message)(Opt) Right action comments
 
 
 diff --git a/Telegram/SourceFiles/history/view/history_view_message.cpp b/Telegram/SourceFiles/history/view/history_view_message.cpp
-index 7ca57fb1b4..140aba0f55 100644
+index 6f1c4f9c9c..da5548a34e 100644
 --- a/Telegram/SourceFiles/history/view/history_view_message.cpp
 +++ b/Telegram/SourceFiles/history/view/history_view_message.cpp
 @@ -39,6 +39,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
@@ -16,7 +16,7 @@ index 7ca57fb1b4..140aba0f55 100644
  #include "ui/chat/torn_edge.h"
  #include "ui/effects/reaction_fly_animation.h"
  #include "ui/effects/ripple_animation.h"
-@@ -1317,7 +1318,7 @@ void Message::animateReaction(Ui::ReactionFlyAnimationArgs &&args) {
+@@ -1319,7 +1320,7 @@ void Message::animateReaction(Ui::ReactionFlyAnimationArgs &&args) {
  	if (bubble) {
  		// Entry page is always a bubble bottom.
  		auto inner = g;
@@ -25,7 +25,7 @@ index 7ca57fb1b4..140aba0f55 100644
  			inner.setHeight(inner.height() - st::historyCommentsButtonHeight);
  		}
  		auto trect = inner.marginsRemoved(st::msgPadding);
-@@ -1906,7 +1907,7 @@ void Message::draw(QPainter &p, PaintContext context) const {
+@@ -1908,7 +1909,7 @@ void Message::draw(QPainter &p, PaintContext context) const {
  	const auto customHighlight = mediaDisplayed && media->customHighlight();
  	if (!mediaSelectionIntervals.empty() || customHighlight) {
  		auto localMediaBottom = gForIntervals.top() + gForIntervals.height();
@@ -34,7 +34,7 @@ index 7ca57fb1b4..140aba0f55 100644
  			localMediaBottom -= st::historyCommentsButtonHeight;
  		}
  		if (_viewButton) {
-@@ -2410,6 +2411,9 @@ void Message::paintCommentsButton(
+@@ -2412,6 +2413,9 @@ void Message::paintCommentsButton(
  	if (!hasCommentsButton()) {
  		return;
  	}
@@ -44,7 +44,7 @@ index 7ca57fb1b4..140aba0f55 100644
  	if (!_comments) {
  		_comments = std::make_unique<CommentsButton>();
  		history()->owner().registerHeavyViewPart(const_cast<Message*>(this));
-@@ -3377,7 +3381,7 @@ PointState Message::pointState(QPoint point) const {
+@@ -3399,7 +3403,7 @@ PointState Message::pointState(QPoint point) const {
  			auto mediaOnBottom = (mediaDisplayed && media->isBubbleBottom()) || check || (entry/* && entry->isBubbleBottom()*/);
  			auto mediaOnTop = (mediaDisplayed && media->isBubbleTop()) || (entry && entry->isBubbleTop());
  
@@ -53,7 +53,7 @@ index 7ca57fb1b4..140aba0f55 100644
  				g.setHeight(g.height() - st::historyCommentsButtonHeight);
  			}
  
-@@ -3777,7 +3781,7 @@ BottomRippleMask Message::bottomRippleMask(int buttonHeight) const {
+@@ -3799,7 +3803,7 @@ BottomRippleMask Message::bottomRippleMask(int buttonHeight) const {
  }
  
  void Message::createCommentsButtonRipple() {
@@ -62,7 +62,7 @@ index 7ca57fb1b4..140aba0f55 100644
  	_comments->ripple = std::make_unique<Ui::RippleAnimation>(
  		st::defaultRippleAnimation,
  		std::move(mask.image),
-@@ -6070,9 +6074,10 @@ bool Message::displayRightActionComments() const {
+@@ -6106,9 +6110,10 @@ bool Message::displayRightActionComments() const {
  	return !isPinnedContext()
  		&& (context() != Context::SavedSublist)
  		&& data()->repliesAreComments()
@@ -74,7 +74,7 @@ index 7ca57fb1b4..140aba0f55 100644
  }
  
  std::optional<QSize> Message::rightActionSize() const {
-@@ -6985,7 +6990,7 @@ int Message::resizeContentGetHeight(int newWidth) {
+@@ -7021,7 +7026,7 @@ int Message::resizeContentGetHeight(int newWidth) {
  			newHeight += (bottomInfoHeight - st::msgDateFont->height);
  		}
  
