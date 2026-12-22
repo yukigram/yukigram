@@ -7,6 +7,7 @@
   pango,
   cairo,
   tlottie,
+  rustPlatform,
 }:
 telegram-desktop.overrideAttrs (final: prev: {
   pname = "yukigram";
@@ -16,6 +17,12 @@ telegram-desktop.overrideAttrs (final: prev: {
     src = prev.src.overrideAttrs {
       rev = "v7.5.4"; # tdesktop-source-rev
       hash = "sha256-vOXTihFfhmasCY24KZi+3meZ2Y278gE2X8MeW0LdU/I="; # tdesktop-source-hash
+    };
+    # XXX: fetchCargoVendor does not support overriding
+    # TODO: autoupdate? `nix-build --no-out-link -A packages.nonisolated.unwrapped.cargoDeps`
+    cargoDeps = rustPlatform.fetchCargoVendor {
+      inherit (final) pname version src cargoRoot;
+      hash = "sha256-LTUfEx0W4Zse7n8Yuvo6M8xz1qaw138JEifl5MsBbfI=";
     };
     cmakeFlags =
       prev.cmakeFlags
