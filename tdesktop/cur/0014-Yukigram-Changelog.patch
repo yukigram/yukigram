@@ -5,11 +5,11 @@ Subject: [PATCH] (Yukigram) Changelog
 
 
 diff --git a/changelog.txt b/changelog.txt
-index f7963a99cd..c21b4d50c2 100644
+index f7963a99cd..84b8cf675c 100644
 --- a/changelog.txt
 +++ b/changelog.txt
 @@ -1,3 +1,9 @@
-+9999 wip (01.01.99)
++7.5.4.0 rc.1 (22.12.26)
 +
 +- Upstream updated to 7.5.4
 +- Disable `reportReadMetrics`
