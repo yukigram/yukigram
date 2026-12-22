@@ -1,4 +1,6 @@
-{system ? builtins.currentSystem}: let
+{
+  system ? builtins.currentSystem,
+}: let
   # SPDX-SnippetBegin
   # SPDX-SnippetCopyrightText: Contributors to the Sprinkles project
   # SPDX-License-Identifier: MIT OR Apache-2.0
