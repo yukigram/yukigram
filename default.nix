@@ -38,7 +38,17 @@ in
     sources = import ./npins {};
 
     inputs = {
-      pkgs = import self.sources.nixpkgs {inherit system;};
+      pkgs' = import self.sources.nixpkgs {inherit system;};
+      pkgs = import (self.inputs.pkgs'.applyPatches {
+        src = self.sources.nixpkgs;
+        patches = with self.inputs.pkgs'; [
+          # XXX: https://github.com/NixOS/nixpkgs/pull/606092
+          (fetchpatch2 {
+            url = "https://github.com/NixOS/nixpkgs/commit/3577dfffb13d51ef2ddeca57d8fdf6713fef76ea.diff?full_index=1";
+            hash = "sha256-IyOI6oNQlCyrukA2m4ka0grPYJlRFj21pqFtz29Akl8=";
+          })
+        ];
+      }) {inherit system;};
       nixpak = import self.sources.nixpak;
     };
 
