@@ -13,7 +13,7 @@ telegram-desktop.overrideAttrs (final: prev: {
   pname = "yukigram";
   unwrapped = prev.unwrapped.overrideAttrs (final: prev: {
     pname = "yukigram-unwrapped";
-    version = "7.5.4.0";
+    version = "7.5.4.0+wip";
     src = prev.src.overrideAttrs {
       rev = "v7.5.4"; # tdesktop-source-rev
       hash = "sha256-vOXTihFfhmasCY24KZi+3meZ2Y278gE2X8MeW0LdU/I="; # tdesktop-source-hash
@@ -27,7 +27,7 @@ telegram-desktop.overrideAttrs (final: prev: {
     cmakeFlags =
       prev.cmakeFlags
       ++ [
-        (lib.cmakeBool "DEVEL" false)
+        (lib.cmakeBool "DEVEL" true)
       ];
     patches = let
       readDir' = d: lib.pipe d [builtins.readDir builtins.attrNames (map (lib.path.append d))];
@@ -37,7 +37,7 @@ telegram-desktop.overrideAttrs (final: prev: {
       description = "Telegram Desktop, minus the bullshit, plus the features";
       homepage = "https://github.com/yukigram/yukigram";
       changelog = "https://github.com/yukigram/yukigram/releases";
-      mainProgram = "io.github.yukigram";
+      mainProgram = "io.github.yukigram.devel";
     };
   });
 
